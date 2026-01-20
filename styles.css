@@ -5,10 +5,10 @@
 
 /* Variables */
 :root {
-    /* Dark Base */
-    --color-black: #0a0a0a;
-    --color-dark: #111111;
-    --color-dark-lighter: #1a1a1a;
+    /* Light Base */
+    --color-black: #ffffff;
+    --color-dark: #f8f9fa;
+    --color-dark-lighter: #f1f3f5;
     
     /* Vibrant Accent Colors */
     --color-purple: #a855f7;
@@ -27,15 +27,15 @@
     --gradient-cool: linear-gradient(135deg, var(--color-blue), var(--color-purple));
     
     /* Neutral Colors */
-    --color-white: #ffffff;
-    --color-gray: #6b7280;
-    --color-gray-light: #9ca3af;
-    --color-gray-lighter: #d1d5db;
+    --color-white: #1a1a2e;
+    --color-gray: #4b5563;
+    --color-gray-light: #6b7280;
+    --color-gray-lighter: #374151;
     
     /* Background */
-    --color-bg: #0a0a0a;
-    --color-bg-card: #141414;
-    --color-bg-card-hover: #1c1c1c;
+    --color-bg: #ffffff;
+    --color-bg-card: #f8f9fa;
+    --color-bg-card-hover: #e9ecef;
     
     /* Typography */
     --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -66,7 +66,7 @@ html {
 body {
     font-family: var(--font-primary);
     background-color: var(--color-bg);
-    color: var(--color-white);
+    color: #1a1a2e;
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -188,13 +188,13 @@ button {
 
 .preloader-logo {
     display: flex;
-    gap: 8px;
+    gap: 4px;
     margin-bottom: 30px;
 }
 
 .preloader-letter {
     font-family: var(--font-display);
-    font-size: 5rem;
+    font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: 500;
     background: var(--gradient-primary);
     -webkit-background-clip: text;
@@ -205,9 +205,18 @@ button {
     animation: letterReveal 0.6s var(--ease-out-expo) forwards;
 }
 
-.preloader-letter:nth-child(2) {
-    animation-delay: 0.1s;
-}
+.preloader-letter:nth-child(2) { animation-delay: 0.05s; }
+.preloader-letter:nth-child(3) { animation-delay: 0.1s; }
+.preloader-letter:nth-child(4) { animation-delay: 0.15s; }
+.preloader-letter:nth-child(5) { animation-delay: 0.2s; }
+.preloader-letter:nth-child(6) { animation-delay: 0.25s; }
+.preloader-letter:nth-child(7) { animation-delay: 0.3s; }
+.preloader-letter:nth-child(8) { animation-delay: 0.35s; }
+.preloader-letter:nth-child(9) { animation-delay: 0.4s; }
+.preloader-letter:nth-child(10) { animation-delay: 0.45s; }
+.preloader-letter:nth-child(11) { animation-delay: 0.5s; }
+.preloader-letter:nth-child(12) { animation-delay: 0.55s; }
+.preloader-letter:nth-child(13) { animation-delay: 0.6s; }
 
 @keyframes letterReveal {
     to {
@@ -243,7 +252,7 @@ button {
 .cursor {
     width: 12px;
     height: 12px;
-    background: var(--color-white);
+    background: #1a1a2e;
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
@@ -256,7 +265,7 @@ button {
 .cursor-follower {
     width: 40px;
     height: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
@@ -294,9 +303,9 @@ button {
 
 .navbar.scrolled {
     padding: 15px 0;
-    background: rgba(10, 10, 10, 0.9);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .nav-container {
@@ -360,7 +369,7 @@ button {
 }
 
 .nav-link:hover {
-    color: var(--color-white);
+    color: #1a1a2e;
 }
 
 .nav-link:hover::after {
@@ -394,7 +403,7 @@ button {
 .menu-toggle span {
     width: 25px;
     height: 2px;
-    background: var(--color-white);
+    background: #1a1a2e;
     transition: all 0.3s var(--ease-out);
 }
 
@@ -444,7 +453,7 @@ button {
     font-family: var(--font-display);
     font-size: 2.5rem;
     font-weight: 400;
-    color: var(--color-white);
+    color: #1a1a2e;
     opacity: 0;
     transform: translateY(30px);
     transition: all 0.4s var(--ease-out), color 0.3s;
@@ -549,7 +558,7 @@ button {
     border-radius: 50px;
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--color-white);
+    color: #ffffff;
     transition: all 0.3s var(--ease-out);
     position: relative;
     overflow: hidden;
@@ -584,11 +593,11 @@ button {
     gap: 10px;
     padding: 16px 32px;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.2);
     border-radius: 50px;
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--color-white);
+    color: #1a1a2e;
     transition: all 0.3s var(--ease-out);
 }
 
@@ -682,8 +691,8 @@ button {
    ============================================ */
 .marquee-section {
     padding: 40px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     overflow: hidden;
 }
 
@@ -1234,7 +1243,7 @@ button {
    ============================================ */
 .contact-section {
     padding: var(--section-padding) 0;
-    background: linear-gradient(180deg, var(--color-dark) 0%, var(--color-bg) 100%);
+    background: linear-gradient(180deg, #f1f3f5 0%, #e9ecef 100%);
 }
 
 .contact-wrapper {
@@ -1274,10 +1283,11 @@ button {
     align-items: center;
     gap: 20px;
     padding: 20px;
-    background: var(--color-bg-card);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 16px;
     transition: all 0.3s var(--ease-out);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .contact-item:hover {
@@ -1311,7 +1321,7 @@ button {
 .contact-value {
     font-size: 0.95rem;
     font-weight: 500;
-    color: var(--color-white);
+    color: #1a1a2e;
 }
 
 .social-links {
@@ -1325,16 +1335,17 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-bg-card);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 12px;
     transition: all 0.3s var(--ease-out);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .social-link svg {
     width: 20px;
     height: 20px;
-    fill: var(--color-gray-light);
+    fill: #1a1a2e;
     transition: fill 0.3s;
 }
 
@@ -1351,9 +1362,10 @@ button {
 /* Contact Form */
 .contact-form {
     padding: 50px;
-    background: var(--color-bg-card);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
 }
 
 .form-group {
@@ -1369,8 +1381,8 @@ button {
     font-family: inherit;
     background: transparent;
     border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--color-white);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    color: #1a1a2e;
     outline: none;
     transition: border-color 0.3s;
 }
@@ -1429,7 +1441,8 @@ button {
    ============================================ */
 .footer {
     padding: 60px 0 30px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 40%, #c4b5fd 70%, #a855f7 100%);
+    border-top: none;
 }
 
 .footer-content {
@@ -1451,7 +1464,7 @@ button {
 
 .footer-brand p {
     font-size: 0.9rem;
-    color: var(--color-gray);
+    color: #4b5563;
     margin-top: 10px;
 }
 
@@ -1462,12 +1475,12 @@ button {
 
 .footer-links a {
     font-size: 0.9rem;
-    color: var(--color-gray);
+    color: #4b5563;
     transition: color 0.3s;
 }
 
 .footer-links a:hover {
-    color: var(--color-white);
+    color: #7c3aed;
 }
 
 .footer-bottom {
@@ -1475,12 +1488,12 @@ button {
     align-items: center;
     justify-content: space-between;
     padding-top: 30px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(168, 85, 247, 0.2);
 }
 
 .footer-bottom p {
     font-size: 0.85rem;
-    color: var(--color-gray);
+    color: #6b7280;
 }
 
 @media (max-width: 768px) {
