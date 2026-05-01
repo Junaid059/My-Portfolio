@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project — Junaid Khalid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar Nav -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <a href="index.html">JK</a>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html#home" class="sidebar-link"><span class="sidebar-dot"></span><span class="sidebar-label">Home</span></a></li>
+            <li><a href="index.html#about" class="sidebar-link"><span class="sidebar-dot"></span><span class="sidebar-label">About</span></a></li>
+            <li><a href="index.html#projects" class="sidebar-link active"><span class="sidebar-dot"></span><span class="sidebar-label">Projects</span></a></li>
+            <li><a href="index.html#contact" class="sidebar-link"><span class="sidebar-dot"></span><span class="sidebar-label">Contact</span></a></li>
+        </ul>
+        <div class="sidebar-social">
+            <a href="https://github.com/Junaid059" target="_blank" rel="noopener noreferrer">GH</a>
+            <a href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener noreferrer">LI</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header" id="mobileHeader">
+        <a href="index.html" class="mobile-logo">JK</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <main class="container project-detail-page">
+        <a href="index.html#projects" class="project-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+        </a>
+
+        <h1 class="project-detail-title" id="projectTitle">Project</h1>
+
+        <div class="project-detail-meta" id="projectMeta">
+            <div class="meta-group">
+                <div class="meta-label">Year</div>
+                <div class="meta-value" id="projectYear">—</div>
+            </div>
+            <div class="meta-group">
+                <div class="meta-label">Tech & Techniques</div>
+                <div class="meta-value" id="projectTech">—</div>
+            </div>
+            <div class="meta-group">
+                <div class="meta-label">Links</div>
+                <div class="meta-value" id="projectLinks">—</div>
+            </div>
+        </div>
+
+        <div class="project-detail-desc" id="projectDesc"></div>
+
+        <div class="project-detail-images" id="projectImages"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-credit">Design & built by Junaid Khalid</span>
+            <div class="footer-links">
+                <a href="https://github.com/Junaid059" target="_blank" rel="noopener noreferrer">Github</a>
+                <a href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const projects = {
+            'ai-chatbot': {
+                title: 'AI Chatbot Platform',
+                year: '2024',
+                tech: 'Python, LangChain, OpenAI, FastAPI, React, WebSocket, Redis',
+                description: `<h3>Description</h3>
+                    <p>An advanced conversational AI platform with multi-model support, RAG (Retrieval-Augmented Generation) capabilities, and real-time streaming responses.</p>
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Multi-model support — GPT-4, Claude, Gemini switchable per conversation</li>
+                        <li>RAG pipeline for document-grounded answers with vector search</li>
+                        <li>Real-time streaming via WebSockets for instant responses</li>
+                        <li>Conversation memory and context management</li>
+                        <li>Admin dashboard with analytics and usage metrics</li>
+                    </ul>
+                    <h3>My Role</h3>
+                    <p>Full-Stack Developer — Designed and built the entire system from backend APIs to frontend UI. Implemented the RAG pipeline, WebSocket streaming layer, and deployed on AWS.</p>`,
+                images: [
+                    'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1676299081847-824916de030a?w=1200&q=80'
+                ],
+                links: { github: 'https://github.com/Junaid059' }
+            },
+            'ecommerce': {
+                title: 'E-Commerce Platform',
+                year: '2024',
+                tech: 'Next.js, MongoDB, Stripe, Tailwind CSS, Node.js, Express.js',
+                description: `<h3>Description</h3>
+                    <p>A full-featured marketplace with Stripe payment integration, real-time inventory management, and a comprehensive admin dashboard.</p>
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Stripe payment integration with webhook handling</li>
+                        <li>Real-time inventory tracking and stock management</li>
+                        <li>Product search with filtering, sorting, and pagination</li>
+                        <li>User authentication with JWT and OAuth</li>
+                        <li>Admin dashboard for order management and analytics</li>
+                        <li>Responsive design optimized for all devices</li>
+                    </ul>
+                    <h3>My Role</h3>
+                    <p>Full-Stack Developer — Built the complete application from database schema design to payment integration and deployment.</p>`,
+                images: [
+                    'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&q=80'
+                ],
+                links: { github: 'https://github.com/Junaid059' }
+            },
+            'ml-pipeline': {
+                title: 'Automated ML Pipeline',
+                year: '2024',
+                tech: 'Kubeflow, MLflow, Docker, AWS, Python, TensorFlow',
+                description: `<h3>Description</h3>
+                    <p>An end-to-end MLOps pipeline with automated training, model versioning, A/B testing, and one-click deployment to production.</p>
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Automated model training pipeline with hyperparameter tuning</li>
+                        <li>Model versioning and experiment tracking with MLflow</li>
+                        <li>Containerized deployments with Docker and Kubernetes</li>
+                        <li>A/B testing framework for model comparison</li>
+                        <li>CI/CD integration for continuous model deployment</li>
+                    </ul>
+                    <h3>My Role</h3>
+                    <p>ML Engineer — Architected and implemented the full pipeline, from data ingestion to model serving, with monitoring and alerting.</p>`,
+                images: [
+                    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=1200&q=80'
+                ],
+                links: { github: 'https://github.com/Junaid059' }
+            },
+            'ai-agent': {
+                title: 'AI Agent Framework',
+                year: '2024',
+                tech: 'CrewAI, LangGraph, Python, Redis, FastAPI, React',
+                description: `<h3>Description</h3>
+                    <p>Autonomous AI agents with chain-of-thought reasoning, tool usage, and multi-agent orchestration for complex task completion.</p>
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Multi-agent orchestration with role-based task delegation</li>
+                        <li>Chain-of-thought reasoning with step-by-step transparency</li>
+                        <li>Tool integration — web search, code execution, file I/O</li>
+                        <li>Persistent memory across agent sessions</li>
+                        <li>Real-time agent activity monitoring dashboard</li>
+                    </ul>
+                    <h3>My Role</h3>
+                    <p>AI Engineer — Designed the agent architecture, implemented the orchestration layer, and built the monitoring frontend.</p>`,
+                images: [
+                    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=1200&q=80'
+                ],
+                links: { github: 'https://github.com/Junaid059' }
+            },
+            'devops-dashboard': {
+                title: 'DevOps Dashboard',
+                year: '2023',
+                tech: 'React, Node.js, Docker, Kubernetes, Prometheus, Grafana',
+                description: `<h3>Description</h3>
+                    <p>A centralized DevOps monitoring dashboard that aggregates metrics from multiple cloud services, CI/CD pipelines, and container orchestration platforms.</p>
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Real-time infrastructure monitoring with live metrics</li>
+                        <li>CI/CD pipeline visualization and status tracking</li>
+                        <li>Container health monitoring with Kubernetes integration</li>
+                        <li>Alert management with custom threshold configuration</li>
+                        <li>Historical data analysis and trend visualization</li>
+                    </ul>
+                    <h3>My Role</h3>
+                    <p>Full-Stack Developer — Built the React frontend, Node.js aggregation backend, and integrated with Prometheus/Grafana APIs.</p>`,
+                images: [
+                    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80'
+                ],
+                links: { github: 'https://github.com/Junaid059' }
+            },
+            'portfolio-ai': {
+                title: 'Portfolio with AI Chat',
+                year: '2025',
+                tech: 'Next.js, OpenAI, Tailwind CSS, Vercel, TypeScript',
+                description: `<h3>Description</h3>
+                    <p>A developer portfolio website featuring an integrated AI chatbot that can answer questions about my skills, experience, and projects using RAG.</p>
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>AI-powered chat assistant trained on personal portfolio data</li>
+                        <li>Smooth page transitions and scroll-based animations</li>
+                        <li>Dynamic project pages with detailed case studies</li>
+                        <li>Fully responsive with dark mode support</li>
+                        <li>SEO optimized with Next.js SSR</li>
+                    </ul>
+                    <h3>My Role</h3>
+                    <p>Solo Developer — Designed, developed, and deployed the complete portfolio from concept to production.</p>`,
+                images: [
+                    'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80'
+                ],
+                links: { github: 'https://github.com/Junaid059' }
+            }
+        };
+
+        // Get project from URL
+        const params = new URLSearchParams(window.location.search);
+        const projectKey = params.get('project');
+        const project = projects[projectKey];
+
+        if (!project) {
+            document.getElementById('projectTitle').textContent = 'Project Not Found';
+            return;
+        }
+
+        // Populate page
+        document.title = project.title + ' — Junaid Khalid';
+        document.getElementById('projectTitle').textContent = project.title;
+        document.getElementById('projectYear').textContent = project.year;
+        document.getElementById('projectTech').textContent = project.tech;
+
+        // Links
+        const linksEl = document.getElementById('projectLinks');
+        let linksHTML = '';
+        if (project.links.live) linksHTML += '<a href="' + project.links.live + '" target="_blank" rel="noopener noreferrer">Live Site ↗</a> ';
+        if (project.links.github) linksHTML += '<a href="' + project.links.github + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>';
+        linksEl.innerHTML = linksHTML || '—';
+
+        // Description
+        document.getElementById('projectDesc').innerHTML = project.description;
+
+        // Images
+        const imagesEl = document.getElementById('projectImages');
+        project.images.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = project.title;
+            img.loading = 'lazy';
+            imagesEl.appendChild(img);
+        });
+    });
+    </script>
+</body>
+</html>
