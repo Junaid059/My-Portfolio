@@ -3,574 +3,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects — Junaid Khalid | Full Stack Developer & AI Engineer</title>
-    <meta name="description" content="Explore my portfolio of web development, AI/ML, and DevOps projects.">
+    <title>All Projects — Junaid Khalid</title>
+    <meta name="description" content="Explore all projects by Junaid Khalid across Full-Stack, AI/ML, DevOps, and Generative AI.">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        /* Projects Page Specific Styles */
-        .projects-hero {
-            padding: 160px 0 80px;
-            position: relative;
+        .projects-page-hero{
+            padding:140px 0 60px;
+            background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 50%,var(--white) 100%);
+            text-align:center;
+            position:relative;overflow:hidden;
         }
-
-        .page-title {
-            font-family: var(--font-display);
-            font-size: clamp(3rem, 8vw, 5rem);
-            font-weight: 400;
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        .page-subtitle {
-            font-size: 1.1rem;
-            color: var(--color-gray-light);
-            max-width: 600px;
-            line-height: 1.7;
-        }
-
-        /* Filter Tabs */
-        .filter-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 50px;
-        }
-
-        .filter-btn {
-            padding: 14px 28px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            background: var(--color-bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 50px;
-            color: var(--color-gray-light);
-            cursor: pointer;
-            transition: all 0.3s var(--ease-out);
-        }
-
-        .filter-btn:hover {
-            border-color: var(--color-purple);
-            color: var(--color-white);
-        }
-
-        .filter-btn.active {
-            background: var(--gradient-primary);
-            border-color: transparent;
-            color: var(--color-white);
-            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
-        }
-
-        /* Projects Grid */
-        .all-projects-section {
-            padding: 60px 0 var(--section-padding);
-        }
-
-        .all-projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-            gap: 30px;
-        }
-
-        @media (max-width: 480px) {
-            .all-projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .project-item {
-            background: var(--color-bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 24px;
-            overflow: hidden;
-            transition: all 0.5s var(--ease-out);
-        }
-
-        .project-item:hover {
-            border-color: rgba(168, 85, 247, 0.3);
-            transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(168, 85, 247, 0.15);
-        }
-
-        .project-item.hidden {
-            display: none;
-        }
-
-        .project-item-image {
-            position: relative;
-            aspect-ratio: 16/10;
-            overflow: hidden;
-        }
-
-        .project-item-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.8s var(--ease-out);
-        }
-
-        .project-item:hover .project-item-image img {
-            transform: scale(1.1);
-        }
-
-        .project-item-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.4) 50%, transparent 100%);
-            opacity: 0;
-            transition: opacity 0.4s;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding: 25px;
-        }
-
-        .project-item:hover .project-item-overlay {
-            opacity: 1;
-        }
-
-        .overlay-buttons {
-            display: flex;
-            gap: 12px;
-            transform: translateY(20px);
-            transition: transform 0.4s var(--ease-out);
-        }
-
-        .project-item:hover .overlay-buttons {
-            transform: translateY(0);
-        }
-
-        .overlay-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            background: var(--color-bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50px;
-            color: var(--color-white);
-            transition: all 0.3s var(--ease-out);
-        }
-
-        .overlay-btn svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .overlay-btn:hover {
-            border-color: var(--color-purple);
-            background: rgba(168, 85, 247, 0.1);
-        }
-
-        .overlay-btn.live {
-            background: var(--gradient-primary);
-            border-color: transparent;
-        }
-
-        .overlay-btn.live:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4);
-        }
-
-        .project-item-content {
-            padding: 25px;
-        }
-
-        .project-item-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 15px;
-        }
-
-        .project-item-category {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--color-purple-light);
-            padding: 6px 12px;
-            background: rgba(168, 85, 247, 0.1);
-            border-radius: 50px;
-        }
-
-        .project-item-year {
-            font-size: 0.8rem;
-            color: var(--color-gray);
-        }
-
-        .project-item-title {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            font-weight: 500;
-            margin-bottom: 12px;
-            color: var(--color-white);
-        }
-
-        .project-item-desc {
-            font-size: 0.9rem;
-            color: var(--color-gray-light);
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .project-item-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .project-item-tech span {
-            font-size: 0.75rem;
-            font-weight: 500;
-            padding: 6px 12px;
-            background: var(--color-dark-lighter);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 50px;
-            color: var(--color-gray-lighter);
-        }
-
-        /* Back Link */
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--color-gray);
-            margin-bottom: 30px;
-            transition: color 0.3s;
-        }
-
-        .back-link svg {
-            width: 16px;
-            height: 16px;
-            transition: transform 0.3s var(--ease-out);
-        }
-
-        .back-link:hover {
-            color: var(--color-purple);
-        }
-
-        .back-link:hover svg {
-            transform: translateX(-5px);
-        }
+        .projects-page-hero .cloud{opacity:.4}
+        .filter-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+        .filter-tab{padding:10px 24px;font-size:.85rem;font-weight:600;border:1.5px solid rgba(0,0,0,.12);border-radius:var(--radius-full);background:var(--white);color:var(--text-light);cursor:pointer;transition:all .3s var(--ease)}
+        .filter-tab.active,.filter-tab:hover{background:var(--accent);color:var(--white);border-color:var(--accent)}
+        .all-projects{padding:60px 0 120px;position:relative;overflow:hidden}
+        .all-projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px;margin-top:40px}
+        @media(max-width:480px){.all-projects-grid{grid-template-columns:1fr}}
+        .project-card.hidden-card{display:none}
     </style>
 </head>
 <body>
-    <!-- Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
 
-    <!-- Gradient Orbs Background -->
-    <div class="gradient-orbs">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
 
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <span class="logo-text">JUNAID</span>
-                <span class="logo-dot"></span>
-            </a>
-            <div class="nav-links">
-                <a href="index.html#work" class="nav-link">Work</a>
-                <a href="index.html#about" class="nav-link">About</a>
-                <a href="index.html#services" class="nav-link">Services</a>
-                <a href="index.html#contact" class="nav-link nav-link-btn">Let's Talk</a>
-            </div>
-            <button class="menu-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
+    <header class="header scrolled" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo">&lt;junaid khalid/&gt;</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#stack" class="nav-link">Stack</a></li>
+                <li><a href="#" class="nav-link active">Projects</a></li>
+                <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
             </button>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu">
-        <div class="mobile-menu-content">
-            <a href="index.html#work" class="mobile-link">Work</a>
-            <a href="index.html#about" class="mobile-link">About</a>
-            <a href="index.html#services" class="mobile-link">Services</a>
-            <a href="index.html#contact" class="mobile-link">Contact</a>
+    <!-- Hero -->
+    <section class="projects-page-hero">
+        <div class="hero-sky">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
         </div>
-    </div>
-
-    <!-- Projects Header -->
-    <section class="projects-hero">
         <div class="container">
-            <a href="index.html" class="back-link reveal-up">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7"/>
-                </svg>
-                Back to Home
-            </a>
-            
-            <span class="section-tag reveal-up">My Portfolio</span>
-            <h1 class="page-title reveal-up">
-                All <span class="gradient-text">Projects</span>
-            </h1>
-            <p class="page-subtitle reveal-up">
-                A comprehensive showcase of my work across web development, 
-                artificial intelligence, machine learning, and DevOps infrastructure.
-            </p>
-
-            <!-- Filter Tabs -->
-            <div class="filter-tabs reveal-up">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-                <button class="filter-btn" data-filter="ai">AI/ML</button>
-                <button class="filter-btn" data-filter="devops">DevOps</button>
-                <button class="filter-btn" data-filter="genai">GenAI</button>
+            <h1 class="section-heading anim-reveal">All <span class="highlight-text">Projects</span></h1>
+            <p class="section-sub anim-reveal">A showcase of my work across AI, full-stack, and DevOps</p>
+            <div class="filter-tabs anim-reveal">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="fullstack">Full Stack</button>
+                <button class="filter-tab" data-filter="ai">AI / ML</button>
+                <button class="filter-tab" data-filter="devops">DevOps</button>
+                <button class="filter-tab" data-filter="genai">GenAI</button>
             </div>
         </div>
     </section>
 
-    <!-- Projects Grid -->
-    <section class="all-projects-section">
+    <!-- All Projects -->
+    <section class="all-projects">
+        <div class="floating-blobs">
+            <div class="blob blob-4"></div>
+            <div class="blob blob-5"></div>
+            <div class="blob blob-2"></div>
+        </div>
         <div class="container">
-            <div class="all-projects-grid">
-                
-                <!-- Project 1 -->
-                <article class="project-item reveal-up" data-category="genai ai">
-                    <div class="project-item-image">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="AI Chatbot Platform">
-                        <div class="project-item-overlay">
-                            <div class="overlay-buttons">
-                                <a href="#" class="overlay-btn" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                                    </svg>
-                                    GitHub
-                                </a>
-                                <a href="#" class="overlay-btn live" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                        <polyline points="15 3 21 3 21 9"/>
-                                        <line x1="10" y1="14" x2="21" y2="3"/>
-                                    </svg>
-                                    Live
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-item-content">
-                        <div class="project-item-meta">
-                            <span class="project-item-category">GenAI</span>
-                            <span class="project-item-year">2024</span>
-                        </div>
-                        <h3 class="project-item-title">AI Chatbot Platform</h3>
-                        <p class="project-item-desc">Advanced conversational AI with multi-model support, RAG capabilities, and real-time streaming.</p>
-                        <div class="project-item-tech">
-                            <span>Python</span>
-                            <span>LangChain</span>
-                            <span>OpenAI</span>
-                            <span>FastAPI</span>
-                        </div>
-                    </div>
-                </article>
+            <div class="all-projects-grid" id="projectsGrid">
 
-                <!-- Project 2 -->
-                <article class="project-item reveal-up" data-category="fullstack">
-                    <div class="project-item-image">
-                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="E-Commerce Platform">
-                        <div class="project-item-overlay">
-                            <div class="overlay-buttons">
-                                <a href="#" class="overlay-btn" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                                    </svg>
-                                    GitHub
-                                </a>
-                                <a href="#" class="overlay-btn live" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                        <polyline points="15 3 21 3 21 9"/>
-                                        <line x1="10" y1="14" x2="21" y2="3"/>
-                                    </svg>
-                                    Live
-                                </a>
-                            </div>
+                <!-- 1 -->
+                <div class="project-card anim-reveal" data-category="genai">
+                    <div class="project-card-img">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="AI Chatbot Platform" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-btn">GitHub</a>
+                            <a href="#" class="project-btn project-btn--live">Live Demo</a>
                         </div>
                     </div>
-                    <div class="project-item-content">
-                        <div class="project-item-meta">
-                            <span class="project-item-category">Full Stack</span>
-                            <span class="project-item-year">2024</span>
-                        </div>
-                        <h3 class="project-item-title">E-Commerce Platform</h3>
-                        <p class="project-item-desc">Full-featured marketplace with real-time inventory, Stripe payments, and admin dashboard.</p>
-                        <div class="project-item-tech">
-                            <span>Next.js</span>
-                            <span>MongoDB</span>
-                            <span>Stripe</span>
-                            <span>Tailwind</span>
+                    <div class="project-card-body">
+                        <span class="project-tag">Generative AI</span>
+                        <h3 class="project-title">AI Chatbot Platform</h3>
+                        <p class="project-desc">Advanced conversational AI with multi-model support, RAG capabilities, and real-time streaming.</p>
+                        <div class="project-techs">
+                            <span>Python</span><span>LangChain</span><span>OpenAI</span><span>FastAPI</span>
                         </div>
                     </div>
-                </article>
+                </div>
 
-                <!-- Project 3 -->
-                <article class="project-item reveal-up" data-category="ai devops">
-                    <div class="project-item-image">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="ML Pipeline">
-                        <div class="project-item-overlay">
-                            <div class="overlay-buttons">
-                                <a href="#" class="overlay-btn" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                                    </svg>
-                                    GitHub
-                                </a>
-                                <a href="#" class="overlay-btn live" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                        <polyline points="15 3 21 3 21 9"/>
-                                        <line x1="10" y1="14" x2="21" y2="3"/>
-                                    </svg>
-                                    Live
-                                </a>
-                            </div>
+                <!-- 2 -->
+                <div class="project-card anim-reveal" data-category="fullstack">
+                    <div class="project-card-img">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="E-Commerce Platform" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-btn">GitHub</a>
+                            <a href="#" class="project-btn project-btn--live">Live Demo</a>
                         </div>
                     </div>
-                    <div class="project-item-content">
-                        <div class="project-item-meta">
-                            <span class="project-item-category">MLOps</span>
-                            <span class="project-item-year">2024</span>
-                        </div>
-                        <h3 class="project-item-title">Automated ML Pipeline</h3>
-                        <p class="project-item-desc">End-to-end MLOps pipeline with automated training, deployment, and monitoring.</p>
-                        <div class="project-item-tech">
-                            <span>Kubeflow</span>
-                            <span>MLflow</span>
-                            <span>Docker</span>
-                            <span>AWS</span>
+                    <div class="project-card-body">
+                        <span class="project-tag">Full Stack</span>
+                        <h3 class="project-title">E-Commerce Platform</h3>
+                        <p class="project-desc">Full-featured marketplace with Stripe payments, real-time inventory, and admin dashboard.</p>
+                        <div class="project-techs">
+                            <span>Next.js</span><span>MongoDB</span><span>Stripe</span><span>Tailwind</span>
                         </div>
                     </div>
-                </article>
+                </div>
 
-                <!-- Project 4 -->
-                <article class="project-item reveal-up" data-category="devops">
-                    <div class="project-item-image">
-                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Cloud Infrastructure">
-                        <div class="project-item-overlay">
-                            <div class="overlay-buttons">
-                                <a href="#" class="overlay-btn" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                                    </svg>
-                                    GitHub
-                                </a>
-                                <a href="#" class="overlay-btn live" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                        <polyline points="15 3 21 3 21 9"/>
-                                        <line x1="10" y1="14" x2="21" y2="3"/>
-                                    </svg>
-                                    Live
-                                </a>
-                            </div>
+                <!-- 3 -->
+                <div class="project-card anim-reveal" data-category="devops">
+                    <div class="project-card-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="ML Pipeline" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-btn">GitHub</a>
+                            <a href="#" class="project-btn project-btn--live">Live Demo</a>
                         </div>
                     </div>
-                    <div class="project-item-content">
-                        <div class="project-item-meta">
-                            <span class="project-item-category">DevOps</span>
-                            <span class="project-item-year">2024</span>
-                        </div>
-                        <h3 class="project-item-title">Cloud Infrastructure</h3>
-                        <p class="project-item-desc">IaC solution with Terraform and Kubernetes for multi-cloud deployment.</p>
-                        <div class="project-item-tech">
-                            <span>Terraform</span>
-                            <span>Kubernetes</span>
-                            <span>AWS</span>
-                            <span>GCP</span>
+                    <div class="project-card-body">
+                        <span class="project-tag">MLOps / DevOps</span>
+                        <h3 class="project-title">Automated ML Pipeline</h3>
+                        <p class="project-desc">End-to-end MLOps pipeline with automated training, model versioning, and deployment.</p>
+                        <div class="project-techs">
+                            <span>Kubeflow</span><span>MLflow</span><span>Docker</span><span>AWS</span>
                         </div>
                     </div>
-                </article>
+                </div>
 
-                <!-- Project 5 -->
-                <article class="project-item reveal-up" data-category="fullstack ai">
-                    <div class="project-item-image">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Analytics Dashboard">
-                        <div class="project-item-overlay">
-                            <div class="overlay-buttons">
-                                <a href="#" class="overlay-btn" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                                    </svg>
-                                    GitHub
-                                </a>
-                                <a href="#" class="overlay-btn live" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                        <polyline points="15 3 21 3 21 9"/>
-                                        <line x1="10" y1="14" x2="21" y2="3"/>
-                                    </svg>
-                                    Live
-                                </a>
-                            </div>
+                <!-- 4 -->
+                <div class="project-card anim-reveal" data-category="genai">
+                    <div class="project-card-img">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80" alt="AI Agent Framework" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-btn">GitHub</a>
+                            <a href="#" class="project-btn project-btn--live">Live Demo</a>
                         </div>
                     </div>
-                    <div class="project-item-content">
-                        <div class="project-item-meta">
-                            <span class="project-item-category">Full Stack</span>
-                            <span class="project-item-year">2023</span>
-                        </div>
-                        <h3 class="project-item-title">Real-time Analytics Dashboard</h3>
-                        <p class="project-item-desc">Interactive analytics platform with data streaming and AI insights.</p>
-                        <div class="project-item-tech">
-                            <span>React</span>
-                            <span>D3.js</span>
-                            <span>WebSocket</span>
-                            <span>Node.js</span>
+                    <div class="project-card-body">
+                        <span class="project-tag">Agentic AI</span>
+                        <h3 class="project-title">AI Agent Framework</h3>
+                        <p class="project-desc">Autonomous AI agents with chain-of-thought reasoning and multi-agent orchestration.</p>
+                        <div class="project-techs">
+                            <span>CrewAI</span><span>LangGraph</span><span>Python</span><span>Redis</span>
                         </div>
                     </div>
-                </article>
+                </div>
 
-                <!-- Project 6 -->
-                <article class="project-item reveal-up" data-category="genai ai">
-                    <div class="project-item-image">
-                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80" alt="AI Agent Framework">
-                        <div class="project-item-overlay">
-                            <div class="overlay-buttons">
-                                <a href="#" class="overlay-btn" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                                    </svg>
-                                    GitHub
-                                </a>
-                                <a href="#" class="overlay-btn live" target="_blank">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                        <polyline points="15 3 21 3 21 9"/>
-                                        <line x1="10" y1="14" x2="21" y2="3"/>
-                                    </svg>
-                                    Live
-                                </a>
-                            </div>
+                <!-- 5 -->
+                <div class="project-card anim-reveal" data-category="ai">
+                    <div class="project-card-img">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80" alt="Image Recognition API" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-btn">GitHub</a>
+                            <a href="#" class="project-btn project-btn--live">Live Demo</a>
                         </div>
                     </div>
-                    <div class="project-item-content">
-                        <div class="project-item-meta">
-                            <span class="project-item-category">Agentic AI</span>
-                            <span class="project-item-year">2024</span>
-                        </div>
-                        <h3 class="project-item-title">AI Agent Framework</h3>
-                        <p class="project-item-desc">Autonomous AI agents with tool use, reasoning, and task orchestration.</p>
-                        <div class="project-item-tech">
-                            <span>CrewAI</span>
-                            <span>LangGraph</span>
-                            <span>Python</span>
-                            <span>Redis</span>
+                    <div class="project-card-body">
+                        <span class="project-tag">AI / ML</span>
+                        <h3 class="project-title">Image Recognition API</h3>
+                        <p class="project-desc">Real-time image classification and object detection API using deep learning models.</p>
+                        <div class="project-techs">
+                            <span>PyTorch</span><span>OpenCV</span><span>FastAPI</span><span>Docker</span>
                         </div>
                     </div>
-                </article>
+                </div>
+
+                <!-- 6 -->
+                <div class="project-card anim-reveal" data-category="fullstack">
+                    <div class="project-card-img">
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&q=80" alt="Social Dashboard" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-btn">GitHub</a>
+                            <a href="#" class="project-btn project-btn--live">Live Demo</a>
+                        </div>
+                    </div>
+                    <div class="project-card-body">
+                        <span class="project-tag">Full Stack</span>
+                        <h3 class="project-title">Social Dashboard</h3>
+                        <p class="project-desc">Real-time social media analytics dashboard with interactive charts and automated reporting.</p>
+                        <div class="project-techs">
+                            <span>React</span><span>Node.js</span><span>PostgreSQL</span><span>D3.js</span>
+                        </div>
+                    </div>
+                </div>
 
             </div>
         </div>
@@ -578,53 +200,37 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span class="footer-logo">JUNAID</span>
-                    <p>Building the future, one line of code at a time.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="index.html#work">Work</a>
-                    <a href="index.html#about">About</a>
-                    <a href="index.html#services">Services</a>
-                    <a href="index.html#contact">Contact</a>
-                </div>
+        <div class="container footer-inner">
+            <span class="nav-logo">&lt;junaid khalid/&gt;</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#stack">Stack</a>
+                <a href="#">Projects</a>
+                <a href="index.html#contact">Contact</a>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Junaid Khalid. All rights reserved.</p>
-                <p>Crafted with passion & code.</p>
-            </div>
+            <p class="footer-copy">&copy; 2024 Junaid Khalid. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="script.js"></script>
     <script>
-        // Filter functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const projects = document.querySelectorAll('.project-item');
+        /* ======== PROJECT FILTER TABS ======== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.filter-tab');
+            const cards = document.querySelectorAll('#projectsGrid .project-card');
 
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const filter = tab.dataset.filter;
 
-                    const filter = btn.getAttribute('data-filter');
-
-                    projects.forEach(project => {
-                        const categories = project.getAttribute('data-category');
-                        
-                        if (filter === 'all' || categories.includes(filter)) {
-                            project.classList.remove('hidden');
-                            project.style.opacity = '1';
-                            project.style.transform = 'translateY(0)';
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.classList.remove('hidden-card');
                         } else {
-                            project.style.opacity = '0';
-                            project.style.transform = 'translateY(20px)';
-                            setTimeout(() => {
-                                project.classList.add('hidden');
-                            }, 300);
+                            card.classList.add('hidden-card');
                         }
                     });
                 });
