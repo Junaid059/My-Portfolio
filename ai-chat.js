@@ -18,7 +18,7 @@ const GROQ_MODEL = 'llama-3.3-70b-versatile';
 
 // ─── KNOWLEDGE BASE ─────────────────────────────────────────────────
 const KB = {
-    identity: `Junaid Khalid — software engineer based in Karachi, Pakistan. Works remotely with teams worldwide. 3+ years full-stack experience across product, applied AI, and infrastructure. Currently available for new work — freelance, contract, or full-time. Email: junaidkhalid2001@gmail.com. GitHub: github.com/Junaid059. LinkedIn: linkedin.com/in/junaid-khalid-a9947b20b.`,
+    identity: `Junaid Khalid — software engineer based in Islamabad, Pakistan. Works remotely with teams worldwide. 3+ years full-stack experience across product, applied AI, and infrastructure. Currently available for new work — freelance, contract, or full-time. Email: junaidkhalid2001@gmail.com. GitHub: github.com/Junaid059. LinkedIn: linkedin.com/in/junaid-khalid-a9947b20b.`,
 
     skills: {
         frontend: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Redux', 'Zustand'],
