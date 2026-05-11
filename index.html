@@ -4,284 +4,370 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Junaid Khalid — Software Engineer</title>
-    <meta name="description" content="Software Engineer specializing in Full-Stack Development, AI/ML, and DevOps.">
+    <meta name="description" content="Software engineer working on full-stack products, applied AI, and infrastructure.">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- Preloader -->
-    <div class="preloader" id="preloader">
-        <div class="preloader-inner">
-            <div class="preloader-text">JUNAID KHALID</div>
-            <div class="preloader-bar-wrap">
-                <div class="preloader-bar"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sidebar Nav -->
-    <nav class="sidebar" id="sidebar">
-        <div class="sidebar-logo">
-            <a href="#home">JK</a>
-        </div>
-        <div class="sidebar-progress-track">
-            <div class="sidebar-progress-fill" id="scrollProgress"></div>
-        </div>
+<header class="nav">
+    <a href="#top" class="logo">Junaid Khalid</a>
+    <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
     </nav>
-
-    <!-- Menu Toggle (all screens, top-right) -->
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-        <span></span><span></span>
+    <button class="nav-cta nav-cta-ai" id="openChat" type="button">
+        <span class="ai-pulse"></span>
+        Ask AI
     </button>
+</header>
 
-    <!-- Right-side Menu Panel -->
-    <div class="menu-panel" id="menuPanel">
-        <div class="menu-panel-content">
-            <div class="menu-columns">
-                <div class="mobile-menu-section">
-                    <span class="mobile-menu-label">SOCIAL</span>
-                    <ul>
-                        <li><a href="https://github.com/Junaid059" target="_blank" rel="noopener noreferrer">Github</a></li>
-                        <li><a href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener noreferrer">Linkedin</a></li>
-                        <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-                        <li><a href="#" target="_blank" rel="noopener noreferrer">Old Version</a></li>
-                    </ul>
+<main>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+        <span class="eyebrow">
+            <span class="dot"></span> Available for new work
+        </span>
+        <h1>
+            Hi, I'm Junaid — a <em>software engineer</em>
+            building <span class="underline">clean, performant</span> products
+            for the web.
+        </h1>
+        <p class="sub">
+            Three years of full-stack experience across product, AI,
+            and infrastructure. Based in Karachi, working remotely with
+            teams worldwide.
+        </p>
+
+        <!-- AI ASK BAR — the hero's primary action -->
+        <button class="ask-bar" id="openChatHero" type="button" aria-label="Open AI chat">
+            <span class="ask-bar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
+            </span>
+            <span class="ask-bar-text">
+                <span class="ask-bar-label">Ask my AI anything</span>
+                <span class="ask-bar-rotator" aria-hidden="true">
+                    <span>Can you build me an e-commerce site?</span>
+                    <span>What's your experience with AI agents?</span>
+                    <span>Can you make me a RAG chatbot for my docs?</span>
+                    <span>What's your tech stack?</span>
+                    <span>How do I hire you?</span>
+                </span>
+            </span>
+            <kbd class="ask-bar-kbd"><span>⌘</span>K</kbd>
+        </button>
+
+        <div class="hero-actions">
+            <a href="#work" class="btn btn-ghost">See my work</a>
+            <a href="mailto:junaidkhalid2001@gmail.com" class="btn-link">junaidkhalid2001@gmail.com ↗</a>
+        </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+        <div class="section-head">
+            <span class="kicker">Selected Work</span>
+            <h2>Things I've <em>built</em> recently</h2>
+            <p>A few projects from the last couple of years — products, platforms, and a handful of experiments.</p>
+        </div>
+
+        <div class="work-list">
+            <a class="work-item" href="project-detail.html?project=ai-chatbot" style="--accent-color: #ec4899;">
+                <div class="work-num">01</div>
+                <div class="work-info">
+                    <div class="work-meta">
+                        <span class="work-year">2024</span>
+                        <span class="work-dot">•</span>
+                        <span class="work-cat">AI / Platform</span>
+                    </div>
+                    <h3>AI Chatbot Platform</h3>
+                    <p>Multi-model conversational AI with retrieval-augmented generation and real-time WebSocket streaming.</p>
+                    <div class="tags">
+                        <span>Python</span><span>LangChain</span><span>FastAPI</span><span>React</span>
+                    </div>
                 </div>
-                <div class="mobile-menu-section">
-                    <span class="mobile-menu-label">MENU</span>
-                    <ul>
-                        <li><span class="menu-dot" style="--dot-color: #f5c542"></span><a href="#home">Home</a></li>
-                        <li><span class="menu-dot" style="--dot-color: #4ea8f7"></span><a href="#about">About Me</a></li>
-                        <li><span class="menu-dot" style="--dot-color: #3ddc84"></span><a href="#experience">Experience</a></li>
-                        <li><span class="menu-dot" style="--dot-color: #a78bfa"></span><a href="#projects">Projects</a></li>
-                    </ul>
+                <div class="work-arrow">→</div>
+            </a>
+
+            <a class="work-item" href="project-detail.html?project=ecommerce" style="--accent-color: #0891b2;">
+                <div class="work-num">02</div>
+                <div class="work-info">
+                    <div class="work-meta">
+                        <span class="work-year">2024</span>
+                        <span class="work-dot">•</span>
+                        <span class="work-cat">Full-stack / Commerce</span>
+                    </div>
+                    <h3>E-Commerce Platform</h3>
+                    <p>Full-featured marketplace with Stripe payments, real-time inventory, and an admin dashboard.</p>
+                    <div class="tags">
+                        <span>Next.js</span><span>MongoDB</span><span>Stripe</span>
+                    </div>
+                </div>
+                <div class="work-arrow">→</div>
+            </a>
+
+            <a class="work-item" href="project-detail.html?project=ml-pipeline" style="--accent-color: #16a34a;">
+                <div class="work-num">03</div>
+                <div class="work-info">
+                    <div class="work-meta">
+                        <span class="work-year">2024</span>
+                        <span class="work-dot">•</span>
+                        <span class="work-cat">MLOps / Infra</span>
+                    </div>
+                    <h3>Automated ML Pipeline</h3>
+                    <p>End-to-end MLOps with automated training, model versioning, A/B testing, and one-click deployment.</p>
+                    <div class="tags">
+                        <span>Kubeflow</span><span>MLflow</span><span>AWS</span>
+                    </div>
+                </div>
+                <div class="work-arrow">→</div>
+            </a>
+
+            <a class="work-item" href="project-detail.html?project=ai-agent" style="--accent-color: #7c3aed;">
+                <div class="work-num">04</div>
+                <div class="work-info">
+                    <div class="work-meta">
+                        <span class="work-year">2024</span>
+                        <span class="work-dot">•</span>
+                        <span class="work-cat">AI / Agents</span>
+                    </div>
+                    <h3>AI Agent Framework</h3>
+                    <p>Autonomous agents with chain-of-thought reasoning, tool usage, and multi-agent orchestration.</p>
+                    <div class="tags">
+                        <span>CrewAI</span><span>LangGraph</span><span>Redis</span>
+                    </div>
+                </div>
+                <div class="work-arrow">→</div>
+            </a>
+
+            <a class="work-item" href="project-detail.html?project=devops-dashboard" style="--accent-color: #ea580c;">
+                <div class="work-num">05</div>
+                <div class="work-info">
+                    <div class="work-meta">
+                        <span class="work-year">2023</span>
+                        <span class="work-dot">•</span>
+                        <span class="work-cat">DevOps / Tools</span>
+                    </div>
+                    <h3>DevOps Dashboard</h3>
+                    <p>Centralized monitoring aggregating metrics from cloud services, CI/CD pipelines, and Kubernetes.</p>
+                    <div class="tags">
+                        <span>React</span><span>Node</span><span>Kubernetes</span>
+                    </div>
+                </div>
+                <div class="work-arrow">→</div>
+            </a>
+
+            <a class="work-item" href="project-detail.html?project=portfolio-ai" style="--accent-color: #b8410e;">
+                <div class="work-num">06</div>
+                <div class="work-info">
+                    <div class="work-meta">
+                        <span class="work-year">2025</span>
+                        <span class="work-dot">•</span>
+                        <span class="work-cat">Web / AI</span>
+                    </div>
+                    <h3>Portfolio with AI Chat</h3>
+                    <p>Developer portfolio with an integrated AI chatbot trained on personal data using RAG.</p>
+                    <div class="tags">
+                        <span>Next.js</span><span>OpenAI</span><span>Vercel</span>
+                    </div>
+                </div>
+                <div class="work-arrow">→</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT + STACK -->
+    <section class="section about-section" id="about">
+        <div class="about-grid">
+            <div>
+                <div class="section-head">
+                    <span class="kicker">About</span>
+                    <h2>A bit <em>about</em> me</h2>
+                </div>
+                <div class="prose">
+                    <p>I'm a software engineer focused on building products that feel quick and considered. Most of my work lives between product and platform — close enough to users to know what's missing, deep enough into the stack to fix it.</p>
+                    <p>I've shipped chatbots, marketplaces, internal tools, and a handful of ML pipelines for early-stage teams. I care about how a thing performs after a year, not just on launch day.</p>
+                    <p>Outside work I read non-fiction, lift, and try to write more than I scroll.</p>
                 </div>
             </div>
-            <div class="mobile-menu-section menu-contact">
-                <span class="mobile-menu-label">GET IN TOUCH</span>
-                <a href="mailto:junaidkhalid2001@gmail.com" class="mobile-menu-email">junaidkhalid2001@gmail.com</a>
+
+            <div class="stack">
+                <div class="section-head">
+                    <span class="kicker">Toolkit</span>
+                    <h2>My <em>stack</em></h2>
+                </div>
+                <div class="stack-list">
+                    <div>
+                        <h4>Frontend</h4>
+                        <p>TypeScript, React, Next.js, Tailwind</p>
+                    </div>
+                    <div>
+                        <h4>Backend</h4>
+                        <p>Node.js, Python, FastAPI, Django</p>
+                    </div>
+                    <div>
+                        <h4>Data</h4>
+                        <p>PostgreSQL, MongoDB, Redis</p>
+                    </div>
+                    <div>
+                        <h4>Infra</h4>
+                        <p>Docker, Kubernetes, AWS, GitHub Actions</p>
+                    </div>
+                </div>
             </div>
         </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+        <div class="section-head">
+            <span class="kicker">Experience</span>
+            <h2>Where I've <em>worked</em></h2>
+            <p>Roles, most recent first.</p>
+        </div>
+
+        <ul class="exp">
+            <li>
+                <span class="when">2024 — Now</span>
+                <div>
+                    <h3>Freelance / Independent</h3>
+                    <p>Full-stack and AI engineer for early-stage startups across product, platform, and infrastructure.</p>
+                </div>
+            </li>
+            <li>
+                <span class="when">2023 — 2024</span>
+                <div>
+                    <h3>Various Startups</h3>
+                    <p>Software engineer across product and platform teams — feature delivery, code review, on-call.</p>
+                </div>
+            </li>
+            <li>
+                <span class="when">2022 — 2023</span>
+                <div>
+                    <h3>Remote Projects</h3>
+                    <p>Frontend developer on contract engagements — marketing sites, dashboards, design-system work.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+        <div class="section-head center">
+            <span class="kicker">Contact</span>
+            <h2>Let's <em>work</em> together</h2>
+            <p>Have a project, role, or problem worth solving? I usually reply within a day.</p>
+        </div>
+        <a href="mailto:junaidkhalid2001@gmail.com" class="big-email">junaidkhalid2001@gmail.com</a>
+        <div class="socials">
+            <a href="https://github.com/Junaid059" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://x.com/JunaidKhalid059" target="_blank" rel="noopener">Twitter / X</a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <span>© 2026 Junaid Khalid</span>
+    <span>Built and maintained by hand.</span>
+</footer>
+
+<!-- AI CHAT — Command palette style -->
+<div class="cmdk-overlay" id="chatOverlay"></div>
+<div class="cmdk" id="chatDrawer" aria-hidden="true" role="dialog" aria-label="AI assistant">
+    <div class="cmdk-shell">
+        <div class="cmdk-glow"></div>
+
+        <header class="cmdk-header">
+            <div class="cmdk-title">
+                <div class="cmdk-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
+                </div>
+                <div>
+                    <h3>Junaid's AI</h3>
+                    <p><span class="cmdk-status-dot"></span> Llama 3.3 70B • Live</p>
+                </div>
+            </div>
+            <div class="cmdk-header-actions">
+                <button class="cmdk-icon-btn" id="resetChat" type="button" aria-label="New chat" title="New chat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
+                <button class="cmdk-icon-btn" id="closeChat" type="button" aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18 M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="cmdk-body" id="chatBody">
+            <div class="cmdk-welcome">
+                <div class="cmdk-orb">
+                    <div class="cmdk-orb-inner"></div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
+                </div>
+                <h4>What can I help you with?</h4>
+                <p>I know everything about Junaid's work, skills, and how he can help you. Ask me anything — or pick a starter below.</p>
+
+                <div class="cmdk-suggestions">
+                    <div class="cmdk-sug-group">
+                        <span class="cmdk-sug-label">Hire him</span>
+                        <button class="cmdk-sug" data-q="Can you build me an e-commerce site with Stripe payments, a product catalog, and an admin dashboard?">
+                            <span class="cmdk-sug-emoji">🛒</span>
+                            <span>Build me an e-commerce site</span>
+                        </button>
+                        <button class="cmdk-sug" data-q="Can you build me an AI chatbot with RAG that answers questions from my company's documentation?">
+                            <span class="cmdk-sug-emoji">🤖</span>
+                            <span>Build me a RAG chatbot</span>
+                        </button>
+                        <button class="cmdk-sug" data-q="I need a SaaS dashboard for my analytics product. Can you build it?">
+                            <span class="cmdk-sug-emoji">📊</span>
+                            <span>Build me a SaaS dashboard</span>
+                        </button>
+                    </div>
+                    <div class="cmdk-sug-group">
+                        <span class="cmdk-sug-label">Learn about him</span>
+                        <button class="cmdk-sug" data-q="What's Junaid's experience with AI, LLMs, and agents?">
+                            <span class="cmdk-sug-emoji">⚡</span>
+                            <span>AI / LLM experience</span>
+                        </button>
+                        <button class="cmdk-sug" data-q="Walk me through his tech stack — frontend, backend, infra, AI.">
+                            <span class="cmdk-sug-emoji">🛠</span>
+                            <span>Tech stack</span>
+                        </button>
+                        <button class="cmdk-sug" data-q="What's his most impressive project and why?">
+                            <span class="cmdk-sug-emoji">✨</span>
+                            <span>Best project</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form class="cmdk-input-bar" id="chatForm">
+            <div class="cmdk-input-wrap">
+                <span class="cmdk-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
+                </span>
+                <input type="text" id="chatInput" placeholder="Ask anything…" autocomplete="off" required>
+                <button type="submit" id="chatSend" aria-label="Send">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+                </button>
+            </div>
+            <div class="cmdk-footer-hints">
+                <span><kbd>↵</kbd> send</span>
+                <span><kbd>esc</kbd> close</span>
+                <span><kbd>⌘</kbd><kbd>K</kbd> toggle</span>
+            </div>
+        </form>
     </div>
-    <div class="menu-backdrop" id="menuBackdrop"></div>
+</div>
 
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <div class="hero-left">
-                <h1 class="hero-title">
-                    <span class="hero-title-green">SOFTWARE</span>
-                    <span class="hero-title-white">ENGINEER</span>
-                </h1>
-                <p class="hero-greeting">Hi! I'm <strong>Junaid Khalid.</strong> A passionate Software Engineer with expertise in building high-performance, scalable web applications and AI-powered solutions.</p>
-                <a href="mailto:junaidkhalid2001@gmail.com" class="btn-primary">HIRE ME</a>
-            </div>
-            <div class="hero-right">
-                <div class="stat">
-                    <span class="stat-num" data-count="3">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Years of Experience</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-num" data-count="50">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Completed Projects</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-num" data-count="5000">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Hours Worked</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== ABOUT ===================== -->
-    <section class="about-section" id="about">
-        <div class="container">
-            <div class="about-quote">
-                <h2>I believe in building software that makes a real impact, ensuring that every project I work on is engineered for performance, scalability, and exceptional user experience.</h2>
-            </div>
-            <div class="about-intro-row anim-up">
-                <span class="about-label">This is me.</span>
-                <div class="about-label-line"></div>
-            </div>
-            <div class="about-grid">
-                <div class="about-text-col">
-                    <h3 class="about-name anim-up">Hi, I'm Junaid.</h3>
-                </div>
-                <div class="about-bio-col">
-                    <p class="about-bio anim-up">I'm a Software Engineer dedicated to turning ideas into powerful digital solutions. I specialize in creating seamless and intuitive user experiences with modern web technologies and AI.</p>
-                    <p class="about-bio anim-up">My approach focuses on creating scalable, high-performing solutions tailored to both user needs and business objectives. By prioritizing performance, accessibility, and responsiveness, I strive to deliver experiences that not only engage users but also drive tangible results.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== TECH STACK ===================== -->
-    <section class="stack-section" id="stack">
-        <div class="container">
-            <h2 class="section-title stack-title"><span class="spinner">✳</span> MY STACK</h2>
-
-            <div class="stack-category">
-                <h3 class="stack-cat-label">FRONTEND</h3>
-                <div class="stack-items">
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"><span>JavaScript</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript"><span>TypeScript</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"><span>React</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js"><span>Next.js</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS"><span>Tailwind CSS</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" alt="Sass"><span>Sass</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap"><span>Bootstrap</span></div>
-                </div>
-            </div>
-
-            <div class="stack-category">
-                <h3 class="stack-cat-label">BACKEND</h3>
-                <div class="stack-items">
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js"><span>Node.js</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js"><span>Express.js</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="Django"><span>Django</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="FastAPI"><span>FastAPI</span></div>
-                </div>
-            </div>
-
-            <div class="stack-category">
-                <h3 class="stack-cat-label">DEVOPS</h3>
-                <div class="stack-items">
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" alt="Nginx"><span>Nginx</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"><span>Docker</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure DevOps"><span>Azure DevOps</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="GitHub Actions"><span>GitHub Actions</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Jenkins"><span>Jenkins</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/circleci/circleci-plain.svg" alt="CI/CD"><span>CI/CD</span></div>
-                </div>
-            </div>
-
-            <div class="stack-category">
-                <h3 class="stack-cat-label">DATABASE</h3>
-                <div class="stack-items">
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB"><span>MongoDB</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL"><span>PostgreSQL</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><span>MySQL</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis"><span>Redis</span></div>
-                </div>
-            </div>
-
-            <div class="stack-category">
-                <h3 class="stack-cat-label">TOOLS</h3>
-                <div class="stack-items">
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><span>Git</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes"><span>Kubernetes</span></div>
-                    <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS"><span>AWS</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== EXPERIENCE ===================== -->
-    <section class="experience-section" id="experience">
-        <div class="container">
-            <h2 class="section-title stack-title"><span class="spinner">✳</span> MY EXPERIENCE</h2>
-            <div class="exp-list">
-                <div class="exp-item">
-                    <div class="exp-left">
-                        <h3 class="exp-company">Freelance / Independent</h3>
-                        <p class="exp-role">Full Stack Developer & AI Engineer</p>
-                    </div>
-                    <div class="exp-right">
-                        <span class="exp-date">2024 — Present</span>
-                    </div>
-                </div>
-                <div class="exp-item">
-                    <div class="exp-left">
-                        <h3 class="exp-company">Various Startups</h3>
-                        <p class="exp-role">Software Engineer</p>
-                    </div>
-                    <div class="exp-right">
-                        <span class="exp-date">2023 — 2024</span>
-                    </div>
-                </div>
-                <div class="exp-item">
-                    <div class="exp-left">
-                        <h3 class="exp-company">Remote Projects</h3>
-                        <p class="exp-role">Frontend Developer</p>
-                    </div>
-                    <div class="exp-right">
-                        <span class="exp-date">2022 — 2023</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== PROJECTS ===================== -->
-    <section class="projects-section" id="projects">
-        <div class="container">
-            <h2 class="section-title stack-title"><span class="spinner">✳</span> SELECTED PROJECTS</h2>
-
-            <!-- Floating project thumbnail that follows cursor -->
-            <div class="project-hover-img" id="projectHoverImg">
-                <img src="" alt="Project Preview" id="projectHoverImgSrc">
-            </div>
-
-            <div class="projects-list">
-                <a href="project-detail.html?project=ai-chatbot" class="project-row" data-thumbnail="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80">
-                    <span class="project-num">_01.</span>
-                    <span class="project-name">AI Chatbot Platform</span>
-                    <span class="project-techs-inline">Python &middot; LangChain &middot; OpenAI &middot; FastAPI</span>
-                </a>
-                <a href="project-detail.html?project=ecommerce" class="project-row" data-thumbnail="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80">
-                    <span class="project-num">_02.</span>
-                    <span class="project-name">E-Commerce Platform</span>
-                    <span class="project-techs-inline">Next.js &middot; MongoDB &middot; Stripe &middot; Tailwind</span>
-                </a>
-                <a href="project-detail.html?project=ml-pipeline" class="project-row" data-thumbnail="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80">
-                    <span class="project-num">_03.</span>
-                    <span class="project-name">Automated ML Pipeline</span>
-                    <span class="project-techs-inline">Kubeflow &middot; MLflow &middot; Docker &middot; AWS</span>
-                </a>
-                <a href="project-detail.html?project=ai-agent" class="project-row" data-thumbnail="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80">
-                    <span class="project-num">_04.</span>
-                    <span class="project-name">AI Agent Framework</span>
-                    <span class="project-techs-inline">CrewAI &middot; LangGraph &middot; Python &middot; Redis</span>
-                </a>
-                <a href="project-detail.html?project=devops-dashboard" class="project-row" data-thumbnail="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80">
-                    <span class="project-num">_05.</span>
-                    <span class="project-name">DevOps Dashboard</span>
-                    <span class="project-techs-inline">React &middot; Node.js &middot; Docker &middot; Kubernetes</span>
-                </a>
-                <a href="project-detail.html?project=portfolio-ai" class="project-row" data-thumbnail="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80">
-                    <span class="project-num">_06.</span>
-                    <span class="project-name">Portfolio with AI Chat</span>
-                    <span class="project-techs-inline">Next.js &middot; OpenAI &middot; Tailwind &middot; Vercel</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== CONTACT ===================== -->
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <div class="contact-cta anim-up">
-                <p class="contact-label">Have a project in mind?</p>
-                <a href="mailto:junaidkhalid2001@gmail.com" class="contact-email">junaidkhalid2001@gmail.com</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <span class="footer-credit">Design & built by Junaid Khalid</span>
-            <div class="footer-links">
-                <a href="https://github.com/Junaid059" target="_blank" rel="noopener noreferrer">Github</a>
-                <a href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://x.com/JunaidKhalid059" target="_blank" rel="noopener noreferrer">Twitter / X</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
+<script src="ai-chat.js"></script>
 </body>
 </html>
