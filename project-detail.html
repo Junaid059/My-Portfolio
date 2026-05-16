@@ -60,25 +60,29 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const projects = {
-        'ai-chatbot': {
-            title: 'AI Chatbot Platform',
+        'bookmyshow': {
+            title: 'BookMyShow Clone',
             year: '2024',
-            tech: 'Python, LangChain, OpenAI, FastAPI, React, WebSocket, Redis',
+            tech: 'React, FastAPI, Python, MongoDB, Redis, WebSocket, Stripe',
             description: `<h3>Overview</h3>
-                <p>A conversational AI platform with multi-model support, retrieval-augmented generation, and real-time streaming responses.</p>
+                <p>A full-featured event and movie ticket booking platform inspired by BookMyShow, with real-time seat selection, payments, and an integrated AI customer support chatbot.</p>
                 <h3>Highlights</h3>
                 <ul>
-                    <li>Multi-model routing — switchable per conversation</li>
-                    <li>RAG pipeline for document-grounded answers with vector search</li>
-                    <li>Real-time streaming via WebSockets</li>
-                    <li>Conversation memory and context management</li>
-                    <li>Admin dashboard with analytics and usage metrics</li>
+                    <li>Movie and event browsing with search, filters, and categories</li>
+                    <li>Real-time seat selection with live availability updates</li>
+                    <li>Secure payment integration with booking confirmation</li>
+                    <li>User profiles with booking history and e-tickets</li>
+                    <li>Admin panel for managing movies, events, venues, and showtimes</li>
+                    <li>AI-powered customer support chatbot for instant help</li>
+                    <li>Reviews and ratings system</li>
+                    <li>Location-based event and cinema discovery</li>
+                    <li>Email and SMS notifications for bookings</li>
                 </ul>
                 <h3>Role</h3>
-                <p>Full-stack developer. Built end-to-end — APIs, RAG pipeline, streaming layer, frontend, AWS deployment.</p>`,
+                <p>Full-stack developer. Built the FastAPI backend, React frontend, real-time seat booking system, payment flow, and customer support chatbot.</p>`,
             images: [
-                'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1400&q=80',
-                'https://images.unsplash.com/photo-1676299081847-824916de030a?w=1400&q=80'
+                'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400&q=80',
+                'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1400&q=80'
             ],
             links: { github: 'https://github.com/Junaid059' }
         },
@@ -104,93 +108,73 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             links: { github: 'https://github.com/Junaid059' }
         },
-        'ml-pipeline': {
-            title: 'Automated ML Pipeline',
+        'mypsychologist': {
+            title: 'MyPsychologist App',
+            year: '2026',
+            tech: 'Next.js, MongoDB, Docker, GitHub Actions, CI/CD',
+            description: `<h3>Overview</h3>
+                <p>A psychologist appointment booking platform with three role-based dashboards for users, psychologists, and admins, featuring integrated JazzCash payments.</p>
+                <h3>Highlights</h3>
+                <ul>
+                    <li>Three dedicated dashboards — User, Psychologist, and Admin</li>
+                    <li>JazzCash payment integration for seamless transactions</li>
+                    <li>Appointment scheduling and management system</li>
+                    <li>Role-based access control and authentication</li>
+                    <li>Dockerized deployment with CI/CD via GitHub Actions</li>
+                </ul>
+                <h3>Role</h3>
+                <p>Full-stack developer. Built all three dashboards, integrated JazzCash payments, and handled deployment.</p>`,
+            images: [
+                'images/mypsychologist1.png',
+                'images/mypsychologist2.png',
+                'images/mypsychologist3.png'
+            ],
+            links: { live: 'https://my-psychologist-dzzo-fj0lysijf-junaid-khalids-projects-f8dde61c.vercel.app/' }
+        },
+        'preproot-lms': {
+            title: 'PrepRoot LMS',
             year: '2024',
-            tech: 'Kubeflow, MLflow, Docker, AWS, Python, TensorFlow',
+            tech: 'Next.js, MongoDB, Mongoose, Docker, GitHub Actions, CI/CD',
             description: `<h3>Overview</h3>
-                <p>An end-to-end MLOps pipeline with automated training, model versioning, A/B testing, and one-click deployment.</p>
+                <p>A learning management system with separate dashboards for students and admins, enabling course management, progress tracking, and content delivery.</p>
                 <h3>Highlights</h3>
                 <ul>
-                    <li>Automated training with hyperparameter tuning</li>
-                    <li>Model versioning and experiment tracking via MLflow</li>
-                    <li>Containerized deployments on Docker and Kubernetes</li>
-                    <li>A/B testing framework for model comparison</li>
-                    <li>CI/CD integration for continuous deployment</li>
+                    <li>Dedicated Student and Admin dashboards</li>
+                    <li>Course content management and delivery</li>
+                    <li>Student progress tracking and analytics</li>
+                    <li>Dockerized deployment with CI/CD via GitHub Actions</li>
+                    <li>Responsive design for all devices</li>
                 </ul>
                 <h3>Role</h3>
-                <p>ML engineer. Designed and implemented the pipeline from ingestion to serving, with monitoring and alerting.</p>`,
+                <p>Full-stack developer. Built both dashboards, backend APIs, and deployment pipeline.</p>`,
             images: [
-                'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80',
-                'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=1400&q=80'
+                'images/preproot1.png',
+                'images/preproot2.png',
+                'images/preproot3.png',
+                'images/preproot4.png'
             ],
-            links: { github: 'https://github.com/Junaid059' }
+            links: { live: 'https://prep-root.vercel.app/' }
         },
-        'ai-agent': {
-            title: 'AI Agent Framework',
-            year: '2024',
-            tech: 'CrewAI, LangGraph, Python, Redis, FastAPI, React',
-            description: `<h3>Overview</h3>
-                <p>Autonomous AI agents with chain-of-thought reasoning, tool usage, and multi-agent orchestration.</p>
-                <h3>Highlights</h3>
-                <ul>
-                    <li>Multi-agent orchestration with role-based delegation</li>
-                    <li>Step-by-step reasoning with full transparency</li>
-                    <li>Tool integration — web search, code execution, file I/O</li>
-                    <li>Persistent memory across sessions</li>
-                    <li>Real-time activity monitoring dashboard</li>
-                </ul>
-                <h3>Role</h3>
-                <p>AI engineer. Designed the architecture, built the orchestration layer, shipped the monitoring frontend.</p>`,
-            images: [
-                'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1400&q=80',
-                'https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=1400&q=80'
-            ],
-            links: { github: 'https://github.com/Junaid059' }
-        },
-        'devops-dashboard': {
-            title: 'DevOps Dashboard',
-            year: '2023',
-            tech: 'React, Node.js, Docker, Kubernetes, Prometheus, Grafana',
-            description: `<h3>Overview</h3>
-                <p>A centralized monitoring dashboard aggregating metrics from cloud services, CI/CD pipelines, and container platforms.</p>
-                <h3>Highlights</h3>
-                <ul>
-                    <li>Real-time infrastructure metrics</li>
-                    <li>CI/CD pipeline visualization and status tracking</li>
-                    <li>Container health monitoring with Kubernetes integration</li>
-                    <li>Alert management with custom thresholds</li>
-                    <li>Historical trend analysis</li>
-                </ul>
-                <h3>Role</h3>
-                <p>Full-stack developer. React frontend, Node.js aggregation backend, Prometheus/Grafana integrations.</p>`,
-            images: [
-                'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80',
-                'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80'
-            ],
-            links: { github: 'https://github.com/Junaid059' }
-        },
-        'portfolio-ai': {
-            title: 'Portfolio with AI Chat',
+        'wifi-vision': {
+            title: 'WiFi Vision — AI-Based Surveillance',
             year: '2025',
-            tech: 'Next.js, OpenAI, Tailwind, Vercel, TypeScript',
+            tech: 'React, Node.js, Flask, Firebase, MongoDB, BLSTM, AWS, GitHub Actions',
             description: `<h3>Overview</h3>
-                <p>A developer portfolio with an integrated AI chatbot that answers questions about my skills and projects using RAG.</p>
+                <p>An AI-powered surveillance system that detects and tracks human activity using WiFi signals and rays instead of traditional cameras, leveraging deep learning for signal analysis.</p>
                 <h3>Highlights</h3>
                 <ul>
-                    <li>AI assistant trained on personal portfolio data</li>
-                    <li>Smooth page transitions and scroll behavior</li>
-                    <li>Dynamic project pages with detailed case studies</li>
-                    <li>Fully responsive with theme support</li>
-                    <li>SEO-optimized with Next.js SSR</li>
+                    <li>Camera-less surveillance using WiFi signal analysis</li>
+                    <li>BLSTM deep learning model for activity recognition</li>
+                    <li>React frontend with real-time monitoring dashboard</li>
+                    <li>Dual backend — Node.js for APIs, Flask for ML inference</li>
+                    <li>Firebase and MongoDB for data storage and auth</li>
+                    <li>AWS deployment with CI/CD via GitHub Actions</li>
                 </ul>
                 <h3>Role</h3>
-                <p>Solo developer. Designed, built, and deployed.</p>`,
-            images: [
-                'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&q=80',
-                'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1400&q=80'
-            ],
-            links: { github: 'https://github.com/Junaid059' }
+                <p>Full-stack & ML engineer. Built the deep learning pipeline, both backends, frontend dashboard, and deployment infrastructure.</p>`,
+            images: [],
+            video: 'images/wifi vision.mp4',
+            links: { }
         }
     };
 
@@ -217,6 +201,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('projectDesc').innerHTML = project.description;
 
     const imagesEl = document.getElementById('projectImages');
+    if (project.video) {
+        const video = document.createElement('video');
+        video.src = project.video;
+        video.controls = true;
+        video.muted = true;
+        video.loop = true;
+        video.style.width = '100%';
+        video.style.borderRadius = '12px';
+        imagesEl.appendChild(video);
+    }
     project.images.forEach(src => {
         const img = document.createElement('img');
         img.src = src;
