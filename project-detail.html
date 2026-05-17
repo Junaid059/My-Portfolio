@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
             links: { github: 'https://github.com/Junaid059' }
         },
         'ecommerce': {
-            title: 'E-Commerce Platform',
+            title: 'ShopWave — E-Commerce Platform',
             year: '2024',
             tech: 'Next.js, MongoDB, Stripe, Tailwind, Node.js, Express',
             description: `<h3>Overview</h3>
@@ -103,10 +103,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h3>Role</h3>
                 <p>Full-stack developer. Schema design through payments, admin, and deployment.</p>`,
             images: [
-                'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&q=80',
-                'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1400&q=80'
+                'images/shopwave1.png',
+                'images/shopwave2.png',
+                'images/shopwave3.png',
+                'images/shopwave4.png',
+                'images/shopwave5.png',
+                'images/shopwave6.png',
+                'images/shopwave7.png',
+                'images/shopwave8.png',
+                'images/shopwave9.png',
+                'images/shopwave10.png'
             ],
-            links: { github: 'https://github.com/Junaid059' }
+            video: 'https://www.youtube.com/embed/bfevA24C-Vw',
+            links: { github: 'https://github.com/Junaid059/Ecommerce-App' }
         },
         'mypsychologist': {
             title: 'MyPsychologist App',
@@ -153,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'images/preproot3.png',
                 'images/preproot4.png'
             ],
+            video: 'https://www.youtube.com/embed/wDyYe8qb90k',
             links: { live: 'https://prep-root.vercel.app/' }
         },
         'wifi-vision': {
@@ -202,14 +212,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const imagesEl = document.getElementById('projectImages');
     if (project.video) {
-        const video = document.createElement('video');
-        video.src = project.video;
-        video.controls = true;
-        video.muted = true;
-        video.loop = true;
-        video.style.width = '100%';
-        video.style.borderRadius = '12px';
-        imagesEl.appendChild(video);
+        if (project.video.includes('youtube.com')) {
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'relative';
+            wrapper.style.paddingBottom = '56.25%';
+            wrapper.style.height = '0';
+            wrapper.style.overflow = 'hidden';
+            wrapper.style.borderRadius = '12px';
+            wrapper.style.marginBottom = '1.5rem';
+            const iframe = document.createElement('iframe');
+            iframe.src = project.video;
+            iframe.title = project.title + ' Demo';
+            iframe.frameBorder = '0';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            iframe.style.position = 'absolute';
+            iframe.style.top = '0';
+            iframe.style.left = '0';
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            wrapper.appendChild(iframe);
+            imagesEl.appendChild(wrapper);
+        } else {
+            const video = document.createElement('video');
+            video.src = project.video;
+            video.controls = true;
+            video.muted = true;
+            video.loop = true;
+            video.style.width = '100%';
+            video.style.borderRadius = '12px';
+            imagesEl.appendChild(video);
+        }
     }
     project.images.forEach(src => {
         const img = document.createElement('img');

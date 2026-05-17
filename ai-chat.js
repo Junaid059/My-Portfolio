@@ -36,56 +36,53 @@ const KB = {
 
     projects: [
         {
-            name: 'AI Chatbot Platform',
+            name: 'BookMyShow Clone',
+            key: 'bookmyshow',
             year: 2024,
-            tech: 'Python, LangChain, OpenAI, FastAPI, React, WebSocket, Redis',
-            summary: 'Multi-model conversational AI platform with retrieval-augmented generation (RAG) and real-time WebSocket streaming. Multi-model routing, document-grounded answers via vector search, conversation memory, admin dashboard with analytics.',
-            role: 'Full-stack — built APIs, RAG pipeline, streaming layer, frontend, AWS deployment.',
-            keywords: ['chatbot', 'chat bot', 'llm', 'gpt', 'openai', 'rag', 'retrieval', 'streaming', 'conversational', 'ai assistant']
+            tech: 'React, FastAPI, Python, MongoDB, Redis, WebSocket, Stripe',
+            summary: 'Full-featured event and movie ticket booking platform with real-time seat selection, payments, and an integrated AI customer support chatbot. Movie/event browsing with search and filters, secure payment integration, user profiles with booking history, admin panel, reviews and ratings, location-based discovery.',
+            role: 'Full-stack — built FastAPI backend, React frontend, real-time seat booking system, payment flow, and customer support chatbot.',
+            keywords: ['bookmyshow', 'ticket', 'booking', 'movie', 'event', 'seat', 'cinema', 'entertainment', 'show']
         },
         {
-            name: 'E-Commerce Platform',
+            name: 'ShopWave — E-Commerce Platform',
+            key: 'ecommerce',
             year: 2024,
             tech: 'Next.js, MongoDB, Stripe, Tailwind, Node.js, Express',
             summary: 'Full-featured marketplace with Stripe payments (webhook handling, refunds), real-time inventory, search with filtering/sorting/pagination, JWT + OAuth auth, admin dashboard for orders and analytics.',
             role: 'Full-stack — schema design through payments, admin tooling, deployment.',
-            keywords: ['ecommerce', 'e-commerce', 'shop', 'store', 'marketplace', 'stripe', 'payment', 'checkout', 'cart', 'product', 'inventory']
+            keywords: ['ecommerce', 'e-commerce', 'shop', 'store', 'marketplace', 'stripe', 'payment', 'checkout', 'cart', 'product', 'inventory', 'shopwave']
         },
         {
-            name: 'Automated ML Pipeline',
+            name: 'MyPsychologist App',
+            key: 'mypsychologist',
+            year: 2026,
+            tech: 'Next.js, MongoDB, Docker, GitHub Actions, CI/CD',
+            summary: 'Psychologist appointment booking platform with three role-based dashboards for users, psychologists, and admins, featuring integrated JazzCash payments. Role-based access control, appointment scheduling, Dockerized deployment with CI/CD.',
+            role: 'Full-stack — built all three dashboards, integrated JazzCash payments, and handled deployment.',
+            keywords: ['psychologist', 'psychology', 'mental health', 'appointment', 'booking', 'healthcare', 'health', 'medical', 'therapy', 'jazzcash']
+        },
+        {
+            name: 'PrepRoot LMS',
+            key: 'preproot-lms',
             year: 2024,
-            tech: 'Kubeflow, MLflow, Docker, AWS, Python, TensorFlow',
-            summary: 'End-to-end MLOps with automated training, hyperparameter tuning, model versioning via MLflow, containerized deployments on Kubernetes, A/B testing for model comparison, CI/CD integration.',
-            role: 'ML engineer — designed and implemented the pipeline from ingestion to serving, with monitoring and alerting.',
-            keywords: ['ml', 'mlops', 'machine learning', 'pipeline', 'training', 'model', 'kubeflow', 'mlflow', 'deployment', 'tensorflow']
+            tech: 'Next.js, MongoDB, Mongoose, Docker, GitHub Actions, CI/CD',
+            summary: 'Learning management system with separate dashboards for students and admins, enabling course management, progress tracking, and content delivery. Dockerized deployment with CI/CD via GitHub Actions, responsive design.',
+            role: 'Full-stack — built both dashboards, backend APIs, and deployment pipeline.',
+            keywords: ['lms', 'learning', 'education', 'course', 'student', 'preproot', 'prep root', 'school', 'teaching', 'e-learning']
         },
         {
-            name: 'AI Agent Framework',
-            year: 2024,
-            tech: 'CrewAI, LangGraph, Python, Redis, FastAPI, React',
-            summary: 'Autonomous AI agents with chain-of-thought reasoning, tool usage (web search, code execution, file I/O), persistent memory, multi-agent orchestration with role-based delegation, real-time activity monitoring.',
-            role: 'AI engineer — designed architecture, built orchestration layer, shipped monitoring frontend.',
-            keywords: ['agent', 'autonomous', 'crewai', 'langgraph', 'multi-agent', 'tool use', 'reasoning']
-        },
-        {
-            name: 'DevOps Dashboard',
-            year: 2023,
-            tech: 'React, Node.js, Docker, Kubernetes, Prometheus, Grafana',
-            summary: 'Centralized monitoring dashboard aggregating real-time metrics from cloud services, CI/CD pipelines, and Kubernetes clusters. Alert management with custom thresholds, historical trend analysis.',
-            role: 'Full-stack — React frontend, Node aggregation backend, Prometheus/Grafana integrations.',
-            keywords: ['devops', 'dashboard', 'monitoring', 'kubernetes', 'prometheus', 'grafana', 'metrics', 'observability', 'alerts']
-        },
-        {
-            name: 'Portfolio with AI Chat',
+            name: 'WiFi Vision — AI-Based Surveillance',
+            key: 'wifi-vision',
             year: 2025,
-            tech: 'Next.js, OpenAI, Tailwind, Vercel, TypeScript',
-            summary: 'Developer portfolio with integrated AI chatbot that answers questions about skills and projects using RAG. Smooth page transitions, dynamic project pages, full responsive design, SEO via Next.js SSR.',
-            role: 'Solo — designed, built, deployed.',
-            keywords: ['portfolio', 'personal site', 'website', 'developer site']
+            tech: 'React, Node.js, Flask, Firebase, MongoDB, BLSTM, AWS, GitHub Actions',
+            summary: 'AI-powered surveillance system that detects and tracks human activity using WiFi signals instead of cameras, leveraging BLSTM deep learning for signal analysis. Dual backend (Node.js + Flask), real-time monitoring dashboard, AWS deployment.',
+            role: 'Full-stack & ML engineer — built deep learning pipeline, both backends, frontend dashboard, and deployment infrastructure.',
+            keywords: ['wifi', 'vision', 'surveillance', 'ai', 'deep learning', 'blstm', 'activity', 'detection', 'tracking', 'iot', 'signal']
         }
     ],
 
-    canBuild: ['web applications', 'AI chatbots', 'AI agents', 'RAG systems', 'e-commerce sites', 'marketplaces', 'real-time dashboards', 'admin panels', 'internal tools', 'ML pipelines', 'REST APIs', 'GraphQL APIs', 'authentication systems', 'payment integrations', 'landing pages', 'SaaS platforms', 'mobile-responsive sites', 'design systems', 'CMS-driven sites', 'real-time collaboration tools'],
+    canBuild: ['web applications', 'AI web apps', 'AI mobile applications', 'AI bots', 'AI chatbots', 'customer support AI chatbots', 'AI applications', 'AI agents', 'AI-powered platforms', 'AI recommendation engines', 'AI content generators', 'AI voice assistants', 'AI image recognition apps', 'AI data analytics tools', 'RAG systems', 'LLM-powered tools', 'e-commerce sites', 'marketplaces', 'real-time dashboards', 'admin panels', 'internal tools', 'ML pipelines', 'REST APIs', 'GraphQL APIs', 'authentication systems', 'payment integrations', 'landing pages', 'SaaS platforms', 'mobile-responsive sites', 'progressive web apps (PWAs)', 'design systems', 'CMS-driven sites', 'real-time collaboration tools', 'booking platforms', 'appointment systems', 'learning management systems', 'healthcare platforms', 'multi-role dashboards', 'IoT dashboards', 'real-time monitoring systems', 'CI/CD pipelines', 'automated workflows'],
 
     workingStyle: `Cares about how a product performs after a year, not just on launch day. Clean, performant code. Real-world reliability. Clear communication. Usually replies within a day. Works solo or embedded with a team.`
 };
@@ -190,17 +187,17 @@ function smartLocalAnswer(question) {
 
         // AI / Chatbot / RAG
         if (isAiTopic) {
-            return `**Yes — and it's exactly the kind of project he ships.** AI products live or die on retrieval quality and latency, and most builds get one or both wrong.\n\nHe's already shipped a multi-model RAG chatbot with real-time streaming, and an autonomous agent framework with tool use and memory. The architecture for your project depends on your data and use case — that conversation happens over email.\n\n**Email junaidkhalid2001@gmail.com** with what you're trying to do. Proposal back in 24 hours.`;
+            return `**Yes — and it's exactly the kind of project he ships.** AI products live or die on retrieval quality and latency, and most builds get one or both wrong.\n\nHe's already shipped WiFi Vision — an AI surveillance system using BLSTM deep learning for activity recognition, plus a BookMyShow clone with an integrated AI customer support chatbot. The architecture for your project depends on your data and use case — that conversation happens over email.\n\n**Email junaidkhalid2001@gmail.com** with what you're trying to do. Proposal back in 24 hours.`;
         }
 
         // E-commerce
         if (isEcomTopic) {
-            return `**Yes — and it's a build he's done end-to-end.** E-commerce lives or dies on checkout reliability and inventory sync — that's where most builds break.\n\nHe shipped a full marketplace last year with Stripe payments (including webhook retry logic for failed charges), real-time inventory, and an admin dashboard for orders and refunds. Your project will have its own shape — that's the conversation.\n\n**Email junaidkhalid2001@gmail.com** with your scope and budget. He'll come back with a proposal.`;
+            return `**Yes — and it's a build he's done end-to-end.** E-commerce lives or dies on checkout reliability and inventory sync — that's where most builds break.\n\nHe shipped **ShopWave** — a full marketplace with Stripe payments (including webhook retry logic for failed charges), real-time inventory, and an admin dashboard for orders and refunds. Your project will have its own shape — that's the conversation.\n\n**Email junaidkhalid2001@gmail.com** with your scope and budget. He'll come back with a proposal.`;
         }
 
         // Dashboard / admin / internal tool
         if (/\b(dashboard|admin|internal tool|analytics|reporting|crud)\b/.test(q)) {
-            return `**Yes — internal tools and dashboards are bread and butter.** The trick is making them fast with real data volumes; most dashboards crawl at 10k rows.\n\nReference: his DevOps Dashboard aggregates real-time metrics from cloud services, CI/CD, and Kubernetes. Same shape as most internal tools.\n\n**Email junaidkhalid2001@gmail.com** with what you need and he'll send back a plan.`;
+            return `**Yes — internal tools and dashboards are bread and butter.** The trick is making them fast with real data volumes; most dashboards crawl at 10k rows.\n\nReference: his **PrepRoot LMS** has dedicated student and admin dashboards, and **ShopWave** has a full admin panel for orders, refunds, and analytics. Same shape as most internal tools.\n\n**Email junaidkhalid2001@gmail.com** with what you need and he'll send back a plan.`;
         }
 
         // API / backend
@@ -210,7 +207,7 @@ function smartLocalAnswer(question) {
 
         // ML
         if (/\b(ml|machine learning|pipeline|model|training|prediction)\b/.test(q)) {
-            return `**Yes — and he's shipped real ML pipelines, not just notebooks.** The hard part is everything around the model: data pipelines, versioning, A/B testing, drift detection.\n\nReference: his Automated ML Pipeline uses Kubeflow + MLflow with one-click deploys. Your project will look different — that's the conversation.\n\n**Email junaidkhalid2001@gmail.com** with your data and goal.`;
+            return `**Yes — and he's shipped real ML systems, not just notebooks.** The hard part is everything around the model: data pipelines, deployment, real-time inference.\n\nReference: his **WiFi Vision** project uses a BLSTM deep learning model for activity recognition from WiFi signals, with a Flask inference backend and AWS deployment. Your project will look different — that's the conversation.\n\n**Email junaidkhalid2001@gmail.com** with your data and goal.`;
         }
 
         // Generic web / app / site
@@ -244,7 +241,7 @@ function smartLocalAnswer(question) {
 
     // ─── GENERIC PROJECT LIST ───────────────────────────────────────
     if (/\b(project|work|built|portfolio|made|done|shipped|previous)\b/.test(q)) {
-        return `Here's what Junaid has shipped recently:\n\n- **AI Chatbot Platform** — multi-model RAG with real-time streaming\n- **E-Commerce Platform** — Stripe-powered marketplace with admin\n- **Automated ML Pipeline** — end-to-end MLOps on Kubernetes\n- **AI Agent Framework** — autonomous agents with CrewAI + LangGraph\n- **DevOps Dashboard** — real-time Kubernetes monitoring\n- **Portfolio with AI Chat** — the site you're on\n\nClick any project on the page for a full case study.`;
+        return `Here's what Junaid has shipped recently:\n\n- **BookMyShow Clone** — event & movie ticket booking with real-time seat selection and AI chatbot\n- **ShopWave** — full e-commerce marketplace with Stripe payments and admin dashboard\n- **MyPsychologist App** — appointment booking platform with three role-based dashboards\n- **PrepRoot LMS** — learning management system with student & admin dashboards\n- **WiFi Vision** — AI-powered surveillance using WiFi signals and deep learning\n\nClick any project on the page for a full case study.`;
     }
 
     // ─── EXPERIENCE ─────────────────────────────────────────────────
@@ -386,6 +383,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (/\b(ecommerce|e-commerce|stripe|shop|store|marketplace|checkout)\b/.test(t)) return 'an e-commerce build';
         if (/\b(rag|chatbot|chat bot|llm|gpt|openai|langchain)\b/.test(t)) return 'an AI chatbot / RAG build';
         if (/\b(agent|crewai|langgraph|autonomous)\b/.test(t)) return 'an AI agent build';
+        if (/\b(psycholog|mental health|therapy|appointment|healthcare)\b/.test(t)) return 'a healthcare / booking platform';
+        if (/\b(lms|learning|education|course|student)\b/.test(t)) return 'a learning management system';
+        if (/\b(booking|ticket|movie|event|cinema)\b/.test(t)) return 'a booking / ticketing platform';
+        if (/\b(surveillance|wifi|vision|detection|tracking|iot)\b/.test(t)) return 'an AI / IoT surveillance build';
         if (/\b(dashboard|admin|internal tool|analytics|reporting)\b/.test(t)) return 'a dashboard / internal tool';
         if (/\b(ml|mlops|pipeline|model|training)\b/.test(t)) return 'an ML pipeline';
         if (/\b(api|backend|graphql|rest|endpoint)\b/.test(t)) return 'a backend / API build';
@@ -443,20 +444,20 @@ Thanks,`;
         if (/\b(hire|email|contact|reach|interest|let.s talk|kick off|start)/.test(text) || /build/.test(userMsg.toLowerCase())) {
             actions.push({ label: '✉️ Email Junaid', href: emailHref });
         }
-        if (/\b(ai|chatbot|rag|llm|agent)/.test(text)) {
-            actions.push({ label: '🤖 See AI Chatbot project', href: 'project-detail.html?project=ai-chatbot' });
+        if (/\b(ai|chatbot|rag|llm|agent|surveillance|wifi|vision|deep learning)/.test(text)) {
+            actions.push({ label: '🤖 See WiFi Vision project', href: 'project-detail.html?project=wifi-vision' });
         }
-        if (/\b(ecommerce|e-commerce|stripe|shop|store)/.test(text)) {
-            actions.push({ label: '🛒 See E-Commerce project', href: 'project-detail.html?project=ecommerce' });
+        if (/\b(ecommerce|e-commerce|stripe|shop|store|shopwave)/.test(text)) {
+            actions.push({ label: '🛒 See ShopWave project', href: 'project-detail.html?project=ecommerce' });
         }
-        if (/\b(agent|crewai|langgraph|autonomous)/.test(text)) {
-            actions.push({ label: '🧠 See AI Agent project', href: 'project-detail.html?project=ai-agent' });
+        if (/\b(booking|ticket|movie|event|cinema|bookmyshow)/.test(text)) {
+            actions.push({ label: '🎬 See BookMyShow project', href: 'project-detail.html?project=bookmyshow' });
         }
-        if (/\b(dashboard|devops|kubernetes|monitor)/.test(text)) {
-            actions.push({ label: '📊 See DevOps Dashboard', href: 'project-detail.html?project=devops-dashboard' });
+        if (/\b(psycholog|mental health|therapy|appointment|healthcare)/.test(text)) {
+            actions.push({ label: '🧠 See MyPsychologist project', href: 'project-detail.html?project=mypsychologist' });
         }
-        if (/\b(ml|mlops|pipeline|model|training)/.test(text)) {
-            actions.push({ label: '⚙️ See ML Pipeline', href: 'project-detail.html?project=ml-pipeline' });
+        if (/\b(lms|learning|education|course|student|preproot|dashboard|admin)/.test(text)) {
+            actions.push({ label: '📊 See PrepRoot LMS', href: 'project-detail.html?project=preproot-lms' });
         }
         if (actions.length > 0 && !/email junaid/i.test(actions.map(a=>a.label).join(''))) {
             actions.push({ label: '✉️ Email Junaid', href: emailHref });
@@ -506,7 +507,8 @@ Thanks,`;
         return out;
     }
 
-    async function callGroqStream(userMessage, bubble) {
+    // Non-streaming fallback (works when CORS blocks streaming/ReadableStream)
+    async function callGroqNonStream(userMessage) {
         const messages = [
             { role: 'system', content: SYSTEM_PROMPT },
             ...history,
@@ -523,12 +525,60 @@ Thanks,`;
                 messages,
                 temperature: 0.6,
                 max_tokens: 700,
-                stream: true
+                stream: false
             })
         });
         if (!res.ok) {
             const err = await res.text();
             throw new Error('Groq API: ' + err.slice(0, 200));
+        }
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || '';
+    }
+
+    async function callGroqStream(userMessage, bubble) {
+        const messages = [
+            { role: 'system', content: SYSTEM_PROMPT },
+            ...history,
+            { role: 'user', content: userMessage }
+        ];
+
+        // Try streaming first, fall back to non-streaming
+        let res;
+        try {
+            res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${GROQ_API_KEY}`
+                },
+                body: JSON.stringify({
+                    model: GROQ_MODEL,
+                    messages,
+                    temperature: 0.6,
+                    max_tokens: 700,
+                    stream: true
+                })
+            });
+        } catch (fetchErr) {
+            // Fetch itself failed (CORS, network) — try non-streaming
+            console.warn('Streaming fetch failed, trying non-streaming:', fetchErr);
+            const text = await callGroqNonStream(userMessage);
+            bubble.innerHTML = formatMarkdown(text);
+            return text;
+        }
+
+        if (!res.ok) {
+            const err = await res.text();
+            throw new Error('Groq API: ' + err.slice(0, 200));
+        }
+
+        // If ReadableStream not supported or body is null, fall back
+        if (!res.body || typeof res.body.getReader !== 'function') {
+            const data = await res.json();
+            const text = data.choices?.[0]?.message?.content || '';
+            bubble.innerHTML = formatMarkdown(text);
+            return text;
         }
 
         const reader = res.body.getReader();
@@ -536,28 +586,37 @@ Thanks,`;
         let fullText = '';
         let buffer = '';
 
-        while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
+        try {
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
 
-            const lines = buffer.split('\n');
-            buffer = lines.pop() || '';
+                const lines = buffer.split('\n');
+                buffer = lines.pop() || '';
 
-            for (const line of lines) {
-                const trimmed = line.trim();
-                if (!trimmed || !trimmed.startsWith('data:')) continue;
-                const data = trimmed.slice(5).trim();
-                if (data === '[DONE]') continue;
-                try {
-                    const parsed = JSON.parse(data);
-                    const delta = parsed.choices?.[0]?.delta?.content || '';
-                    if (delta) {
-                        fullText += delta;
-                        bubble.innerHTML = formatMarkdown(fullText) + '<span class="cmdk-cursor"></span>';
-                        body.scrollTop = body.scrollHeight;
-                    }
-                } catch (e) { /* skip bad chunks */ }
+                for (const line of lines) {
+                    const trimmed = line.trim();
+                    if (!trimmed || !trimmed.startsWith('data:')) continue;
+                    const data = trimmed.slice(5).trim();
+                    if (data === '[DONE]') continue;
+                    try {
+                        const parsed = JSON.parse(data);
+                        const delta = parsed.choices?.[0]?.delta?.content || '';
+                        if (delta) {
+                            fullText += delta;
+                            bubble.innerHTML = formatMarkdown(fullText) + '<span class="cmdk-cursor"></span>';
+                            body.scrollTop = body.scrollHeight;
+                        }
+                    } catch (e) { /* skip bad chunks */ }
+                }
+            }
+        } catch (streamErr) {
+            console.warn('Stream reading failed, trying non-streaming:', streamErr);
+            if (!fullText) {
+                const text = await callGroqNonStream(userMessage);
+                bubble.innerHTML = formatMarkdown(text);
+                return text;
             }
         }
 
@@ -592,10 +651,15 @@ Thanks,`;
             }
             addQuickActions(wrap, userMsg, response);
         } catch (err) {
+            console.error('AI Chat error:', err);
             const fallback = smartLocalAnswer(userMsg);
-            bubble.innerHTML = formatMarkdown(`Hit an error talking to the LLM. Here's a local answer:\n\n${fallback}`);
+            // If running from file:// protocol, API calls won't work
+            if (window.location.protocol === 'file:') {
+                bubble.innerHTML = formatMarkdown(fallback);
+            } else {
+                bubble.innerHTML = formatMarkdown(fallback);
+            }
             addQuickActions(wrap, userMsg, fallback);
-            console.error(err);
         } finally {
             input.disabled = false;
             document.getElementById('chatSend').disabled = false;
