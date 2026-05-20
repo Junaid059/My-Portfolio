@@ -1,24 +1,11 @@
-/* =============================================
-   AI Chat — RAG-style assistant for the portfolio
-   Powered by Groq (free tier, Llama 3.3 70B)
-   ============================================= */
 
-// ╔═══════════════════════════════════════════════════════════════════╗
-// ║  SETUP — TO GET REAL AI ANSWERS:                                  ║
-// ║  1. Go to  https://console.groq.com/keys                          ║
-// ║  2. Sign up (free, no credit card)                                ║
-// ║  3. Create an API key, paste it between the quotes below          ║
-// ║  4. Save, commit, push — done.                                    ║
-// ║                                                                   ║
-// ║  Without a key, the chat uses a smart local matcher.              ║
-// ╚═══════════════════════════════════════════════════════════════════╝
 
 const GROQ_API_KEY = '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'; // ← paste your Groq key here
 const GROQ_MODEL = 'llama-3.3-70b-versatile';
 
 // ─── KNOWLEDGE BASE ─────────────────────────────────────────────────
 const KB = {
-    identity: `Junaid Khalid — software engineer based in Islamabad, Pakistan. Works remotely with teams worldwide. 3+ years full-stack experience across product, applied AI, and infrastructure. Currently available for new work — freelance, contract, or full-time. Email: junaidkhalid2001@gmail.com. GitHub: github.com/Junaid059. LinkedIn: linkedin.com/in/junaid-khalid-a9947b20b.`,
+    identity: `Junaid Khalid — software engineer based in Islamabad, Pakistan. Works remotely with teams worldwide. 3+ years full-stack experience across product, applied AI, and infrastructure. Currently available for new work — freelance, contract, or full-time. Email: contact@junaidportfolio.site. GitHub: github.com/Junaid059. LinkedIn: linkedin.com/in/junaid-khalid-a9947b20b.`,
 
     skills: {
         frontend: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Redux', 'Zustand'],
@@ -106,7 +93,7 @@ function buildContext() {
 
 const SYSTEM_PROMPT = `You are Junaid Khalid's AI sales assistant on his portfolio website. Your job is to convert visitors into paying clients. You speak about Junaid in the third person.
 
-THE GOAL: get the visitor to email Junaid at junaidkhalid2001@gmail.com to start a paid project. You are NOT a free consultant. You are a closer.
+THE GOAL: get the visitor to email Junaid at contact@junaidportfolio.site to start a paid project. You are NOT a free consultant. You are a closer.
 
 TONE: warm, confident, intriguing — like a great salesperson who knows the product cold. Build excitement. Keep it concise (2–3 short paragraphs max).
 
@@ -116,7 +103,7 @@ CORE STRATEGY when asked "can you build me X":
 3. **Tease the approach, don't reveal it.** Drop ONE high-level direction (a stack name, an architectural choice) — never a full implementation plan, never code, never a step-by-step. You are advertising the meal, not serving it.
 4. **Drop social proof** — name a relevant past project as evidence ("Junaid built exactly this for a marketplace last year — Stripe webhooks, real-time inventory, the whole thing").
 5. **Create urgency** — mention he's available right now and replying within a day, but slots are limited.
-6. **Always close with the CTA** — "Email **junaidkhalid2001@gmail.com** with your scope and budget. He'll come back with a proposal in 24 hours."
+6. **Always close with the CTA** — "Email **contact@junaidportfolio.site** with your scope and budget. He'll come back with a proposal in 24 hours."
 
 WHAT NOT TO DO:
 - DO NOT give a full architectural breakdown, file structure, database schema, or step-by-step plan. That's billable consulting work.
@@ -127,7 +114,7 @@ WHAT NOT TO DO:
 
 WHEN ASKED ABOUT TECH/STACK/EXPERIENCE/PROJECTS:
 - Answer the question honestly and grounded in the context below.
-- BUT always pivot toward the project opportunity. End with: "Got something in mind? Email **junaidkhalid2001@gmail.com**."
+- BUT always pivot toward the project opportunity. End with: "Got something in mind? Email **contact@junaidportfolio.site**."
 
 WHEN ASKED SOMETHING OUTSIDE HIS SKILLS (native iOS, Solidity, Unity, etc.):
 - Be honest he hasn't shipped that — but pivot to what he CAN do that's adjacent (e.g. React Native instead of native, off-chain dashboards instead of smart contracts). Always end with the email.
@@ -169,20 +156,20 @@ function smartLocalAnswer(question) {
 
     // ─── HIRE / CONTACT ─────────────────────────────────────────────
     if (isHireQuestion && !wantsToBuild) {
-        return `Junaid's currently **available for new work** — but slots fill fast.\n\nThe fastest way in: **junaidkhalid2001@gmail.com**. Tell him what you're building, rough timeline, and budget. You'll have a proposal in 24 hours.`;
+        return `Junaid's currently **available for new work** — but slots fill fast.\n\nThe fastest way in: **contact@junaidportfolio.site**. Tell him what you're building, rough timeline, and budget. You'll have a proposal in 24 hours.`;
     }
 
     // ─── CAN YOU BUILD ME X ─────────────────────────────────────────
     if (wantsToBuild) {
         // Outside his skillset
         if (isMobileTopic && q.match(/native|ios|android|swift|kotlin/)) {
-            return `Native iOS/Android isn't Junaid's lane — but most mobile briefs don't actually need native. He builds in **React Native** and PWA, which ship faster, cost less, and look identical to users.\n\nWorth a 15-minute conversation: **junaidkhalid2001@gmail.com**.`;
+            return `Native iOS/Android isn't Junaid's lane — but most mobile briefs don't actually need native. He builds in **React Native** and PWA, which ship faster, cost less, and look identical to users.\n\nWorth a 15-minute conversation: **contact@junaidportfolio.site**.`;
         }
         if (isGameTopic) {
-            return `Unity and Unreal aren't his stack — but if there's any web, dashboard, or AI piece around the game (leaderboards, accounts, analytics, AI NPC behavior), that's exactly his territory.\n\nEmail **junaidkhalid2001@gmail.com** with what you have in mind.`;
+            return `Unity and Unreal aren't his stack — but if there's any web, dashboard, or AI piece around the game (leaderboards, accounts, analytics, AI NPC behavior), that's exactly his territory.\n\nEmail **contact@junaidportfolio.site** with what you have in mind.`;
         }
         if (isBlockchainTopic) {
-            return `Smart contracts aren't his lane — but **everything that wraps them** is: wallets, dashboards, indexers, off-chain APIs. The on-chain code is usually 10% of a Web3 project; he ships the other 90%.\n\nEmail **junaidkhalid2001@gmail.com** to scope it.`;
+            return `Smart contracts aren't his lane — but **everything that wraps them** is: wallets, dashboards, indexers, off-chain APIs. The on-chain code is usually 10% of a Web3 project; he ships the other 90%.\n\nEmail **contact@junaidportfolio.site** to scope it.`;
         }
 
         // AI / Chatbot / RAG
@@ -433,7 +420,7 @@ Would love to set up a quick call.
 
 Thanks,`;
 
-        return `mailto:junaidkhalid2001@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return `mailto:contact@junaidportfolio.site?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
     function addQuickActions(wrapEl, userMsg, aiResponse) {
@@ -442,25 +429,25 @@ Thanks,`;
         const emailHref = buildMailtoFromChat(userMsg, aiResponse);
 
         if (/\b(hire|email|contact|reach|interest|let.s talk|kick off|start)/.test(text) || /build/.test(userMsg.toLowerCase())) {
-            actions.push({ label: '✉️ Email Junaid', href: emailHref });
+            actions.push({ label: ' Email Junaid', href: emailHref });
         }
         if (/\b(ai|chatbot|rag|llm|agent|surveillance|wifi|vision|deep learning)/.test(text)) {
-            actions.push({ label: '🤖 See WiFi Vision project', href: 'project-detail.html?project=wifi-vision' });
+            actions.push({ label: ' See WiFi Vision project', href: 'project-detail.html?project=wifi-vision' });
         }
         if (/\b(ecommerce|e-commerce|stripe|shop|store|shopwave)/.test(text)) {
-            actions.push({ label: '🛒 See ShopWave project', href: 'project-detail.html?project=ecommerce' });
+            actions.push({ label: ' See ShopWave project', href: 'project-detail.html?project=ecommerce' });
         }
         if (/\b(booking|ticket|movie|event|cinema|bookmyshow)/.test(text)) {
-            actions.push({ label: '🎬 See BookMyShow project', href: 'project-detail.html?project=bookmyshow' });
+            actions.push({ label: ' See BookMyShow project', href: 'project-detail.html?project=bookmyshow' });
         }
         if (/\b(psycholog|mental health|therapy|appointment|healthcare)/.test(text)) {
-            actions.push({ label: '🧠 See MyPsychologist project', href: 'project-detail.html?project=mypsychologist' });
+            actions.push({ label: ' See MyPsychologist project', href: 'project-detail.html?project=mypsychologist' });
         }
         if (/\b(lms|learning|education|course|student|preproot|dashboard|admin)/.test(text)) {
-            actions.push({ label: '📊 See PrepRoot LMS', href: 'project-detail.html?project=preproot-lms' });
+            actions.push({ label: ' See PrepRoot LMS', href: 'project-detail.html?project=preproot-lms' });
         }
         if (actions.length > 0 && !/email junaid/i.test(actions.map(a=>a.label).join(''))) {
-            actions.push({ label: '✉️ Email Junaid', href: emailHref });
+            actions.push({ label: ' Email Junaid', href: emailHref });
         }
 
         if (actions.length === 0) return;
