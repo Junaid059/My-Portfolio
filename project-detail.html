@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'images/shopwave9.png',
                 'images/shopwave10.png'
             ],
-            video: 'https://www.youtube.com/embed/bfevA24C-Vw',
+            video: 'https://drive.google.com/file/d/10i319xo960wK7cXWGExUL1WxpUb8vXWs/preview',
             links: { github: 'https://github.com/Junaid059/Ecommerce-App' }
         },
         'mypsychologist': {
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'images/preproot3.png',
                 'images/preproot4.png'
             ],
-            video: 'https://www.youtube.com/embed/wDyYe8qb90k',
+            video: 'https://drive.google.com/file/d/1ctskV722w35SSn7ujk2q0sx6Y68YMpby/preview',
             links: { live: 'https://prep-root.vercel.app/' }
         },
         'wifi-vision': {
@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h3>Role</h3>
                 <p>Full-stack & ML engineer. Built the deep learning pipeline, both backends, frontend dashboard, and deployment infrastructure.</p>`,
             images: [],
-            video: ['https://www.youtube.com/embed/Uo-65haX880', 'images/wifi vision.mp4'],
+            video: ['https://drive.google.com/file/d/1lhyCdQy1vS5JOM00PJFuL6E2xOrn_LZu/preview', 'images/wifi vision.mp4'],
             links: { }
         }
     };
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const imagesEl = document.getElementById('projectImages');
     const videos = project.video ? (Array.isArray(project.video) ? project.video : [project.video]) : [];
     videos.forEach(src => {
-        if (src.includes('youtube.com')) {
+        if (src.includes('youtube.com') || src.includes('drive.google.com')) {
             const wrapper = document.createElement('div');
             wrapper.style.position = 'relative';
             wrapper.style.paddingBottom = '56.25%';
