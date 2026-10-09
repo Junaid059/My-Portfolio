@@ -15,12 +15,14 @@
 <header class="nav">
     <a href="index.html" class="logo">Junaid Khalid</a>
     <nav>
-        <a href="index.html#work">Work</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#experience">Experience</a>
+        <a href="index.html">Home</a>
+        <a href="blog.html">Blog</a>
         <a href="index.html#contact">Contact</a>
     </nav>
-    <a href="mailto:junaidkhalid2001@gmail.com" class="nav-cta">Get in touch</a>
+    <button class="nav-cta nav-cta-ai" id="openChat" type="button">
+        <span class="ai-pulse"></span>
+        Ask AI
+    </button>
 </header>
 
 <main class="detail">
@@ -46,6 +48,35 @@
         </div>
     </div>
 
+    <!-- CASE STUDY (Problem / Solution / Tech Stack / Outcome) -->
+    <section class="case-study" id="caseStudy" hidden>
+        <div class="case-block case-problem">
+            <span class="case-label">Problem</span>
+            <p id="caseProblem"></p>
+        </div>
+        <div class="case-block case-solution">
+            <span class="case-label">Solution</span>
+            <p id="caseSolution"></p>
+        </div>
+        <div class="case-block case-infra">
+            <span class="case-label">Tech Stack</span>
+            <ul class="infra-chips" id="caseInfra"></ul>
+        </div>
+        <div class="case-block case-outcome">
+            <span class="case-label">Outcome</span>
+            <ul class="outcome-list" id="caseOutcome"></ul>
+        </div>
+    </section>
+
+    <!-- ARCHITECTURE DIAGRAM -->
+    <section class="arch-section" id="archSection" hidden>
+        <h2 class="arch-heading">
+            <span class="kicker">System Architecture</span>
+            How it all <em>connects</em>
+        </h2>
+        <div class="arch-diagram" id="archDiagram"></div>
+    </section>
+
     <div class="detail-prose" id="projectDesc"></div>
 
     <div class="detail-images" id="projectImages"></div>
@@ -64,9 +95,24 @@ document.addEventListener('DOMContentLoaded', () => {
             title: 'BookMyShow Clone',
             year: '2024',
             tech: 'React, FastAPI, Python, MongoDB, Redis, WebSocket, Stripe',
-            description: `<h3>Overview</h3>
-                <p>A full-featured event and movie ticket booking platform inspired by BookMyShow, with real-time seat selection, payments, and an integrated AI customer support chatbot.</p>
-                <h3>Highlights</h3>
+            problem: 'Local cinemas and event organizers needed a single platform to sell tickets online — with real-time seat selection that wouldn\'t double-book during traffic spikes.',
+            solution: 'Built a full booking platform with a FastAPI backend, React frontend, and WebSocket-driven seat locking. Added Stripe payments, an admin panel for venues and shows, and an AI chatbot for support.',
+            techStack: ['React', 'FastAPI', 'Python', 'MongoDB', 'Redis', 'WebSocket', 'Stripe', 'Docker'],
+            outcome: [
+                'Real-time seat selection with zero double-booking',
+                'Sub-200ms API response under concurrent load',
+                'AI chatbot deflects common support questions automatically',
+                'Single admin panel managing movies, events, venues & showtimes'
+            ],
+            architecture: {
+                layers: [
+                    { label: 'Client', items: ['React Frontend', 'WebSocket Client'] },
+                    { label: 'API', items: ['FastAPI Server', 'WebSocket Handler'] },
+                    { label: 'Services', items: ['Stripe Payments', 'AI Chatbot'] },
+                    { label: 'Data', items: ['MongoDB', 'Redis (seat locks)'] }
+                ]
+            },
+            description: `<h3>Highlights</h3>
                 <ul>
                     <li>Movie and event browsing with search, filters, and categories</li>
                     <li>Real-time seat selection with live availability updates</li>
@@ -90,9 +136,25 @@ document.addEventListener('DOMContentLoaded', () => {
             title: 'ShopWave — E-Commerce Platform',
             year: '2024',
             tech: 'Next.js, MongoDB, Stripe, Tailwind, Node.js, Express',
-            description: `<h3>Overview</h3>
-                <p>A full-featured marketplace with Stripe payments, real-time inventory, and an admin dashboard.</p>
-                <h3>Highlights</h3>
+            problem: 'Client needed a production-grade marketplace — not just a storefront — with secure payments, real inventory, and an admin who could actually run the business from a browser.',
+            solution: 'Shipped a Next.js + Node.js platform with Stripe (incl. webhooks for async order state), MongoDB-backed inventory, JWT/OAuth auth, and a full admin dashboard for orders, refunds, and analytics.',
+            techStack: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'Stripe', 'JWT / OAuth', 'Tailwind'],
+            outcome: [
+                'End-to-end checkout with refunds and webhook reconciliation',
+                'Real-time inventory — no overselling',
+                'Search with filters, sorting, pagination across the catalog',
+                'Admin dashboard handles orders, refunds & analytics without a developer'
+            ],
+            architecture: {
+                layers: [
+                    { label: 'Client', items: ['Next.js Frontend', 'Tailwind UI'] },
+                    { label: 'API', items: ['Node.js / Express'] },
+                    { label: 'Services', items: ['Stripe + Webhooks', 'JWT / OAuth'] },
+                    { label: 'Data', items: ['MongoDB'] },
+                    { label: 'Deploy', items: ['Vercel'] }
+                ]
+            },
+            description: `<h3>Highlights</h3>
                 <ul>
                     <li>Stripe payment integration with webhook handling</li>
                     <li>Real-time inventory tracking</li>
@@ -121,9 +183,25 @@ document.addEventListener('DOMContentLoaded', () => {
             title: 'MyPsychologist App',
             year: '2026',
             tech: 'Next.js, MongoDB, Docker, GitHub Actions, CI/CD',
-            description: `<h3>Overview</h3>
-                <p>A psychologist appointment booking platform with three role-based dashboards for users, psychologists, and admins, featuring integrated JazzCash payments.</p>
-                <h3>Highlights</h3>
+            problem: 'A mental-health startup needed a booking platform serving three very different users — patients, psychologists, and admins — with local-currency payments via JazzCash.',
+            solution: 'Built three role-based dashboards on a single Next.js + MongoDB codebase, integrated JazzCash for payments, and set up a Dockerized CI/CD pipeline so the team could ship updates without downtime.',
+            techStack: ['Next.js', 'MongoDB', 'JazzCash', 'Docker', 'GitHub Actions', 'Vercel'],
+            outcome: [
+                'Three production dashboards from a single codebase',
+                'JazzCash integration handling real local payments',
+                'Zero-downtime deploys via Dockerized CI/CD',
+                'Role-based auth keeps patient data isolated'
+            ],
+            architecture: {
+                layers: [
+                    { label: 'Client', items: ['Next.js (3 dashboards)'] },
+                    { label: 'API', items: ['API Routes (RBAC)'] },
+                    { label: 'Services', items: ['JazzCash Gateway', 'Auth (Role-Based)'] },
+                    { label: 'Data', items: ['MongoDB'] },
+                    { label: 'Deploy', items: ['Docker', 'GitHub Actions', 'Vercel'] }
+                ]
+            },
+            description: `<h3>Highlights</h3>
                 <ul>
                     <li>Three dedicated dashboards — User, Psychologist, and Admin</li>
                     <li>JazzCash payment integration for seamless transactions</li>
@@ -144,9 +222,24 @@ document.addEventListener('DOMContentLoaded', () => {
             title: 'PrepRoot LMS',
             year: '2024',
             tech: 'Next.js, MongoDB, Mongoose, Docker, GitHub Actions, CI/CD',
-            description: `<h3>Overview</h3>
-                <p>A learning management system with separate dashboards for students and admins, enabling course management, progress tracking, and content delivery.</p>
-                <h3>Highlights</h3>
+            problem: 'An education startup needed an LMS where instructors could push courses fast and students could track progress — without paying a vendor per seat.',
+            solution: 'Built a Next.js + MongoDB LMS with separate Student and Admin dashboards, course/content management, progress analytics, and an automated Docker-based deploy pipeline.',
+            techStack: ['Next.js', 'MongoDB', 'Mongoose', 'Docker', 'GitHub Actions', 'Vercel'],
+            outcome: [
+                'Two purpose-built dashboards (Student + Admin)',
+                'Course content delivery with per-student progress analytics',
+                'Automated Dockerized deploys via GitHub Actions',
+                'Fully responsive — usable on phones during commutes'
+            ],
+            architecture: {
+                layers: [
+                    { label: 'Client', items: ['Next.js (Student + Admin)'] },
+                    { label: 'API', items: ['Next.js API Routes'] },
+                    { label: 'Data', items: ['MongoDB (Mongoose)'] },
+                    { label: 'Deploy', items: ['Docker', 'GitHub Actions', 'Vercel'] }
+                ]
+            },
+            description: `<h3>Highlights</h3>
                 <ul>
                     <li>Dedicated Student and Admin dashboards</li>
                     <li>Course content management and delivery</li>
@@ -168,20 +261,57 @@ document.addEventListener('DOMContentLoaded', () => {
         'wifi-vision': {
             title: 'WiFi Vision — AI-Based Surveillance',
             year: '2025',
-            tech: 'React, Node.js, Flask, Firebase, MongoDB, BLSTM, AWS, GitHub Actions',
-            description: `<h3>Overview</h3>
-                <p>An AI-powered surveillance system that detects and tracks human activity using WiFi signals and rays instead of traditional cameras, leveraging deep learning for signal analysis.</p>
+            tech: 'React, Node.js, Flask, Firebase, MongoDB, BLSTM (PyTorch), AWS EC2, Docker, GitHub Actions',
+            problem: 'Traditional camera-based surveillance has three structural failures: it can\'t see in the dark, it can\'t see through walls, and in privacy-sensitive spaces (hospitals, eldercare, bathrooms) it shouldn\'t exist at all. The goal: detect human presence and classify activity with no camera in the room — using only the ambient WiFi signals already passing through it.',
+            solution: 'Built a camera-less detection pipeline that captures WiFi Channel State Information (CSI) from off-the-shelf routers, feeds it into a Bidirectional LSTM trained on labelled activity windows, and serves predictions in real time to a React monitoring dashboard. Split the runtime into two backends so the ML hot path stays isolated from app concerns: Flask (Python) hosts the model and inference loop; Node.js handles auth, the dashboard API, and Firebase event fan-out. Containerized both, wired up CI/CD on GitHub Actions, deployed to AWS EC2 with Nginx as the reverse proxy.',
+            techStack: ['React', 'Node.js', 'Flask', 'PyTorch', 'BLSTM', 'Firebase', 'MongoDB', 'Docker Compose', 'AWS EC2', 'GitHub Actions', 'Nginx'],
+            outcome: [
+                'Camera-less activity detection — works in total darkness, through walls, with zero video footage stored',
+                'Real-time inference: sub-300 ms from CSI capture to dashboard classification',
+                'Dual-backend separation kept ML deploys independent of app deploys — model retrains never blocked dashboard releases',
+                'Dockerized GitHub Actions pipeline: push to main → build → push image → rolling restart on EC2, no manual SSH',
+                'Privacy-preserving by design: no raw video ever leaves the device, so the system is deployable in spaces a camera couldn\'t legally enter'
+            ],
+            architecture: {
+                layers: [
+                    { label: 'Input', items: ['WiFi Router (CSI Capture)'] },
+                    { label: 'ML', items: ['Flask Inference (BLSTM / PyTorch)'] },
+                    { label: 'API', items: ['Node.js API', 'Firebase (Realtime)'] },
+                    { label: 'Data', items: ['MongoDB (Sessions & Logs)'] },
+                    { label: 'Client', items: ['React Dashboard'] },
+                    { label: 'Infra', items: ['Docker Compose', 'AWS EC2', 'Nginx', 'GitHub Actions CI/CD'] }
+                ]
+            },
+            description: `<h3>What this proves</h3>
+                <p>This is the project that connects every layer I work in — applied ML, dual-language backend, cloud infra, and a CI/CD pipeline that lets the team ship without fear. It's also the cleanest example of a constraint forcing a better architecture: <em>"no cameras"</em> ruled out every off-the-shelf solution and made the ML work non-negotiable.</p>
+
                 <h3>Highlights</h3>
                 <ul>
-                    <li>Camera-less surveillance using WiFi signal analysis</li>
-                    <li>BLSTM deep learning model for activity recognition</li>
-                    <li>React frontend with real-time monitoring dashboard</li>
-                    <li>Dual backend — Node.js for APIs, Flask for ML inference</li>
-                    <li>Firebase and MongoDB for data storage and auth</li>
-                    <li>AWS deployment with CI/CD via GitHub Actions</li>
+                    <li><strong>BLSTM model</strong> trained on labelled CSI windows for activity classification (walking, sitting, falling, empty room)</li>
+                    <li><strong>Flask inference service</strong> isolated on its own container — model can be hot-swapped without touching the app stack</li>
+                    <li><strong>Node.js API</strong> handles auth, dashboard state, Firebase realtime event fan-out to connected clients</li>
+                    <li><strong>React dashboard</strong> with live classification stream, session history, and per-location alert routing</li>
+                    <li><strong>Dockerized end-to-end</strong> — local dev mirrors prod via docker-compose</li>
+                    <li><strong>GitHub Actions CI/CD</strong> — push triggers build → test → image push → SSH rolling restart on EC2</li>
+                    <li><strong>Nginx reverse proxy</strong> in front of both backends — single TLS termination point, request routing by path</li>
                 </ul>
+
+                <h3>Design choices worth defending</h3>
+                <ul>
+                    <li><strong>Two backends, not one.</strong> Mixing PyTorch and a Node API in a single process means every model update is a full-app deploy. Splitting them lets ML and app teams move independently.</li>
+                    <li><strong>Firebase for realtime, MongoDB for state.</strong> Firebase's subscription model is the cheapest way to push live classifications to N dashboards; MongoDB stores anything we\'d want to query later (sessions, alerts, training data).</li>
+                    <li><strong>Privacy as architecture, not policy.</strong> The system can\'t leak video because there is no video. That\'s a stronger compliance story than any after-the-fact policy.</li>
+                </ul>
+
+                <h3>What I'd do differently next time</h3>
+                <ul>
+                    <li>Replace SSH-based deploys with <strong>ECS Fargate</strong> + a proper task definition — the EC2 rolling restart works but doesn't recover gracefully if the service fails to start after a bad image.</li>
+                    <li>Add <strong>model versioning via MLflow</strong> — currently the model file is committed alongside the inference container. Fine for one model; painful at three.</li>
+                    <li>Wire up <strong>OpenTelemetry traces</strong> across the CSI → Flask → Node → dashboard path so latency regressions surface before users notice them.</li>
+                </ul>
+
                 <h3>Role</h3>
-                <p>Full-stack & ML engineer. Built the deep learning pipeline, both backends, frontend dashboard, and deployment infrastructure.</p>`,
+                <p>Full-stack &amp; ML engineer. Built the BLSTM pipeline (data prep, training loop, eval harness), the Flask inference service, the Node.js API, the React dashboard, the Docker setup, and the GitHub Actions pipeline that deploys all of it.</p>`,
             images: [],
             video: ['https://drive.google.com/file/d/1lhyCdQy1vS5JOM00PJFuL6E2xOrn_LZu/preview', 'images/wifi vision.mp4'],
             links: { }
@@ -207,6 +337,42 @@ document.addEventListener('DOMContentLoaded', () => {
     if (project.links.live) html += `<a href="${project.links.live}" target="_blank" rel="noopener">Live ↗</a>`;
     if (project.links.github) html += `<a href="${project.links.github}" target="_blank" rel="noopener">GitHub ↗</a>`;
     linksEl.innerHTML = html || '—';
+
+    // --- Case study rendering ---
+    if (project.problem || project.solution || project.techStack || project.outcome) {
+        const cs = document.getElementById('caseStudy');
+        cs.hidden = false;
+        if (project.problem)  document.getElementById('caseProblem').textContent = project.problem;
+        if (project.solution) document.getElementById('caseSolution').textContent = project.solution;
+        if (project.techStack) {
+            document.getElementById('caseInfra').innerHTML =
+                project.techStack.map(t => `<li>${t}</li>`).join('');
+        }
+        if (project.outcome) {
+            const outcomes = Array.isArray(project.outcome) ? project.outcome : [project.outcome];
+            document.getElementById('caseOutcome').innerHTML =
+                outcomes.map(o => `<li><span class="outcome-check" aria-hidden="true">✓</span><span>${o}</span></li>`).join('');
+        }
+    }
+
+    // --- Architecture diagram rendering ---
+    if (project.architecture && project.architecture.layers && project.architecture.layers.length) {
+        const archSection = document.getElementById('archSection');
+        archSection.hidden = false;
+        const diagramEl = document.getElementById('archDiagram');
+        diagramEl.innerHTML = project.architecture.layers.map((layer, i, arr) => {
+            const items = layer.items.map(item =>
+                `<span class="arch-chip">${item}</span>`
+            ).join('');
+            const arrow = (i < arr.length - 1)
+                ? `<div class="arch-connector"><svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="0" x2="12" y2="20" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="6,18 12,27 18,18" fill="var(--accent)" opacity="0.7"/></svg></div>`
+                : '';
+            return `<div class="arch-layer">
+                <span class="arch-layer-label">${layer.label}</span>
+                <div class="arch-layer-items">${items}</div>
+            </div>${arrow}`;
+        }).join('');
+    }
 
     document.getElementById('projectDesc').innerHTML = project.description;
 

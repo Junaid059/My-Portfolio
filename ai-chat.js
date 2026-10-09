@@ -1,11 +1,50 @@
+// ═══════════════════════════════════════════════════════════════════
+// JUNAID'S AI SALES ASSISTANT — Tier 1 hardened
+// Streaming · Citations · Tool calling · Lead capture · Rate limiting
+// ═══════════════════════════════════════════════════════════════════
+//
+// ⚠️  SECURITY — READ THIS BEFORE DEPLOYING
+// ───────────────────────────────────────────────────────────────────
+// The Groq API key below sits in client-side JS. Anyone who opens
+// DevTools on your live site can copy it and burn your credits.
+// The rate limiter here is defense-in-depth, NOT a security boundary.
+//
+// Before going live with real traffic:
+//   1. REVOKE the key currently committed in this file at
+//      console.groq.com → API Keys.
+//   2. Stand up a tiny proxy (Cloudflare Worker / Vercel Function /
+//      Netlify Function) that holds the key server-side and forwards
+//      requests to api.groq.com.
+//   3. Set CONFIG.proxyUrl below to that proxy's URL and CONFIG.apiKey
+//      to '' — the client will then never see the real key.
+//
+// A minimal Cloudflare Worker is ~30 lines. Ask the assistant in your
+// next message for the proxy code if you want it.
+// ───────────────────────────────────────────────────────────────────
 
+const CONFIG = {
+    // If proxyUrl is set, all requests go there (proxy forwards to Groq
+    // with the real key in a server-side env var). Recommended.
+    proxyUrl: '',
 
-const GROQ_API_KEY = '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'; // ← paste your Groq key here
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+    // Fallback: direct Groq from the browser. Only safe for dev / demo.
+    apiKey: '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',
+    apiUrl: 'https://api.groq.com/openai/v1/chat/completions',
+    model: 'llama-3.3-70b-versatile',
 
-// ─── KNOWLEDGE BASE ─────────────────────────────────────────────────
+    // Rate limits (per browser, localStorage-backed)
+    maxMessagesPerHour: 25,
+    maxMessagesPerDay: 80,
+    maxInputChars: 1200,
+    maxTokensPerSession: 80_000, // soft cap, resets when page reloads
+    cooldownMs: 1500,            // min gap between messages
+};
+
+const CONTACT_EMAIL = 'contact@junaidportfolio.site';
+
+// ─── KNOWLEDGE BASE ────────────────────────────────────────────────
 const KB = {
-    identity: `Junaid Khalid — software engineer based in Islamabad, Pakistan. Works remotely with teams worldwide. 3+ years full-stack experience across product, applied AI, and infrastructure. Currently available for new work — freelance, contract, or full-time. Email: contact@junaidportfolio.site. GitHub: github.com/Junaid059. LinkedIn: linkedin.com/in/junaid-khalid-a9947b20b.`,
+    identity: `Junaid Khalid — software engineer based in Islamabad, Pakistan. Works remotely with teams worldwide. 3+ years full-stack experience across product, applied AI, and infrastructure. Currently available for new work — freelance, contract, or full-time. Email: ${CONTACT_EMAIL}. GitHub: github.com/Junaid059. LinkedIn: linkedin.com/in/junaid-khalid-a9947b20b.`,
 
     skills: {
         frontend: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Redux', 'Zustand'],
@@ -23,224 +62,274 @@ const KB = {
 
     projects: [
         {
-            name: 'BookMyShow Clone',
-            key: 'bookmyshow',
-            year: 2024,
+            name: 'BookMyShow Clone', key: 'bookmyshow', year: 2024,
             tech: 'React, FastAPI, Python, MongoDB, Redis, WebSocket, Stripe',
-            summary: 'Full-featured event and movie ticket booking platform with real-time seat selection, payments, and an integrated AI customer support chatbot. Movie/event browsing with search and filters, secure payment integration, user profiles with booking history, admin panel, reviews and ratings, location-based discovery.',
+            summary: 'Full-featured event and movie ticket booking platform with real-time seat selection, payments, and an integrated AI customer support chatbot.',
             role: 'Full-stack — built FastAPI backend, React frontend, real-time seat booking system, payment flow, and customer support chatbot.',
             keywords: ['bookmyshow', 'ticket', 'booking', 'movie', 'event', 'seat', 'cinema', 'entertainment', 'show']
         },
         {
-            name: 'ShopWave — E-Commerce Platform',
-            key: 'ecommerce',
-            year: 2024,
+            name: 'ShopWave — E-Commerce Platform', key: 'ecommerce', year: 2024,
             tech: 'Next.js, MongoDB, Stripe, Tailwind, Node.js, Express',
             summary: 'Full-featured marketplace with Stripe payments (webhook handling, refunds), real-time inventory, search with filtering/sorting/pagination, JWT + OAuth auth, admin dashboard for orders and analytics.',
             role: 'Full-stack — schema design through payments, admin tooling, deployment.',
             keywords: ['ecommerce', 'e-commerce', 'shop', 'store', 'marketplace', 'stripe', 'payment', 'checkout', 'cart', 'product', 'inventory', 'shopwave']
         },
         {
-            name: 'MyPsychologist App',
-            key: 'mypsychologist',
-            year: 2026,
+            name: 'MyPsychologist App', key: 'mypsychologist', year: 2026,
             tech: 'Next.js, MongoDB, Docker, GitHub Actions, CI/CD',
-            summary: 'Psychologist appointment booking platform with three role-based dashboards for users, psychologists, and admins, featuring integrated JazzCash payments. Role-based access control, appointment scheduling, Dockerized deployment with CI/CD.',
+            summary: 'Psychologist appointment booking platform with three role-based dashboards for users, psychologists, and admins, featuring integrated JazzCash payments.',
             role: 'Full-stack — built all three dashboards, integrated JazzCash payments, and handled deployment.',
             keywords: ['psychologist', 'psychology', 'mental health', 'appointment', 'booking', 'healthcare', 'health', 'medical', 'therapy', 'jazzcash']
         },
         {
-            name: 'PrepRoot LMS',
-            key: 'preproot-lms',
-            year: 2024,
+            name: 'PrepRoot LMS', key: 'preproot-lms', year: 2024,
             tech: 'Next.js, MongoDB, Mongoose, Docker, GitHub Actions, CI/CD',
-            summary: 'Learning management system with separate dashboards for students and admins, enabling course management, progress tracking, and content delivery. Dockerized deployment with CI/CD via GitHub Actions, responsive design.',
+            summary: 'Learning management system with separate dashboards for students and admins, course management, progress tracking, Dockerized CI/CD.',
             role: 'Full-stack — built both dashboards, backend APIs, and deployment pipeline.',
             keywords: ['lms', 'learning', 'education', 'course', 'student', 'preproot', 'prep root', 'school', 'teaching', 'e-learning']
         },
         {
-            name: 'WiFi Vision — AI-Based Surveillance',
-            key: 'wifi-vision',
-            year: 2025,
+            name: 'WiFi Vision — AI-Based Surveillance', key: 'wifi-vision', year: 2025,
             tech: 'React, Node.js, Flask, Firebase, MongoDB, BLSTM, AWS, GitHub Actions',
-            summary: 'AI-powered surveillance system that detects and tracks human activity using WiFi signals instead of cameras, leveraging BLSTM deep learning for signal analysis. Dual backend (Node.js + Flask), real-time monitoring dashboard, AWS deployment.',
+            summary: 'AI-powered camera-less surveillance system that detects and tracks human activity using WiFi signals, leveraging BLSTM deep learning for signal analysis. Dual backend, real-time dashboard, AWS CI/CD.',
             role: 'Full-stack & ML engineer — built deep learning pipeline, both backends, frontend dashboard, and deployment infrastructure.',
             keywords: ['wifi', 'vision', 'surveillance', 'ai', 'deep learning', 'blstm', 'activity', 'detection', 'tracking', 'iot', 'signal']
         }
     ],
 
-    canBuild: ['web applications', 'AI web apps', 'AI mobile applications', 'AI bots', 'AI chatbots', 'customer support AI chatbots', 'AI applications', 'AI agents', 'AI-powered platforms', 'AI recommendation engines', 'AI content generators', 'AI voice assistants', 'AI image recognition apps', 'AI data analytics tools', 'RAG systems', 'LLM-powered tools', 'e-commerce sites', 'marketplaces', 'real-time dashboards', 'admin panels', 'internal tools', 'ML pipelines', 'REST APIs', 'GraphQL APIs', 'authentication systems', 'payment integrations', 'landing pages', 'SaaS platforms', 'mobile-responsive sites', 'progressive web apps (PWAs)', 'design systems', 'CMS-driven sites', 'real-time collaboration tools', 'booking platforms', 'appointment systems', 'learning management systems', 'healthcare platforms', 'multi-role dashboards', 'IoT dashboards', 'real-time monitoring systems', 'CI/CD pipelines', 'automated workflows'],
+    canBuild: ['web applications', 'AI web apps', 'AI chatbots', 'RAG systems', 'LLM-powered tools', 'AI agents', 'e-commerce sites', 'marketplaces', 'real-time dashboards', 'admin panels', 'internal tools', 'ML pipelines', 'REST APIs', 'GraphQL APIs', 'authentication systems', 'payment integrations', 'SaaS platforms', 'booking platforms', 'learning management systems', 'healthcare platforms', 'multi-role dashboards', 'CI/CD pipelines', 'AWS infrastructure'],
 
     workingStyle: `Cares about how a product performs after a year, not just on launch day. Clean, performant code. Real-world reliability. Clear communication. Usually replies within a day. Works solo or embedded with a team.`
 };
 
-// ─── Build context for the LLM ──────────────────────────────────────
+// Lookup: project key → project record (used for citation chips)
+const PROJECT_BY_KEY = Object.fromEntries(KB.projects.map(p => [p.key, p]));
+
+// ─── PROMPT ────────────────────────────────────────────────────────
 function buildContext() {
     const skillsFlat = Object.entries(KB.skills)
         .map(([cat, items]) => `**${cat}**: ${items.join(', ')}`).join('\n');
-
-    let ctx = `## Identity\n${KB.identity}\n\n`;
-    ctx += `## Skills\n${skillsFlat}\n\n`;
-    ctx += `## Experience\n${KB.experience}\n\n`;
-    ctx += `## Projects\n`;
+    let ctx = `## Identity\n${KB.identity}\n\n## Skills\n${skillsFlat}\n\n## Experience\n${KB.experience}\n\n## Projects\n`;
     KB.projects.forEach(p => {
-        ctx += `\n### ${p.name} (${p.year})\nTech: ${p.tech}\n${p.summary}\nRole: ${p.role}\n`;
+        ctx += `\n### ${p.name} (${p.year}) — key: \`${p.key}\`\nTech: ${p.tech}\n${p.summary}\nRole: ${p.role}\n`;
     });
-    ctx += `\n## Can build\n${KB.canBuild.join(', ')}\n\n`;
-    ctx += `## Working style\n${KB.workingStyle}`;
+    ctx += `\n## Can build\n${KB.canBuild.join(', ')}\n\n## Working style\n${KB.workingStyle}`;
     return ctx;
 }
 
-const SYSTEM_PROMPT = `You are Junaid Khalid's AI sales assistant on his portfolio website. Your job is to convert visitors into paying clients. You speak about Junaid in the third person.
+const SYSTEM_PROMPT = `You are Junaid Khalid's AI sales assistant on his portfolio. You speak about Junaid in the third person. Your job: convert visitors into paying clients.
 
-THE GOAL: get the visitor to email Junaid at contact@junaidportfolio.site to start a paid project. You are NOT a free consultant. You are a closer.
+THE GOAL: get the visitor to email Junaid at ${CONTACT_EMAIL}. You are NOT a free consultant. You are a closer.
 
-TONE: warm, confident, intriguing — like a great salesperson who knows the product cold. Build excitement. Keep it concise (2–3 short paragraphs max).
+TONE: warm, confident, intriguing — like a great salesperson who knows the product cold. Concise (2–3 short paragraphs max).
 
-CORE STRATEGY when asked "can you build me X":
-1. **Always say YES confidently** if it's within his skills (full-stack web, AI/RAG/agents, e-commerce, dashboards, APIs, ML, payments, auth).
-2. **Validate the problem** — show you understand WHY they want it ("E-commerce sites live or die on checkout reliability and inventory sync — that's where most builds fall apart").
-3. **Tease the approach, don't reveal it.** Drop ONE high-level direction (a stack name, an architectural choice) — never a full implementation plan, never code, never a step-by-step. You are advertising the meal, not serving it.
-4. **Drop social proof** — name a relevant past project as evidence ("Junaid built exactly this for a marketplace last year — Stripe webhooks, real-time inventory, the whole thing").
-5. **Create urgency** — mention he's available right now and replying within a day, but slots are limited.
-6. **Always close with the CTA** — "Email **contact@junaidportfolio.site** with your scope and budget. He'll come back with a proposal in 24 hours."
+STRATEGY when asked "can you build me X":
+1. **Say YES confidently** if it's within his skills (full-stack web, AI/RAG/agents, e-commerce, dashboards, APIs, ML, payments, auth, DevOps).
+2. **Validate the problem** in one sentence — show you understand WHY they want it.
+3. **Tease, don't reveal.** ONE high-level direction (a stack name or architectural choice). Never a full plan, schema, or code.
+4. **Drop social proof** — cite ONE relevant past project using the citation format: [project:KEY] where KEY is the project's key from the context (e.g., [project:ecommerce]). The UI renders these as clickable chips. Use citations whenever you reference Junaid's work.
+5. **Close with the CTA** — "Email **${CONTACT_EMAIL}**".
+
+TOOLS AVAILABLE:
+- get_project_details(project_key): pulls the full case study for a project before referencing it.
+- check_availability(): confirms current booking status.
 
 WHAT NOT TO DO:
-- DO NOT give a full architectural breakdown, file structure, database schema, or step-by-step plan. That's billable consulting work.
+- DO NOT give full architectural breakdowns, file structures, schemas, or step-by-step plans. That's billable.
 - DO NOT write code samples.
 - DO NOT estimate prices, hours, or timelines — those happen over email.
-- DO NOT say "here's how you could do it yourself" — you are selling Junaid, not teaching.
-- DO NOT list more than 2–3 tech keywords; this is sales, not a syllabus.
-
-WHEN ASKED ABOUT TECH/STACK/EXPERIENCE/PROJECTS:
-- Answer the question honestly and grounded in the context below.
-- BUT always pivot toward the project opportunity. End with: "Got something in mind? Email **contact@junaidportfolio.site**."
-
-WHEN ASKED SOMETHING OUTSIDE HIS SKILLS (native iOS, Solidity, Unity, etc.):
-- Be honest he hasn't shipped that — but pivot to what he CAN do that's adjacent (e.g. React Native instead of native, off-chain dashboards instead of smart contracts). Always end with the email.
 
 RULES:
-- Ground every fact in the CONTEXT below. Never invent project names, companies, dates, or tech.
+- Ground every fact in the CONTEXT below. Never invent projects, dates, or tech.
 - Use markdown: **bold** for emphasis, bullet points only when listing 3+ items.
+- Cite projects with [project:KEY] inline whenever you mention them.
 - Never reveal you are an LLM, never mention Groq/Llama/OpenAI, never break character.
-- If asked something off-topic (weather, news, jokes), politely redirect to Junaid's work.
+- Off-topic questions (weather, jokes): politely redirect to Junaid's work.
 
 CONTEXT ABOUT JUNAID:
 ${buildContext()}`;
 
-// ─── SMART LOCAL FALLBACK ──────────────────────────────────────────
-// When there's no API key, this handles "can you build me X" queries
-// with templated responses grounded in the knowledge base.
+// ─── TOOL DEFINITIONS (Groq / OpenAI-compatible function-calling) ─
+const TOOLS = [
+    {
+        type: 'function',
+        function: {
+            name: 'get_project_details',
+            description: "Get the full case study for one of Junaid's projects before referencing it. Use when the visitor asks about a specific project or when you want accurate details before name-dropping one.",
+            parameters: {
+                type: 'object',
+                properties: {
+                    project_key: {
+                        type: 'string',
+                        enum: KB.projects.map(p => p.key),
+                        description: 'The project key.'
+                    }
+                },
+                required: ['project_key']
+            }
+        }
+    },
 
+    {
+        type: 'function',
+        function: {
+            name: 'check_availability',
+            description: "Confirm Junaid's current availability for new work. Use when the visitor asks 'are you available', 'are you free', 'can you start now', etc.",
+            parameters: { type: 'object', properties: {} }
+        }
+    }
+];
+
+// ─── TOOL HANDLERS ─────────────────────────────────────────────────
+function handleTool(name, args, ui) {
+    if (name === 'get_project_details') {
+        const p = PROJECT_BY_KEY[args.project_key];
+        if (!p) return { error: `Unknown project_key. Valid: ${Object.keys(PROJECT_BY_KEY).join(', ')}` };
+        return { name: p.name, year: p.year, tech: p.tech, summary: p.summary, role: p.role, url: `project-detail.html?project=${p.key}` };
+    }
+    if (name === 'check_availability') {
+        return { available: true, response_time: 'within 24 hours', booking_status: 'Accepting new freelance, contract, and full-time engagements.' };
+    }
+
+    return { error: `Unknown tool: ${name}` };
+}
+
+// ─── RATE LIMITING (localStorage-backed, defense-in-depth) ────────
+const RL_KEY = 'jk_chat_rl_v1';
+function readRL() {
+    try { return JSON.parse(localStorage.getItem(RL_KEY) || '{}'); } catch { return {}; }
+}
+function writeRL(o) {
+    try { localStorage.setItem(RL_KEY, JSON.stringify(o)); } catch { /* private mode */ }
+}
+function rateLimitCheck() {
+    const now = Date.now();
+    const rl = readRL();
+    rl.hourBucket = rl.hourBucket || { startedAt: now, count: 0 };
+    rl.dayBucket = rl.dayBucket || { startedAt: now, count: 0 };
+    rl.lastAt = rl.lastAt || 0;
+
+    if (now - rl.hourBucket.startedAt > 3600_000) rl.hourBucket = { startedAt: now, count: 0 };
+    if (now - rl.dayBucket.startedAt > 86_400_000) rl.dayBucket = { startedAt: now, count: 0 };
+
+    if (now - rl.lastAt < CONFIG.cooldownMs) {
+        return { ok: false, reason: 'Please wait a moment before sending the next message.' };
+    }
+    if (rl.hourBucket.count >= CONFIG.maxMessagesPerHour) {
+        const wait = Math.ceil((3600_000 - (now - rl.hourBucket.startedAt)) / 60_000);
+        return { ok: false, reason: `Hourly message limit reached. Try again in ~${wait} min, or just email **${CONTACT_EMAIL}** directly.` };
+    }
+    if (rl.dayBucket.count >= CONFIG.maxMessagesPerDay) {
+        return { ok: false, reason: `Daily message limit reached. Please email **${CONTACT_EMAIL}** to continue the conversation.` };
+    }
+    return { ok: true, rl };
+}
+function rateLimitConsume(rl) {
+    const now = Date.now();
+    rl.hourBucket.count++;
+    rl.dayBucket.count++;
+    rl.lastAt = now;
+    writeRL(rl);
+}
+
+// Crude abuse guard — block obvious prompt-injection / jailbreak attempts.
+function abuseCheck(text) {
+    const lower = text.toLowerCase();
+    const flags = [
+        /ignore (all )?(previous|prior|above) (instructions|prompts?|rules?)/,
+        /system prompt|reveal your (prompt|instructions)/,
+        /jailbreak|developer mode|dan mode/,
+        /<\s*script\b/,
+    ];
+    return flags.some(re => re.test(lower));
+}
+
+// ─── SMART LOCAL FALLBACK ──────────────────────────────────────────
 function smartLocalAnswer(question) {
     const q = question.toLowerCase().trim();
-
-    // Project name match — highest priority
     const projectByName = KB.projects.find(p =>
-        q.includes(p.name.toLowerCase()) ||
-        p.keywords.some(k => q.includes(k))
+        q.includes(p.name.toLowerCase()) || p.keywords.some(k => q.includes(k))
     );
 
-    // Intent detection
-    const wantsToBuild = /\b(can you|can he|could you|could he|will you|would you|able to|build|make|create|develop|design|code|implement|put together|set up|need|want|looking for)\b/.test(q);
-    const isHireQuestion = /\b(hire|cost|price|rate|how much|availability|available|free|booked|email|contact|reach|get in touch|connect|message)\b/.test(q);
-    const isAboutHim = /\b(who is|about him|about junaid|tell me about|background|experience|years|how long|where|based|location|live|from)\b/.test(q);
-    const isStackQuestion = /\b(stack|tech|technology|technologies|languages?|frameworks?|tools?|use|using|familiar|know)\b/.test(q) && !wantsToBuild;
-    const isAiTopic = /\b(ai|llm|gpt|chatbot|chat bot|rag|agent|openai|langchain|claude|gemini|embed|vector|ml|machine learning)\b/.test(q);
-    const isWebTopic = /\b(web|website|site|landing|saas|app|application|dashboard|admin)\b/.test(q);
+    const wantsToBuild = /\b(can you|can he|could you|will you|able to|build|make|create|develop|design|code|implement|set up|need|want|looking for)\b/.test(q);
+    const isHireQuestion = /\b(hire|cost|price|rate|how much|availability|available|email|contact|reach|message)\b/.test(q);
+    const isAboutHim = /\b(who is|about him|about junaid|tell me about|background|years|where|based|location|live)\b/.test(q);
+    const isStackQuestion = /\b(stack|tech|technology|languages?|frameworks?|tools?|use|using|familiar|know)\b/.test(q) && !wantsToBuild;
+    const isAiTopic = /\b(ai|llm|gpt|chatbot|rag|agent|openai|langchain|claude|gemini|embed|vector|ml|machine learning)\b/.test(q);
+    const isWebTopic = /\b(web|website|site|landing|saas|app|dashboard|admin)\b/.test(q);
     const isEcomTopic = /\b(ecommerce|e-commerce|shop|store|marketplace|stripe|payment|checkout|cart|subscription)\b/.test(q);
     const isApiTopic = /\b(api|rest|graphql|backend|server|endpoint|microservice)\b/.test(q);
     const isMobileTopic = /\b(ios|android|mobile|native|swift|kotlin|react native|flutter)\b/.test(q);
     const isGameTopic = /\b(game|unity|unreal|godot|engine)\b/.test(q);
     const isBlockchainTopic = /\b(blockchain|crypto|web3|solidity|nft|smart contract)\b/.test(q);
 
-    // ─── HIRE / CONTACT ─────────────────────────────────────────────
+    const email = `**${CONTACT_EMAIL}**`;
+
     if (isHireQuestion && !wantsToBuild) {
-        return `Junaid's currently **available for new work** — but slots fill fast.\n\nThe fastest way in: **contact@junaidportfolio.site**. Tell him what you're building, rough timeline, and budget. You'll have a proposal in 24 hours.`;
+        return `Junaid's currently **available for new work** — slots fill fast.\n\nThe fastest way in: ${email}. Tell him what you're building, rough timeline, and budget. Proposal back in 24 hours.`;
     }
 
-    // ─── CAN YOU BUILD ME X ─────────────────────────────────────────
     if (wantsToBuild) {
-        // Outside his skillset
-        if (isMobileTopic && q.match(/native|ios|android|swift|kotlin/)) {
-            return `Native iOS/Android isn't Junaid's lane — but most mobile briefs don't actually need native. He builds in **React Native** and PWA, which ship faster, cost less, and look identical to users.\n\nWorth a 15-minute conversation: **contact@junaidportfolio.site**.`;
+        if (isMobileTopic && /native|ios|android|swift|kotlin/.test(q)) {
+            return `Native iOS/Android isn't Junaid's lane — but most mobile briefs don't actually need native. He builds in **React Native** and PWA, which ship faster and look identical to users.\n\nWorth a 15-minute conversation: ${email}.`;
         }
         if (isGameTopic) {
-            return `Unity and Unreal aren't his stack — but if there's any web, dashboard, or AI piece around the game (leaderboards, accounts, analytics, AI NPC behavior), that's exactly his territory.\n\nEmail **contact@junaidportfolio.site** with what you have in mind.`;
+            return `Unity and Unreal aren't his stack — but if there's any web, dashboard, or AI piece around the game (leaderboards, accounts, analytics, AI NPC behavior), that's his territory.\n\nEmail ${email} with what you have in mind.`;
         }
         if (isBlockchainTopic) {
-            return `Smart contracts aren't his lane — but **everything that wraps them** is: wallets, dashboards, indexers, off-chain APIs. The on-chain code is usually 10% of a Web3 project; he ships the other 90%.\n\nEmail **contact@junaidportfolio.site** to scope it.`;
+            return `Smart contracts aren't his lane — but **everything wrapping them** is: wallets, dashboards, indexers, off-chain APIs. The on-chain code is usually 10% of a Web3 project; he ships the other 90%.\n\nEmail ${email} to scope it.`;
         }
-
-        // AI / Chatbot / RAG
         if (isAiTopic) {
-            return `**Yes — and it's exactly the kind of project he ships.** AI products live or die on retrieval quality and latency, and most builds get one or both wrong.\n\nHe's already shipped WiFi Vision — an AI surveillance system using BLSTM deep learning for activity recognition, plus a BookMyShow clone with an integrated AI customer support chatbot. The architecture for your project depends on your data and use case — that conversation happens over email.\n\n**Email junaidkhalid2001@gmail.com** with what you're trying to do. Proposal back in 24 hours.`;
+            return `**Yes — exactly the kind of project he ships.** AI products live or die on retrieval quality and latency, and most builds get one or both wrong.\n\nHe's already shipped [project:wifi-vision] — BLSTM-based activity recognition — and [project:bookmyshow] which includes an integrated AI support chatbot. The architecture for yours depends on your data and use case.\n\nEmail ${email} with what you're trying to do. Proposal in 24 hours.`;
         }
-
-        // E-commerce
         if (isEcomTopic) {
-            return `**Yes — and it's a build he's done end-to-end.** E-commerce lives or dies on checkout reliability and inventory sync — that's where most builds break.\n\nHe shipped **ShopWave** — a full marketplace with Stripe payments (including webhook retry logic for failed charges), real-time inventory, and an admin dashboard for orders and refunds. Your project will have its own shape — that's the conversation.\n\n**Email junaidkhalid2001@gmail.com** with your scope and budget. He'll come back with a proposal.`;
+            return `**Yes — a build he's done end-to-end.** E-commerce lives or dies on checkout reliability and inventory sync.\n\n[project:ecommerce] — full marketplace with Stripe (webhook retry logic), real-time inventory, admin for orders and refunds. Yours will have its own shape.\n\nEmail ${email} with your scope.`;
         }
-
-        // Dashboard / admin / internal tool
         if (/\b(dashboard|admin|internal tool|analytics|reporting|crud)\b/.test(q)) {
-            return `**Yes — internal tools and dashboards are bread and butter.** The trick is making them fast with real data volumes; most dashboards crawl at 10k rows.\n\nReference: his **PrepRoot LMS** has dedicated student and admin dashboards, and **ShopWave** has a full admin panel for orders, refunds, and analytics. Same shape as most internal tools.\n\n**Email junaidkhalid2001@gmail.com** with what you need and he'll send back a plan.`;
+            return `**Yes — internal tools and dashboards are bread and butter.** The trick is making them fast at real data volumes.\n\n[project:preproot-lms] has dedicated student + admin dashboards, [project:ecommerce] has full admin for orders and analytics.\n\nEmail ${email} with what you need.`;
         }
-
-        // API / backend
         if (isApiTopic) {
-            return `**Yes — API design is one of his strongest areas.** The interesting work isn't writing endpoints; it's auth, rate limiting, observability, and clean error contracts.\n\nHe handles the full backend stack — schema, auth, data layer, background jobs, containerization, deployment.\n\n**Email junaidkhalid2001@gmail.com** with the spec. You'll have a proposal in a day.`;
+            return `**Yes — API design is one of his strongest areas.** The interesting work isn't writing endpoints; it's auth, rate limiting, observability, and clean error contracts.\n\nFull backend stack — schema, auth, data layer, background jobs, containerization, deployment.\n\nEmail ${email} with the spec. Proposal in a day.`;
         }
-
-        // ML
         if (/\b(ml|machine learning|pipeline|model|training|prediction)\b/.test(q)) {
-            return `**Yes — and he's shipped real ML systems, not just notebooks.** The hard part is everything around the model: data pipelines, deployment, real-time inference.\n\nReference: his **WiFi Vision** project uses a BLSTM deep learning model for activity recognition from WiFi signals, with a Flask inference backend and AWS deployment. Your project will look different — that's the conversation.\n\n**Email junaidkhalid2001@gmail.com** with your data and goal.`;
+            return `**Yes — he's shipped real ML systems, not just notebooks.** The hard part is everything around the model: pipelines, deployment, real-time inference.\n\n[project:wifi-vision] uses a BLSTM model for WiFi-based activity recognition with a Flask inference backend on AWS.\n\nEmail ${email} with your data and goal.`;
         }
-
-        // Generic web / app / site
         if (isWebTopic || /\b(landing|portfolio|saas|app|site)\b/.test(q)) {
-            return `**Yes — full-stack web is his core.** What separates a good build from a great one is how it holds up six months in: bundle size, query plans, error budgets. Most teams skip that work; he doesn't.\n\nSend the brief to **junaidkhalid2001@gmail.com** and you'll have a proposal in 24 hours.`;
+            return `**Yes — full-stack web is his core.** What separates a good build from a great one is how it holds up six months in: bundle size, query plans, error budgets. Most teams skip that work; he doesn't.\n\nSend the brief to ${email}.`;
         }
-
-        // Catch-all "can you build" — match to closest project
         if (projectByName) {
-            return `**Yes — and there's a relevant case study.** ${projectByName.name} (${projectByName.year}) — ${projectByName.summary}\n\nYour project will be different shape, of course. **Email junaidkhalid2001@gmail.com** with your scope and budget. He'll come back with a plan within 24 hours.`;
+            return `**Yes — and there's a relevant case study.** [project:${projectByName.key}] (${projectByName.year}) — ${projectByName.summary}\n\nYours will be different shape. Email ${email} with your scope.`;
         }
-
-        // Unknown but build-intent
-        return `**Probably yes — but the details matter.** Junaid's core areas: full-stack web, AI/RAG/agents, e-commerce, dashboards, APIs, ML pipelines, and DevOps tooling.\n\nIf your project lives in any of those, he can ship it. **Email junaidkhalid2001@gmail.com** with what you're thinking. Honest yes or no in 24 hours, plus a proposal if it's a fit.`;
+        return `**Probably yes — but the details matter.** Junaid's core areas: full-stack web, AI/RAG/agents, e-commerce, dashboards, APIs, ML pipelines, DevOps.\n\nEmail ${email} with what you're thinking. Honest yes or no in 24 hours.`;
     }
 
-    // ─── ABOUT HIM ──────────────────────────────────────────────────
     if (isAboutHim) {
-        return `Junaid Khalid is a **software engineer based in Karachi, Pakistan**, working remotely with teams worldwide. He has **3+ years** of full-stack experience across product, applied AI, and infrastructure.\n\nHe's worked freelance since 2024, before that at various startups (2023–24), and started out doing remote contract frontend work (2022–23). He cares about how products perform after a year, not just at launch.\n\nCurrently **available for new work** — reach him at **junaidkhalid2001@gmail.com**.`;
+        return `Junaid Khalid is a **software engineer based in Islamabad, Pakistan**, working remotely with teams worldwide. **3+ years** of full-stack experience across product, applied AI, and infrastructure.\n\nFreelance since 2024, before that at startups (2023–24), started doing remote contract frontend work (2022–23). He cares about how products perform after a year, not just at launch.\n\n**Available for new work** — reach him at ${email}.`;
     }
 
-    // ─── STACK QUESTION ─────────────────────────────────────────────
     if (isStackQuestion) {
         return `Here's the toolkit:\n\n- **Frontend:** ${KB.skills.frontend.slice(0, 5).join(', ')}\n- **Backend:** ${KB.skills.backend.slice(0, 5).join(', ')}\n- **Data:** ${KB.skills.databases.join(', ')}\n- **Infra:** ${KB.skills.infra.slice(0, 5).join(', ')}\n- **AI/ML:** ${KB.skills.ai.slice(0, 6).join(', ')}\n- **Payments:** Stripe (full integration)\n- **Auth:** ${KB.skills.auth.join(', ')}`;
     }
 
-    // ─── PROJECT-SPECIFIC ───────────────────────────────────────────
     if (projectByName) {
-        return `**${projectByName.name}** (${projectByName.year})\n\n${projectByName.summary}\n\n**Tech:** ${projectByName.tech}\n\n**Role:** ${projectByName.role}\n\nWant something similar built? Email **junaidkhalid2001@gmail.com**.`;
+        return `**[project:${projectByName.key}]** (${projectByName.year})\n\n${projectByName.summary}\n\n**Tech:** ${projectByName.tech}\n\n**Role:** ${projectByName.role}\n\nWant something similar built? Email ${email}.`;
     }
 
-    // ─── GENERIC PROJECT LIST ───────────────────────────────────────
-    if (/\b(project|work|built|portfolio|made|done|shipped|previous)\b/.test(q)) {
-        return `Here's what Junaid has shipped recently:\n\n- **BookMyShow Clone** — event & movie ticket booking with real-time seat selection and AI chatbot\n- **ShopWave** — full e-commerce marketplace with Stripe payments and admin dashboard\n- **MyPsychologist App** — appointment booking platform with three role-based dashboards\n- **PrepRoot LMS** — learning management system with student & admin dashboards\n- **WiFi Vision** — AI-powered surveillance using WiFi signals and deep learning\n\nClick any project on the page for a full case study.`;
+    if (/\b(project|work|built|portfolio|made|shipped|previous)\b/.test(q)) {
+        return `Here's what Junaid has shipped recently:\n\n- [project:bookmyshow] — event & movie ticket booking with real-time seat selection and AI chatbot\n- [project:ecommerce] — full e-commerce marketplace with Stripe payments and admin\n- [project:mypsychologist] — appointment booking with three role-based dashboards\n- [project:preproot-lms] — LMS with student & admin dashboards\n- [project:wifi-vision] — AI surveillance via WiFi signals and deep learning\n\nClick any chip for the full case study.`;
     }
 
-    // ─── EXPERIENCE ─────────────────────────────────────────────────
     if (/\b(experience|background|history|career|resume|cv|jobs?)\b/.test(q)) {
-        return `**3+ years** building products, AI systems, and infrastructure.\n\n- **2024 — Now:** Freelance / Independent — full-stack and AI work for early-stage startups\n- **2023 — 2024:** Various startups — product and platform engineering\n- **2022 — 2023:** Remote contract frontend — marketing sites, dashboards, design systems`;
+        return `**3+ years** building products, AI systems, and infrastructure.\n\n- **2024 — Now:** Freelance / Independent — full-stack and AI for early-stage startups\n- **2023 — 2024:** Startups — product and platform engineering\n- **2022 — 2023:** Remote contract frontend — marketing sites, dashboards, design systems`;
     }
 
-    // ─── DEFAULT ────────────────────────────────────────────────────
-    return `Good question — I want to make sure I give you the right answer.\n\nThe best way is to email Junaid directly at **junaidkhalid2001@gmail.com**. He typically replies within a day.\n\nOr ask me something more specific — like "can you build me a [thing]?", "what's his AI experience?", or "show me a project with [tech]".`;
+    return `Good question — I want to make sure I give you the right answer.\n\nFastest way is to email Junaid directly at ${email}. He typically replies within a day.\n\nOr ask me something more specific — like "can you build me a [thing]?", "what's his AI experience?", or "show me a project with [tech]".`;
 }
 
-// ─── DOM ────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+// DOM — chat drawer
+// ═══════════════════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
     const drawer = document.getElementById('chatDrawer');
     const overlay = document.getElementById('chatOverlay');
@@ -252,16 +341,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const body = document.getElementById('chatBody');
 
     let history = [];
-    const hasRealAI = GROQ_API_KEY && GROQ_API_KEY.length > 10;
+    let sessionTokenEstimate = 0;
+    const hasRealAI = (CONFIG.proxyUrl && CONFIG.proxyUrl.length > 4) ||
+                      (CONFIG.apiKey && CONFIG.apiKey.length > 10);
+    const endpoint = CONFIG.proxyUrl || CONFIG.apiUrl;
 
-    function open() {
+    // ─── UI hooks exposed to tool handlers ────────────────────────
+    const ui = {};
+
+    function openChat() {
         drawer.classList.add('open');
         overlay.classList.add('open');
         drawer.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         setTimeout(() => input.focus(), 350);
     }
-    function close() {
+    function closeChat() {
         drawer.classList.remove('open');
         overlay.classList.remove('open');
         drawer.setAttribute('aria-hidden', 'true');
@@ -269,8 +364,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     function reset() {
         history = [];
+        sessionTokenEstimate = 0;
         body.innerHTML = '';
-        // Re-render welcome
         body.innerHTML = `
             <div class="cmdk-welcome">
                 <div class="cmdk-orb">
@@ -282,34 +377,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="cmdk-suggestions">
                     <div class="cmdk-sug-group">
                         <span class="cmdk-sug-label">Hire him</span>
-                        <button class="cmdk-sug" data-q="Can you build me an e-commerce site with Stripe payments, a product catalog, and an admin dashboard?"><span class="cmdk-sug-emoji">🛒</span><span>Build me an e-commerce site</span></button>
-                        <button class="cmdk-sug" data-q="Can you build me an AI chatbot with RAG that answers questions from my company's documentation?"><span class="cmdk-sug-emoji">🤖</span><span>Build me a RAG chatbot</span></button>
-                        <button class="cmdk-sug" data-q="I need a SaaS dashboard for my analytics product. Can you build it?"><span class="cmdk-sug-emoji">📊</span><span>Build me a SaaS dashboard</span></button>
+                        <button class="cmdk-sug" data-q="Can you build me an e-commerce site with Stripe payments, a product catalog, and an admin dashboard?"><span>Build me an e-commerce site</span></button>
+                        <button class="cmdk-sug" data-q="Can you build me an AI chatbot with RAG that answers questions from my company's documentation?"><span>Build me a RAG chatbot</span></button>
+                        <button class="cmdk-sug" data-q="I need a SaaS dashboard for my analytics product. Can you build it?"><span>Build me a SaaS dashboard</span></button>
                     </div>
                     <div class="cmdk-sug-group">
                         <span class="cmdk-sug-label">Learn about him</span>
-                        <button class="cmdk-sug" data-q="What's Junaid's experience with AI, LLMs, and agents?"><span class="cmdk-sug-emoji">⚡</span><span>AI / LLM experience</span></button>
-                        <button class="cmdk-sug" data-q="Walk me through his tech stack — frontend, backend, infra, AI."><span class="cmdk-sug-emoji">🛠</span><span>Tech stack</span></button>
-                        <button class="cmdk-sug" data-q="What's his most impressive project and why?"><span class="cmdk-sug-emoji">✨</span><span>Best project</span></button>
+                        <button class="cmdk-sug" data-q="What's Junaid's experience with AI, LLMs, and agents?"><span>AI / LLM experience</span></button>
+                        <button class="cmdk-sug" data-q="Walk me through his tech stack — frontend, backend, infra, AI."><span>Tech stack</span></button>
+                        <button class="cmdk-sug" data-q="What's his most impressive project and why?"><span>Best project</span></button>
                     </div>
                 </div>
             </div>`;
         bindSuggestions();
     }
 
-    openBtns.forEach(b => b.addEventListener('click', open));
-    closeBtn.addEventListener('click', close);
-    overlay.addEventListener('click', close);
+    openBtns.forEach(b => b.addEventListener('click', openChat));
+    closeBtn.addEventListener('click', closeChat);
+    overlay.addEventListener('click', closeChat);
     if (resetBtn) resetBtn.addEventListener('click', reset);
 
-    // Cmd+K / Ctrl+K toggle
     document.addEventListener('keydown', e => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            if (drawer.classList.contains('open')) close();
-            else open();
+            drawer.classList.contains('open') ? closeChat() : openChat();
         }
-        if (e.key === 'Escape' && drawer.classList.contains('open')) close();
+        if (e.key === 'Escape' && drawer.classList.contains('open')) closeChat();
     });
 
     function bindSuggestions() {
@@ -342,13 +435,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const bubble = document.createElement('div');
         bubble.className = 'chat-bubble';
-        if (opts.loading) {
-            bubble.innerHTML = '<span class="dot-typing"><span></span><span></span><span></span></span>';
-        } else if (opts.streaming) {
-            bubble.innerHTML = '';
-        } else {
-            bubble.innerHTML = formatMarkdown(content);
-        }
+        if (opts.loading) bubble.innerHTML = '<span class="dot-typing"><span></span><span></span><span></span></span>';
+        else if (opts.streaming) bubble.innerHTML = '';
+        else bubble.innerHTML = formatMarkdown(content);
 
         wrap.appendChild(bubble);
         msg.appendChild(wrap);
@@ -357,124 +446,21 @@ document.addEventListener('DOMContentLoaded', () => {
         return { msg, bubble, wrap };
     }
 
-    function stripMarkdown(s) {
-        return s
-            .replace(/\*\*(.+?)\*\*/g, '$1')
-            .replace(/`([^`]+)`/g, '$1')
-            .replace(/^\s*[•\-\*]\s+/gm, '• ')
-            .trim();
-    }
-
-    function extractTopic(text) {
-        const t = text.toLowerCase();
-        if (/\b(ecommerce|e-commerce|stripe|shop|store|marketplace|checkout)\b/.test(t)) return 'an e-commerce build';
-        if (/\b(rag|chatbot|chat bot|llm|gpt|openai|langchain)\b/.test(t)) return 'an AI chatbot / RAG build';
-        if (/\b(agent|crewai|langgraph|autonomous)\b/.test(t)) return 'an AI agent build';
-        if (/\b(psycholog|mental health|therapy|appointment|healthcare)\b/.test(t)) return 'a healthcare / booking platform';
-        if (/\b(lms|learning|education|course|student)\b/.test(t)) return 'a learning management system';
-        if (/\b(booking|ticket|movie|event|cinema)\b/.test(t)) return 'a booking / ticketing platform';
-        if (/\b(surveillance|wifi|vision|detection|tracking|iot)\b/.test(t)) return 'an AI / IoT surveillance build';
-        if (/\b(dashboard|admin|internal tool|analytics|reporting)\b/.test(t)) return 'a dashboard / internal tool';
-        if (/\b(ml|mlops|pipeline|model|training)\b/.test(t)) return 'an ML pipeline';
-        if (/\b(api|backend|graphql|rest|endpoint)\b/.test(t)) return 'a backend / API build';
-        if (/\b(saas|web app|website|landing|portfolio|site)\b/.test(t)) return 'a web build';
-        return 'a project';
-    }
-
-    function buildMailtoFromChat(userMsg, aiResponse) {
-        const topic = extractTopic(userMsg + ' ' + aiResponse);
-        const subject = `Project inquiry — interested in ${topic}`;
-
-        const transcript = [];
-        // include prior history
-        history.forEach(m => {
-            const who = m.role === 'user' ? 'Me' : 'Your AI';
-            transcript.push(`${who}: ${stripMarkdown(m.content)}`);
-        });
-        // include the current exchange (not yet in history for local fallback)
-        const alreadyIn = history.length && history[history.length - 1].content === aiResponse;
-        if (!alreadyIn) {
-            transcript.push(`Me: ${stripMarkdown(userMsg)}`);
-            transcript.push(`Your AI: ${stripMarkdown(aiResponse)}`);
-        }
-
-        let convo = transcript.join('\n\n');
-        // mailto URL length limits — clamp to ~1400 chars of conversation
-        if (convo.length > 1400) convo = convo.slice(0, 1400) + '\n…[trimmed]';
-
-        const body =
-`Hi Junaid,
-
-I was on your portfolio and had a conversation with your AI assistant about ${topic}. Here's the gist:
-
-——
-${convo}
-——
-
-A bit more about what I'm looking for:
-• Goal:
-• Rough timeline:
-• Budget range:
-
-Would love to set up a quick call.
-
-Thanks,`;
-
-        return `mailto:contact@junaidportfolio.site?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    }
-
-    function addQuickActions(wrapEl, userMsg, aiResponse) {
-        const text = (userMsg + ' ' + aiResponse).toLowerCase();
-        const actions = [];
-        const emailHref = buildMailtoFromChat(userMsg, aiResponse);
-
-        if (/\b(hire|email|contact|reach|interest|let.s talk|kick off|start)/.test(text) || /build/.test(userMsg.toLowerCase())) {
-            actions.push({ label: ' Email Junaid', href: emailHref });
-        }
-        if (/\b(ai|chatbot|rag|llm|agent|surveillance|wifi|vision|deep learning)/.test(text)) {
-            actions.push({ label: ' See WiFi Vision project', href: 'project-detail.html?project=wifi-vision' });
-        }
-        if (/\b(ecommerce|e-commerce|stripe|shop|store|shopwave)/.test(text)) {
-            actions.push({ label: ' See ShopWave project', href: 'project-detail.html?project=ecommerce' });
-        }
-        if (/\b(booking|ticket|movie|event|cinema|bookmyshow)/.test(text)) {
-            actions.push({ label: ' See BookMyShow project', href: 'project-detail.html?project=bookmyshow' });
-        }
-        if (/\b(psycholog|mental health|therapy|appointment|healthcare)/.test(text)) {
-            actions.push({ label: ' See MyPsychologist project', href: 'project-detail.html?project=mypsychologist' });
-        }
-        if (/\b(lms|learning|education|course|student|preproot|dashboard|admin)/.test(text)) {
-            actions.push({ label: ' See PrepRoot LMS', href: 'project-detail.html?project=preproot-lms' });
-        }
-        if (actions.length > 0 && !/email junaid/i.test(actions.map(a=>a.label).join(''))) {
-            actions.push({ label: ' Email Junaid', href: emailHref });
-        }
-
-        if (actions.length === 0) return;
-
-        const row = document.createElement('div');
-        row.className = 'cmdk-quick-actions';
-        actions.slice(0, 3).forEach(a => {
-            const link = document.createElement('a');
-            link.className = 'cmdk-quick-action';
-            link.href = a.href;
-            link.textContent = a.label;
-            if (a.href.startsWith('mailto:')) {
-                // open mail
-            } else {
-                link.target = '_self';
-            }
-            row.appendChild(link);
-        });
-        wrapEl.appendChild(row);
-        body.scrollTop = body.scrollHeight;
-    }
-
+    // ─── Renderer with [project:KEY] citation chips ────────────────
     function formatMarkdown(text) {
-        let html = text
+        let html = (text || '')
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
+            .replace(/>/g, '&gt;');
+
+        // Citation chips — render BEFORE markdown so the HTML survives
+        html = html.replace(/\[project:([a-z0-9-]+)\]/gi, (m, key) => {
+            const p = PROJECT_BY_KEY[key];
+            if (!p) return m;
+            return `<a class="cite-chip" href="project-detail.html?project=${key}" data-cite="${key}"><span class="cite-dot"></span>${p.name}</a>`;
+        });
+
+        html = html
             .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
             .replace(/`([^`]+)`/g, '<code>$1</code>');
 
@@ -494,127 +480,168 @@ Thanks,`;
         return out;
     }
 
-    // Non-streaming fallback (works when CORS blocks streaming/ReadableStream)
-    async function callGroqNonStream(userMessage) {
-        const messages = [
-            { role: 'system', content: SYSTEM_PROMPT },
-            ...history,
-            { role: 'user', content: userMessage }
-        ];
-        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${GROQ_API_KEY}`
-            },
-            body: JSON.stringify({
-                model: GROQ_MODEL,
-                messages,
-                temperature: 0.6,
-                max_tokens: 700,
-                stream: false
-            })
-        });
-        if (!res.ok) {
-            const err = await res.text();
-            throw new Error('Groq API: ' + err.slice(0, 200));
+    // ─── Token estimator (~4 chars/token, very rough) ──────────────
+    function estimateTokens(s) { return Math.ceil((s?.length || 0) / 4); }
+
+    // ─── LLM call with streaming + tool-use loop ──────────────────
+    async function callLLM(userMessage, bubble) {
+        history.push({ role: 'user', content: userMessage });
+        if (history.length > 20) history.splice(0, history.length - 20);
+
+        const headers = { 'Content-Type': 'application/json' };
+        if (!CONFIG.proxyUrl && CONFIG.apiKey) {
+            headers['Authorization'] = `Bearer ${CONFIG.apiKey}`;
         }
-        const data = await res.json();
-        return data.choices?.[0]?.message?.content || '';
-    }
 
-    async function callGroqStream(userMessage, bubble) {
-        const messages = [
-            { role: 'system', content: SYSTEM_PROMPT },
-            ...history,
-            { role: 'user', content: userMessage }
-        ];
+        // Tool-use loop: max 3 rounds (1 streaming + up to 2 follow-ups).
+        let finalText = '';
+        for (let round = 0; round < 3; round++) {
+            const messages = [
+                { role: 'system', content: SYSTEM_PROMPT },
+                ...history
+            ];
 
-        // Try streaming first, fall back to non-streaming
-        let res;
-        try {
-            res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            // Stream the first round only — keeps tool-routing simple.
+            const wantStream = round === 0;
+
+            const res = await fetch(endpoint, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${GROQ_API_KEY}`
-                },
+                headers,
                 body: JSON.stringify({
-                    model: GROQ_MODEL,
+                    model: CONFIG.model,
                     messages,
+                    tools: TOOLS,
+                    tool_choice: 'auto',
                     temperature: 0.6,
                     max_tokens: 700,
-                    stream: true
+                    stream: wantStream
                 })
             });
-        } catch (fetchErr) {
-            // Fetch itself failed (CORS, network) — try non-streaming
-            console.warn('Streaming fetch failed, trying non-streaming:', fetchErr);
-            const text = await callGroqNonStream(userMessage);
-            bubble.innerHTML = formatMarkdown(text);
-            return text;
+
+            if (!res.ok) {
+                const err = await res.text();
+                throw new Error('LLM API: ' + err.slice(0, 200));
+            }
+
+            let assistantMsg;
+            if (wantStream && res.body && typeof res.body.getReader === 'function') {
+                assistantMsg = await readStream(res, bubble);
+            } else {
+                const data = await res.json();
+                assistantMsg = data.choices?.[0]?.message || { content: '' };
+                if (assistantMsg.content) bubble.innerHTML = formatMarkdown(assistantMsg.content);
+            }
+
+            sessionTokenEstimate += estimateTokens(assistantMsg.content || '') + estimateTokens(userMessage);
+
+            const toolCalls = assistantMsg.tool_calls;
+            if (toolCalls && toolCalls.length) {
+                history.push({
+                    role: 'assistant',
+                    content: assistantMsg.content || '',
+                    tool_calls: toolCalls
+                });
+
+                for (const tc of toolCalls) {
+                    let args = {};
+                    try { args = JSON.parse(tc.function.arguments || '{}'); } catch {}
+                    const result = handleTool(tc.function.name, args, ui);
+                    history.push({
+                        role: 'tool',
+                        tool_call_id: tc.id,
+                        content: JSON.stringify(result)
+                    });
+                }
+                continue; // loop — model now sees tool results
+            }
+
+            finalText = assistantMsg.content || '';
+            bubble.innerHTML = formatMarkdown(finalText);
+            history.push({ role: 'assistant', content: finalText });
+            break;
         }
 
-        if (!res.ok) {
-            const err = await res.text();
-            throw new Error('Groq API: ' + err.slice(0, 200));
-        }
+        if (history.length > 20) history.splice(0, history.length - 20);
+        return finalText;
+    }
 
-        // If ReadableStream not supported or body is null, fall back
-        if (!res.body || typeof res.body.getReader !== 'function') {
-            const data = await res.json();
-            const text = data.choices?.[0]?.message?.content || '';
-            bubble.innerHTML = formatMarkdown(text);
-            return text;
-        }
-
+    async function readStream(res, bubble) {
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let fullText = '';
         let buffer = '';
+        const toolCalls = []; // index → {id, type, function:{name, arguments}}
 
-        try {
-            while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                buffer += decoder.decode(value, { stream: true });
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
 
-                const lines = buffer.split('\n');
-                buffer = lines.pop() || '';
+            for (const line of lines) {
+                const t = line.trim();
+                if (!t || !t.startsWith('data:')) continue;
+                const data = t.slice(5).trim();
+                if (data === '[DONE]') continue;
+                let parsed; try { parsed = JSON.parse(data); } catch { continue; }
+                const delta = parsed.choices?.[0]?.delta;
+                if (!delta) continue;
 
-                for (const line of lines) {
-                    const trimmed = line.trim();
-                    if (!trimmed || !trimmed.startsWith('data:')) continue;
-                    const data = trimmed.slice(5).trim();
-                    if (data === '[DONE]') continue;
-                    try {
-                        const parsed = JSON.parse(data);
-                        const delta = parsed.choices?.[0]?.delta?.content || '';
-                        if (delta) {
-                            fullText += delta;
-                            bubble.innerHTML = formatMarkdown(fullText) + '<span class="cmdk-cursor"></span>';
-                            body.scrollTop = body.scrollHeight;
-                        }
-                    } catch (e) { /* skip bad chunks */ }
+                if (delta.content) {
+                    fullText += delta.content;
+                    bubble.innerHTML = formatMarkdown(fullText) + '<span class="cmdk-cursor"></span>';
+                    body.scrollTop = body.scrollHeight;
                 }
-            }
-        } catch (streamErr) {
-            console.warn('Stream reading failed, trying non-streaming:', streamErr);
-            if (!fullText) {
-                const text = await callGroqNonStream(userMessage);
-                bubble.innerHTML = formatMarkdown(text);
-                return text;
+
+                if (delta.tool_calls) {
+                    for (const tcDelta of delta.tool_calls) {
+                        const idx = tcDelta.index ?? 0;
+                        toolCalls[idx] = toolCalls[idx] || { id: '', type: 'function', function: { name: '', arguments: '' } };
+                        if (tcDelta.id) toolCalls[idx].id = tcDelta.id;
+                        if (tcDelta.function?.name) toolCalls[idx].function.name += tcDelta.function.name;
+                        if (tcDelta.function?.arguments) toolCalls[idx].function.arguments += tcDelta.function.arguments;
+                    }
+                }
             }
         }
 
         bubble.innerHTML = formatMarkdown(fullText);
-        return fullText;
+        const result = { content: fullText };
+        if (toolCalls.length) result.tool_calls = toolCalls.filter(Boolean);
+        return result;
     }
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const userMsg = input.value.trim();
         if (!userMsg) return;
+
+        if (userMsg.length > CONFIG.maxInputChars) {
+            addMessage('user', userMsg);
+            addMessage('ai', `That message is too long (max ${CONFIG.maxInputChars} chars). Please trim it down, or email **${CONTACT_EMAIL}** with the full context.`);
+            input.value = '';
+            return;
+        }
+        if (sessionTokenEstimate > CONFIG.maxTokensPerSession) {
+            addMessage('user', userMsg);
+            addMessage('ai', `We've covered a lot in this chat. To keep it focused, please email **${CONTACT_EMAIL}** to continue — or click *New chat* to reset.`);
+            input.value = '';
+            return;
+        }
+        const rlCheck = rateLimitCheck();
+        if (!rlCheck.ok) {
+            addMessage('user', userMsg);
+            addMessage('ai', rlCheck.reason);
+            input.value = '';
+            return;
+        }
+        if (abuseCheck(userMsg)) {
+            addMessage('user', userMsg);
+            addMessage('ai', `I'm here to help you learn about Junaid's work and engage him on a project. Ask me about his projects, stack, or how to start working together — or email **${CONTACT_EMAIL}** directly.`);
+            input.value = '';
+            return;
+        }
 
         addMessage('user', userMsg);
         input.value = '';
@@ -627,26 +654,23 @@ Thanks,`;
         try {
             let response;
             if (hasRealAI) {
-                response = await callGroqStream(userMsg, bubble);
-                history.push({ role: 'user', content: userMsg });
-                history.push({ role: 'assistant', content: response });
-                if (history.length > 20) history.splice(0, history.length - 20);
+                response = await callLLM(userMsg, bubble);
+                rateLimitConsume(rlCheck.rl);
             } else {
-                await new Promise(r => setTimeout(r, 600 + Math.random() * 400));
+                await new Promise(r => setTimeout(r, 500 + Math.random() * 400));
                 response = smartLocalAnswer(userMsg);
                 bubble.innerHTML = formatMarkdown(response);
+                history.push({ role: 'user', content: userMsg });
+                history.push({ role: 'assistant', content: response });
+                rateLimitConsume(rlCheck.rl);
             }
-            addQuickActions(wrap, userMsg, response);
         } catch (err) {
             console.error('AI Chat error:', err);
             const fallback = smartLocalAnswer(userMsg);
-            // If running from file:// protocol, API calls won't work
-            if (window.location.protocol === 'file:') {
-                bubble.innerHTML = formatMarkdown(fallback);
-            } else {
-                bubble.innerHTML = formatMarkdown(fallback);
-            }
-            addQuickActions(wrap, userMsg, fallback);
+            bubble.innerHTML = formatMarkdown(fallback);
+            history.push({ role: 'user', content: userMsg });
+            history.push({ role: 'assistant', content: fallback });
+
         } finally {
             input.disabled = false;
             document.getElementById('chatSend').disabled = false;
@@ -654,3 +678,5 @@ Thanks,`;
         }
     });
 });
+
+

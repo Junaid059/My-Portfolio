@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Junaid Khalid</title>
+    <meta name="description" content="Articles on system design, cloud infrastructure, databases, DevOps, and backend engineering.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="nav">
+    <a href="index.html" class="logo">Junaid Khalid</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="nav-cta nav-cta-ai" id="openChat" type="button">
+        <span class="ai-pulse"></span>
+        Ask AI
+    </button>
+</header>
+
+<main class="blog-page">
+
+    <div class="blog-hero">
+        <h1 class="blog-hero-title">Blog</h1>
+        <p class="blog-hero-sub">Notes on shipping software, scaling systems, and the craft of building things that last.</p>
+    </div>
+
+    <div class="blog-toolbar">
+        <h2 class="blog-topics-label">TOPICS</h2>
+    </div>
+
+    <div class="blog-layout">
+        <!-- Sidebar with categories -->
+        <aside class="blog-sidebar">
+            <ul class="blog-categories">
+                <li><button class="blog-cat-btn active" data-category="all">All Posts</button></li>
+                <li><button class="blog-cat-btn" data-category="system-design">System Design</button></li>
+                <li><button class="blog-cat-btn" data-category="cloud">Cloud</button></li>
+                <li><button class="blog-cat-btn" data-category="databases">Databases</button></li>
+                <li><button class="blog-cat-btn" data-category="devops">DevOps</button></li>
+                <li><button class="blog-cat-btn" data-category="backend">Backend</button></li>
+            </ul>
+        </aside>
+
+        <!-- Blog posts -->
+        <div class="blog-content">
+            <!-- Live state: filled by JS from Medium RSS -->
+            <ul class="blog-posts-list" id="blogPostsList" hidden></ul>
+
+            <!-- Loading state -->
+            <div class="article-state article-loading" id="blogLoading">
+                <div class="article-spinner" aria-hidden="true"></div>
+                <span>Fetching latest from Medium...</span>
+            </div>
+
+            <!-- Empty state -->
+            <div class="article-state article-empty" id="blogEmpty" hidden>
+                <div class="article-empty-inner">
+                    <div class="article-empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>
+                    </div>
+                    <h3>First articles publishing soon</h3>
+                    <p>I'm writing about real deployments — FastAPI on ECS, CI/CD rollouts, AWS cost cuts. Coming to Medium in the next few weeks.</p>
+                    <a href="https://medium.com/@junaidkhalid2001" target="_blank" rel="noopener" class="btn btn-ghost">Follow on Medium</a>
+                </div>
+            </div>
+
+            <p class="article-foot" id="blogFoot" hidden>
+                Read all my articles on <a href="https://medium.com/@junaidkhalid2001" target="_blank" rel="noopener">Medium ↗</a>
+            </p>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <span>&copy; 2026 Junaid Khalid</span>
+    <span>Built and maintained by hand.</span>
+</footer>
+
+<script src="script.js"></script>
+<script>
+/* =============================================
+   BLOG PAGE — Medium RSS + Category Filtering
+   ============================================= */
+(function loadBlogPosts() {
+    const listEl = document.getElementById('blogPostsList');
+    const loadingEl = document.getElementById('blogLoading');
+    const emptyEl = document.getElementById('blogEmpty');
+    const footEl = document.getElementById('blogFoot');
+    const catBtns = document.querySelectorAll('.blog-cat-btn');
+    const searchInput = document.getElementById('blogSearch');
+
+    if (!listEl) return;
+
+    const MEDIUM_HANDLE = '@junaidkhalid2001';
+    const handle = MEDIUM_HANDLE.startsWith('@') ? MEDIUM_HANDLE : '@' + MEDIUM_HANDLE;
+    const rssUrl = encodeURIComponent(`https://medium.com/feed/${handle}`);
+    const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`;
+
+    let allPosts = [];
+    let activeCategory = 'all';
+
+    fetch(apiUrl)
+        .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+        .then(data => {
+            if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
+                throw new Error('No posts');
+            }
+            allPosts = data.items;
+            renderPosts(allPosts);
+        })
+        .catch(() => showEmpty());
+
+    // Category filtering
+    catBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            catBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.dataset.category;
+            filterAndRender();
+        });
+    });
+
+    // Search filtering
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            filterAndRender();
+        });
+    }
+
+    function filterAndRender() {
+        let filtered = allPosts;
+
+        // Filter by category
+        if (activeCategory !== 'all') {
+            filtered = filtered.filter(item => {
+                const categories = (item.categories || []).map(c => c.toLowerCase());
+                return categories.some(c => c.includes(activeCategory));
+            });
+        }
+
+        // Filter by search
+        const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        if (query) {
+            filtered = filtered.filter(item => {
+                const title = (item.title || '').toLowerCase();
+                const desc = (item.description || '').toLowerCase();
+                return title.includes(query) || desc.includes(query);
+            });
+        }
+
+        renderPosts(filtered);
+    }
+
+    function renderPosts(items) {
+        if (items.length === 0) {
+            listEl.innerHTML = '<li class="blog-no-posts"><p>No posts in this category yet.</p></li>';
+            listEl.hidden = false;
+            loadingEl.hidden = true;
+            footEl.hidden = true;
+            return;
+        }
+
+        listEl.innerHTML = items.map(item => {
+            const date = new Date(item.pubDate);
+            const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const cats = (item.categories || []).slice(0, 2).join(' · ');
+            const tag = cats || 'Article';
+            const excerpt = stripAndTruncate(item.description, 160);
+
+            return `
+                <li>
+                    <a class="article-card article-live" href="${escapeAttr(item.link)}" target="_blank" rel="noopener">
+                        <div class="article-meta">
+                            <span class="article-tag">${escapeHtml(tag)}</span>
+                            <span class="article-date">${dateStr}</span>
+                        </div>
+                        <h3>${escapeHtml(item.title)}</h3>
+                        <p>${escapeHtml(excerpt)}</p>
+                        <span class="article-arrow" aria-hidden="true">Read on Medium ↗</span>
+                    </a>
+                </li>
+            `;
+        }).join('');
+
+        loadingEl.hidden = true;
+        listEl.hidden = false;
+        footEl.hidden = false;
+    }
+
+    function showEmpty() {
+        loadingEl.hidden = true;
+        emptyEl.hidden = false;
+    }
+
+    function stripAndTruncate(html, max) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html || '';
+        let text = (tmp.textContent || '').trim().replace(/\s+/g, ' ');
+        if (text.length > max) text = text.slice(0, max).trimEnd() + '…';
+        return text;
+    }
+
+    function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[c]);
+    }
+    function escapeAttr(s) { return escapeHtml(s); }
+})();
+</script>
+<script src="ai-chat.js"></script>
+</body>
+</html>

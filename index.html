@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Junaid Khalid — Software Engineer</title>
-    <meta name="description" content="Software engineer working on full-stack products, applied AI, and infrastructure.">
+    <title>Junaid Khalid | Backend & Cloud Engineer</title>
+    <meta name="description" content="Backend & Cloud Engineer helping startups build scalable backend systems, cloud infrastructure, and automated deployment pipelines.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,11 +14,10 @@
 <body>
 
 <header class="nav">
-    <a href="#top" class="logo">Junaid Khalid</a>
+    <a href="index.html" class="logo">Junaid Khalid</a>
     <nav>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
+        <a href="index.html">Home</a>
+        <a href="blog.html">Blog</a>
         <a href="#contact">Contact</a>
     </nav>
     <button class="nav-cta nav-cta-ai" id="openChat" type="button">
@@ -33,15 +32,22 @@
     <section class="hero" id="top">
         <span class="eyebrow">Available for work</span>
         <h1>
-            Hi, I'm Junaid Khalid a <em>software engineer</em>
-            building <span class="underline">clean, performant</span> products
-            for the web.
+            Junaid Khalid
+            <span class="hero-role"><em>Backend &amp; Cloud Engineer</em></span>
         </h1>
         <p class="sub">
-            Three years of full-stack experience across product, AI,
-            and infrastructure. Based in Islamabad, working remotely with
-            teams worldwide.
+            Helping startups build <span class="underline">scalable backend systems</span>,
+            cloud infrastructure, and automated deployment pipelines.
         </p>
+
+        <ul class="hero-stack" aria-label="Core tech stack">
+            <li>Python</li>
+            <li>Django</li>
+            <li>FastAPI</li>
+            <li>AWS</li>
+            <li>Docker</li>
+            <li>Azure DevOps</li>
+        </ul>
 
         <!-- AI ASK BAR — the hero's primary action -->
         <button class="ask-bar" id="openChatHero" type="button" aria-label="Open AI chat">
@@ -62,9 +68,186 @@
         </button>
 
         <div class="hero-actions">
-            <a href="#work" class="btn btn-ghost">See my work</a>
-            <a href="mailto:contact@junaidportfolio.site" class="btn-link">contact@junaidportfolio.site ↗</a>
+            <a href="#work" class="btn">View Projects</a>
+
         </div>
+    </section>
+
+    <!-- WHO I HELP -->
+    <section class="section who-help" id="who-i-help">
+        <div class="section-head">
+            <span class="kicker">Who I Help</span>
+            <h2>Who I <em>work with</em></h2>
+            <p>If you're shipping fast and need a backend that won't break the moment you scale, you're in the right place.</p>
+        </div>
+
+        <ul class="who-grid">
+            <li class="who-card">
+                <span class="who-check" aria-hidden="true">✓</span>
+                <div>
+                    <h3>Early-stage startups</h3>
+                    <p>Get to first paying customers without architectural regret.</p>
+                </div>
+            </li>
+            <li class="who-card">
+                <span class="who-check" aria-hidden="true">✓</span>
+                <div>
+                    <h3>SaaS companies</h3>
+                    <p>Scale your API, harden your infra, ship features faster.</p>
+                </div>
+            </li>
+            <li class="who-card">
+                <span class="who-check" aria-hidden="true">✓</span>
+                <div>
+                    <h3>Founders building MVPs</h3>
+                    <p>From idea to deployed product, end-to-end.</p>
+                </div>
+            </li>
+            <li class="who-card">
+                <span class="who-check" aria-hidden="true">✓</span>
+                <div>
+                    <h3>Small businesses</h3>
+                    <p>Custom backends, integrations, and internal tools.</p>
+                </div>
+            </li>
+            <li class="who-card">
+                <span class="who-check" aria-hidden="true">✓</span>
+                <div>
+                    <h3>Freelance clients</h3>
+                    <p>One-off projects, fixes, or extra engineering hands.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+        <div class="section-head">
+            <span class="kicker">Services</span>
+            <h2>What you can <em>hire me for</em></h2>
+            <p>Outcomes, not tasks. Each engagement bundles the architecture, code, infra, and deploy, so you ship a real product, not a checklist.</p>
+        </div>
+
+        <ul class="services-grid">
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">01</span>
+                <h3>MVP SaaS Application</h3>
+                <p>Auth, billing, dashboard, API, admin, deploy, your idea live as a real product in 4–8 weeks.</p>
+            </li>
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">02</span>
+                <h3>Multi-Tenant Architecture</h3>
+                <p>Workspaces, orgs, role-based access, row-level isolation, built so onboarding customer #500 is a non-event.</p>
+            </li>
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">03</span>
+                <h3>System Design &amp; Architecture</h3>
+                <p>API contracts, data models, queues, caching, scaling strategy, a blueprint your team can actually build to.</p>
+            </li>
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">04</span>
+                <h3>High-Performance Backend APIs</h3>
+                <p>FastAPI &amp; Django services with auth, payments, async workers, webhooks, and the load tests to prove they hold.</p>
+            </li>
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">05</span>
+                <h3>AWS Infrastructure as a Product</h3>
+                <p>VPCs, ECS/Fargate, RDS, S3, CloudFront, secrets, IAM, provisioned via Terraform, documented, handed over.</p>
+            </li>
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">06</span>
+                <h3>DevOps &amp; Deployment Automation</h3>
+                <p>Dockerized app, GitHub Actions / Azure DevOps, blue-green or rolling deploys, rollback-ready, shipping stops being scary.</p>
+            </li>
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">07</span>
+                <h3>Scalable Backend Systems</h3>
+                <p>Postgres + read replicas, Redis, Celery / queues, rate limiting, observability, built for 10× tomorrow's load.</p>
+            </li>
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">08</span>
+                <h3>AI Features for Your SaaS</h3>
+                <p>RAG over your docs, LLM agents, semantic search, chat, wired into your existing product, not a separate toy.</p>
+            </li>
+            <li class="service-card">
+                <span class="service-num" aria-hidden="true">09</span>
+                <h3>Cloud Cost &amp; Performance Audit</h3>
+                <p>Audit your AWS bill and latency. Right-size, cache, automate shutdowns. Most clients see 30-50% cost cuts.</p>
+            </li>
+        </ul>
+    </section>
+
+    <!-- HELP STARTUP -->
+    <section class="section help-startup" id="for-founders">
+        <div class="help-startup-panel">
+            <div class="section-head">
+                <span class="kicker">For Founders</span>
+                <h2>How I can help your <em>startup</em></h2>
+                <p>Whether you're at idea stage or trying to scale past your first thousand users, here's what I can take off your plate.</p>
+            </div>
+
+            <ul class="help-list">
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Build complete MVP SaaS applications</h3><p>End-to-end: auth, billing, dashboard, API, deploy ship in weeks, not quarters.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Develop backend APIs</h3><p>FastAPI or Django, with auth, payments, webhooks, and clean integrations.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Deploy on AWS</h3><p>From dev to production on EC2, ECS, RDS, S3. Done properly the first time.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Set up CI/CD</h3><p>Automated testing, builds, and deploys so shipping stops being scary.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Scale your infrastructure</h3><p>Load balancing, caching, queues, async workers. Built to handle real traffic.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Reduce cloud costs</h3><p>Cut your AWS bill by auditing usage, right-sizing, and automating shutdowns.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Integrate AI features</h3><p>RAG chatbots, LLM agents, semantic search plugged into your existing stack.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Database design &amp; migrations</h3><p>PostgreSQL, MongoDB, Redis. Schemas that won't paint you into a corner.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Payment integrations</h3><p>Stripe, JazzCash, and custom billing flows with subscriptions, refunds, webhooks.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Authentication &amp; security</h3><p>OAuth, JWT, role-based access, rate limiting. Auth that holds up to a pen test.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Background jobs &amp; automation</h3><p>Celery, cron, queues. For emails, reports, scrapers, and scheduled tasks.</p></div></li>
+                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Technical co-founder support</h3><p>Architecture decisions, hiring help, code reviews a senior engineer in your corner.</p></div></li>
+            </ul>
+
+            <div class="help-cta">
+                <a href="mailto:contact@junaidportfolio.site?subject=Let%27s%20build%20something" class="btn">Let's build something</a>
+                <a href="#work" class="btn btn-ghost">See past work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="section metrics" id="metrics">
+        <div class="section-head">
+            <span class="kicker">By the Numbers</span>
+            <h2>A snapshot of the <em>work</em></h2>
+            <p>The numbers behind three years of shipping projects, deploys, and the stack I work in every day.</p>
+        </div>
+
+        <ul class="metrics-grid">
+            <li class="metric-card">
+                <div class="metric-value">20<span class="metric-plus">+</span></div>
+                <div class="metric-label">Public projects on GitHub</div>
+                <div class="metric-note"><a href="https://github.com/Junaid059" target="_blank" rel="noopener">@Junaid059</a></div>
+            </li>
+            <li class="metric-card">
+                <div class="metric-value">5<span class="metric-plus">+</span></div>
+                <div class="metric-label">Freelance projects delivered</div>
+                <div class="metric-note">For startups, founders &amp; SMBs</div>
+            </li>
+            <li class="metric-card">
+                <div class="metric-value">5<span class="metric-plus">+</span></div>
+                <div class="metric-label">Production deployments</div>
+                <div class="metric-note">AWS, Docker, CI/CD</div>
+            </li>
+            <li class="metric-card">
+                <div class="metric-value">3<span class="metric-plus">+</span></div>
+                <div class="metric-label">Years of full-stack experience</div>
+                <div class="metric-note">Backend, cloud &amp; product work</div>
+            </li>
+            <li class="metric-card">
+                <div class="metric-value">100<span class="metric-plus">%</span></div>
+                <div class="metric-label">Responsive, mobile-first builds</div>
+                <div class="metric-note">Every project, every screen</div>
+            </li>
+            <li class="metric-card">
+                <div class="metric-value">10<span class="metric-plus">+</span></div>
+                <div class="metric-label">Technologies in active use</div>
+                <div class="metric-note">Python, JS/TS, AWS, Docker &amp; more</div>
+            </li>
+        </ul>
     </section>
 
     <!-- WORK -->
@@ -72,7 +255,7 @@
         <div class="section-head">
             <span class="kicker">Selected Work</span>
             <h2>Things I've <em>built</em> recently</h2>
-            <p>A few projects from the last couple of years — products, platforms, and a handful of experiments.</p>
+            <p>A few projects from the last couple of years products, platforms, and a handful of experiments.</p>
         </div>
 
         <div class="work-list">
@@ -152,7 +335,7 @@
                         <span class="work-dot">•</span>
                         <span class="work-cat">AI / IoT</span>
                     </div>
-                    <h3>WiFi Vision — AI Surveillance</h3>
+                    <h3>WiFi Vision-AI Surveillance</h3>
                     <p>Camera-less surveillance system using WiFi signals and BLSTM deep learning for activity detection.</p>
                     <div class="tags">
                         <span>React</span><span>Flask</span><span>BLSTM</span><span>AWS</span>
@@ -215,42 +398,130 @@
 
         <ul class="exp">
             <li>
-                <span class="when">2025 — Now</span>
+                <span class="when">2025 - Present</span>
                 <div>
                     <h3>Software Engineer</h3>
                     <p>Software engineer currently focused on backend development with Django, FastAPI, and DevOps.</p>
                 </div>
             </li>
             <li>
-                <span class="when">2024 — 2025</span>
+                <span class="when">2024 - 2025</span>
                 <div>
                     <h3>Full Stack Developer</h3>
-                    <p>Built complete full-stack projects for clients — end-to-end feature delivery, code review, and on-call.</p>
+                    <p>Built complete full-stack projects for clients. End-to-end feature delivery, code review, and on-call.</p>
                 </div>
             </li>
             <li>
-                <span class="when">2023 — 2024</span>
+                <span class="when">2023 - 2024</span>
                 <div>
                     <h3>Freelance Projects</h3>
-                    <p>Frontend developer on contract engagements — marketing sites, dashboards, design-system work.</p>
+                    <p>Frontend developer on contract engagements. Marketing sites, dashboards, design-system work.</p>
                 </div>
             </li>
         </ul>
     </section>
 
-    <!-- CONTACT -->
+    <!-- FOUNDER CTA -->
+    <section class="section founder-cta-section" id="founder-cta">
+        <div class="founder-cta-panel">
+            <span class="founder-cta-eyebrow">For Founders</span>
+            <h2>Building a <em>startup</em>?</h2>
+            <p class="founder-cta-lede">
+                I help founders build and deploy scalable backend systems
+                from your first API to production-grade AWS infrastructure.
+            </p>
+            <p class="founder-cta-sub">
+                Let's discuss your project. 30 minutes, no pitch, just a real conversation
+                about what you're building and whether I can help.
+            </p>
+
+            <div class="founder-cta-actions">
+                <a href="#contact" class="btn btn-cta">Email me</a>
+            </div>
+
+            <div class="founder-cta-meta">
+                <div class="founder-cta-meta-item">
+                    <span>Usually reply within a day</span>
+                </div>
+                <div class="founder-cta-meta-item">
+                    <span>Available for new projects</span>
+                </div>
+                <div class="founder-cta-meta-item">
+                    <span>Remote, working globally</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIRE TRUST-BAR (Fiverr / Upwork / Medium / LinkedIn / GitHub) -->
+    <section class="trust-bar" id="hire-on" aria-label="Hire me on these platforms">
+        <div class="trust-bar-inner">
+            <div class="trust-bar-head">
+                <span class="trust-bar-eyebrow">Hire me on</span>
+                <h3>Pick the platform that fits how you work</h3>
+            </div>
+            <div class="trust-bar-grid">
+                <a class="trust-card trust-fiverr" href="https://www.fiverr.com/s/LdrVQNp" target="_blank" rel="noopener">
+                    <div class="trust-logo">
+                        <img src="https://cdn.simpleicons.org/fiverr/1dbf73" alt="" loading="lazy">
+                    </div>
+                    <div class="trust-info">
+                        <strong>Fiverr</strong>
+                        <span>Fixed-scope gigs: APIs, deploys, integrations</span>
+                    </div>
+                    <span class="trust-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="trust-card trust-upwork" href="https://www.upwork.com/freelancers/~0114e49360ad28aa31" target="_blank" rel="noopener">
+                    <div class="trust-logo">
+                        <img src="https://cdn.simpleicons.org/upwork/14a800" alt="" loading="lazy">
+                    </div>
+                    <div class="trust-info">
+                        <strong>Upwork</strong>
+                        <span>Hourly &amp; milestone-based contracts</span>
+                    </div>
+                    <span class="trust-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="trust-card trust-linkedin" href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener">
+                    <div class="trust-logo">
+                        <img src="https://cdn.simpleicons.org/linkedin/0a66c2" alt="" loading="lazy">
+                    </div>
+                    <div class="trust-info">
+                        <strong>LinkedIn</strong>
+                        <span>Full-time roles &amp; long engagements</span>
+                    </div>
+                    <span class="trust-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="trust-card trust-github" href="https://github.com/Junaid059" target="_blank" rel="noopener">
+                    <div class="trust-logo">
+                        <img src="https://cdn.simpleicons.org/github/1a1a17" alt="" loading="lazy">
+                    </div>
+                    <div class="trust-info">
+                        <strong>GitHub</strong>
+                        <span>See the code. 27 public repos</span>
+                    </div>
+                    <span class="trust-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="trust-card trust-medium" href="https://medium.com/@junaidkhalid2001" target="_blank" rel="noopener">
+                    <div class="trust-logo">
+                        <img src="https://cdn.simpleicons.org/medium/000000" alt="" loading="lazy">
+                    </div>
+                    <div class="trust-info">
+                        <strong>Medium</strong>
+                        <span>Read my writing on backend &amp; cloud</span>
+                    </div>
+                    <span class="trust-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT (lightweight footer-style) -->
     <section class="section contact" id="contact">
         <div class="section-head center">
-            <span class="kicker">Contact</span>
-            <h2>Let's <em>work</em> together</h2>
-            <p>Have a project, role, or problem worth solving? I usually reply within a day.</p>
+            <span class="kicker">Direct line</span>
+            <h2>Or just <em>send an email</em></h2>
         </div>
         <a href="mailto:contact@junaidportfolio.site" class="big-email">contact@junaidportfolio.site</a>
-        <div class="socials">
-            <a href="https://github.com/Junaid059" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://x.com/JunaidKhalid059" target="_blank" rel="noopener">Twitter / X</a>
-        </div>
     </section>
 
 </main>
@@ -259,6 +530,10 @@
     <span>© 2026 Junaid Khalid</span>
     <span>Built and maintained by hand.</span>
 </footer>
+
+
+
+
 
 <!-- AI CHAT — Command palette style -->
 <div class="cmdk-overlay" id="chatOverlay"></div>
@@ -293,7 +568,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
                 </div>
                 <h4>What can I help you with?</h4>
-                <p>I know everything about Junaid's work, skills, and how he can help you. Ask me anything — or pick a starter below.</p>
+                <p>I know everything about Junaid's work, skills, and how he can help you. Ask me anything or pick a starter below.</p>
 
                 <div class="cmdk-suggestions">
                     <div class="cmdk-sug-group">
@@ -313,7 +588,7 @@
                         <button class="cmdk-sug" data-q="What's Junaid's experience with AI, LLMs, and agents?">
                             <span>AI / LLM experience</span>
                         </button>
-                        <button class="cmdk-sug" data-q="Walk me through his tech stack — frontend, backend, infra, AI.">
+                        <button class="cmdk-sug" data-q="Walk me through his tech stack: frontend, backend, infra, AI.">
                             <span>Tech stack</span>
                         </button>
                         <button class="cmdk-sug" data-q="What's his most impressive project and why?">
@@ -344,6 +619,7 @@
 </div>
 
 <script src="script.js"></script>
+<script src="medium.js"></script>
 <script src="ai-chat.js"></script>
 </body>
 </html>
