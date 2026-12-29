@@ -2,624 +2,480 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Junaid Khalid | Backend & Cloud Engineer</title>
-    <meta name="description" content="Backend & Cloud Engineer helping startups build scalable backend systems, cloud infrastructure, and automated deployment pipelines.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Junaid Khalid | Backend &amp; Cloud Engineer</title>
+    <meta name="description" content="Junaid Khalid is a backend and cloud engineer building APIs, data models and cloud infrastructure with Python, Django, FastAPI, Docker and AWS. Currently learning Go.">
+    <link rel="canonical" href="https://www.junaidportfolio.site/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Junaid Khalid">
+    <meta property="og:title" content="Junaid Khalid | Backend &amp; Cloud Engineer">
+    <meta property="og:description" content="Backend systems, APIs and cloud infrastructure with Python, Django, FastAPI, Docker and AWS.">
+    <meta property="og:url" content="https://www.junaidportfolio.site/">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#f3f1ea">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header class="nav">
-    <a href="index.html" class="logo">Junaid Khalid</a>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="blog.html">Blog</a>
-        <a href="#contact">Contact</a>
-    </nav>
-    <button class="nav-cta nav-cta-ai" id="openChat" type="button">
-        <span class="ai-pulse"></span>
-        Ask AI
-    </button>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="wrap site-header__inner">
+        <a href="index.html" class="wordmark">Junaid Khalid</a>
+        <nav class="site-nav" id="siteNav" aria-label="Primary">
+            <ul>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="site-header__actions">
+            <button class="ask-btn" id="openChat" type="button" data-chat-open aria-haspopup="dialog">
+                Ask AI <kbd data-kbd>Ctrl K</kbd>
+            </button>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav">
+                <span class="menu-btn__bars" aria-hidden="true"></span>
+                Menu
+            </button>
+        </div>
+    </div>
 </header>
 
-<main>
+<main id="main">
 
-    <!-- HERO -->
-    <section class="hero" id="top">
-        <span class="eyebrow">Available for work</span>
-        <h1>
-            Junaid Khalid
-            <span class="hero-role"><em>Backend &amp; Cloud Engineer</em></span>
-        </h1>
-        <p class="sub">
-            Helping startups build <span class="underline">scalable backend systems</span>,
-            cloud infrastructure, and automated deployment pipelines.
-        </p>
+    <!-- 00 · INTRODUCTION -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero__grid">
+            <p class="hero__kicker">
+                <span class="label">Backend &amp; Cloud Engineer</span>
+                <span class="label">Python · Django · FastAPI · AWS</span>
+            </p>
 
-        <ul class="hero-stack" aria-label="Core tech stack">
-            <li>Python</li>
-            <li>Django</li>
-            <li>FastAPI</li>
-            <li>AWS</li>
-            <li>Docker</li>
-            <li>Azure DevOps</li>
-        </ul>
+            <h1 class="hero__name" id="hero-title">
+                <span>Junaid</span>
+                <span>Khalid<span class="dot" aria-hidden="true">.</span></span>
+            </h1>
 
-        <!-- AI ASK BAR — the hero's primary action -->
-        <button class="ask-bar" id="openChatHero" type="button" aria-label="Open AI chat">
-            <span class="ask-bar-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
-            </span>
-            <span class="ask-bar-text">
-                <span class="ask-bar-label">Ask my AI anything</span>
-                <span class="ask-bar-rotator" aria-hidden="true">
-                    <span>Can you build me an e-commerce site?</span>
-                    <span>What's your experience with AI agents?</span>
-                    <span>Can you make me a RAG chatbot for my docs?</span>
-                    <span>What's your tech stack?</span>
-                    <span>How do I hire you?</span>
-                </span>
-            </span>
-            <kbd class="ask-bar-kbd"><span>⌘</span>K</kbd>
-        </button>
+            <p class="hero__statement">
+                I build the backend of real products: APIs, data models and the
+                cloud infrastructure they run on, and I care how they behave
+                <em>a year after launch</em>.
+            </p>
 
-        <div class="hero-actions">
-            <a href="#work" class="btn">View Projects</a>
-
-        </div>
-    </section>
-
-    <!-- WHO I HELP -->
-    <section class="section who-help" id="who-i-help">
-        <div class="section-head">
-            <span class="kicker">Who I Help</span>
-            <h2>Who I <em>work with</em></h2>
-            <p>If you're shipping fast and need a backend that won't break the moment you scale, you're in the right place.</p>
-        </div>
-
-        <ul class="who-grid">
-            <li class="who-card">
-                <span class="who-check" aria-hidden="true">✓</span>
-                <div>
-                    <h3>Early-stage startups</h3>
-                    <p>Get to first paying customers without architectural regret.</p>
-                </div>
-            </li>
-            <li class="who-card">
-                <span class="who-check" aria-hidden="true">✓</span>
-                <div>
-                    <h3>SaaS companies</h3>
-                    <p>Scale your API, harden your infra, ship features faster.</p>
-                </div>
-            </li>
-            <li class="who-card">
-                <span class="who-check" aria-hidden="true">✓</span>
-                <div>
-                    <h3>Founders building MVPs</h3>
-                    <p>From idea to deployed product, end-to-end.</p>
-                </div>
-            </li>
-            <li class="who-card">
-                <span class="who-check" aria-hidden="true">✓</span>
-                <div>
-                    <h3>Small businesses</h3>
-                    <p>Custom backends, integrations, and internal tools.</p>
-                </div>
-            </li>
-            <li class="who-card">
-                <span class="who-check" aria-hidden="true">✓</span>
-                <div>
-                    <h3>Freelance clients</h3>
-                    <p>One-off projects, fixes, or extra engineering hands.</p>
-                </div>
-            </li>
-        </ul>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section services" id="services">
-        <div class="section-head">
-            <span class="kicker">Services</span>
-            <h2>What you can <em>hire me for</em></h2>
-            <p>Outcomes, not tasks. Each engagement bundles the architecture, code, infra, and deploy, so you ship a real product, not a checklist.</p>
-        </div>
-
-        <ul class="services-grid">
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">01</span>
-                <h3>MVP SaaS Application</h3>
-                <p>Auth, billing, dashboard, API, admin, deploy, your idea live as a real product in 4–8 weeks.</p>
-            </li>
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">02</span>
-                <h3>Multi-Tenant Architecture</h3>
-                <p>Workspaces, orgs, role-based access, row-level isolation, built so onboarding customer #500 is a non-event.</p>
-            </li>
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">03</span>
-                <h3>System Design &amp; Architecture</h3>
-                <p>API contracts, data models, queues, caching, scaling strategy, a blueprint your team can actually build to.</p>
-            </li>
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">04</span>
-                <h3>High-Performance Backend APIs</h3>
-                <p>FastAPI &amp; Django services with auth, payments, async workers, webhooks, and the load tests to prove they hold.</p>
-            </li>
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">05</span>
-                <h3>AWS Infrastructure as a Product</h3>
-                <p>VPCs, ECS/Fargate, RDS, S3, CloudFront, secrets, IAM, provisioned via Terraform, documented, handed over.</p>
-            </li>
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">06</span>
-                <h3>DevOps &amp; Deployment Automation</h3>
-                <p>Dockerized app, GitHub Actions / Azure DevOps, blue-green or rolling deploys, rollback-ready, shipping stops being scary.</p>
-            </li>
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">07</span>
-                <h3>Scalable Backend Systems</h3>
-                <p>Postgres + read replicas, Redis, Celery / queues, rate limiting, observability, built for 10× tomorrow's load.</p>
-            </li>
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">08</span>
-                <h3>AI Features for Your SaaS</h3>
-                <p>RAG over your docs, LLM agents, semantic search, chat, wired into your existing product, not a separate toy.</p>
-            </li>
-            <li class="service-card">
-                <span class="service-num" aria-hidden="true">09</span>
-                <h3>Cloud Cost &amp; Performance Audit</h3>
-                <p>Audit your AWS bill and latency. Right-size, cache, automate shutdowns. Most clients see 30-50% cost cuts.</p>
-            </li>
-        </ul>
-    </section>
-
-    <!-- HELP STARTUP -->
-    <section class="section help-startup" id="for-founders">
-        <div class="help-startup-panel">
-            <div class="section-head">
-                <span class="kicker">For Founders</span>
-                <h2>How I can help your <em>startup</em></h2>
-                <p>Whether you're at idea stage or trying to scale past your first thousand users, here's what I can take off your plate.</p>
+            <div class="hero__actions">
+                <a class="btn btn--primary" href="#work">Selected work <span class="arrow" aria-hidden="true">↓</span></a>
+                <a class="link" href="https://github.com/Junaid059" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="link" href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="link" href="mailto:contact@junaidportfolio.site">Email</a>
+                <button class="link" id="openChatHero" type="button" data-chat-open aria-haspopup="dialog">Ask the AI assistant</button>
             </div>
 
-            <ul class="help-list">
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Build complete MVP SaaS applications</h3><p>End-to-end: auth, billing, dashboard, API, deploy ship in weeks, not quarters.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Develop backend APIs</h3><p>FastAPI or Django, with auth, payments, webhooks, and clean integrations.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Deploy on AWS</h3><p>From dev to production on EC2, ECS, RDS, S3. Done properly the first time.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Set up CI/CD</h3><p>Automated testing, builds, and deploys so shipping stops being scary.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Scale your infrastructure</h3><p>Load balancing, caching, queues, async workers. Built to handle real traffic.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Reduce cloud costs</h3><p>Cut your AWS bill by auditing usage, right-sizing, and automating shutdowns.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Integrate AI features</h3><p>RAG chatbots, LLM agents, semantic search plugged into your existing stack.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Database design &amp; migrations</h3><p>PostgreSQL, MongoDB, Redis. Schemas that won't paint you into a corner.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Payment integrations</h3><p>Stripe, JazzCash, and custom billing flows with subscriptions, refunds, webhooks.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Authentication &amp; security</h3><p>OAuth, JWT, role-based access, rate limiting. Auth that holds up to a pen test.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Background jobs &amp; automation</h3><p>Celery, cron, queues. For emails, reports, scrapers, and scheduled tasks.</p></div></li>
-                <li><span class="help-check" aria-hidden="true">✓</span><div><h3>Technical co-founder support</h3><p>Architecture decisions, hiring help, code reviews a senior engineer in your corner.</p></div></li>
-            </ul>
+            <dl class="spec hero__spec">
+                <div><dt class="label">Focus</dt><dd>Backend APIs, data modelling, deployment</dd></div>
+                <div><dt class="label">Core</dt><dd>Python, Django, Django REST Framework, FastAPI</dd></div>
+                <div><dt class="label">Cloud</dt><dd>AWS, Docker, CI/CD</dd></div>
+                <div><dt class="label">Languages</dt><dd>Python, Go, TypeScript</dd></div>
+                <div><dt class="label">Based</dt><dd>Islamabad, Pakistan<span data-local-time-wrap hidden> · <time data-local-time></time> PKT</span></dd></div>
+                <div><dt class="label">Status</dt><dd>Open to freelance and full-time work</dd></div>
+            </dl>
+        </div>
+    </section>
 
-            <div class="help-cta">
-                <a href="mailto:contact@junaidportfolio.site?subject=Let%27s%20build%20something" class="btn">Let's build something</a>
-                <a href="#work" class="btn btn-ghost">See past work</a>
+    <!-- 01 · SELECTED WORK -->
+    <section class="section" id="work" aria-labelledby="work-title">
+        <div class="wrap split split--work">
+
+            <div class="split__aside">
+                <header class="split__head">
+                    <p class="split__idx">01</p>
+                    <h2 id="work-title">Selected work</h2>
+                    <p class="split__lede">Five projects, ordered by how much backend and infrastructure work they involved. Each links to a longer case study.</p>
+                </header>
+                <nav class="work-index" aria-label="Projects">
+                    <ol>
+                        <li><a href="#project-wifi"><span class="work-index__n">01</span><span>WiFi Vision</span></a></li>
+                        <li><a href="#project-bms"><span class="work-index__n">02</span><span>BookMyShow Clone</span></a></li>
+                        <li><a href="#project-shop"><span class="work-index__n">03</span><span>ShopWave</span></a></li>
+                        <li><a href="#project-psy"><span class="work-index__n">04</span><span>MyPsychologist</span></a></li>
+                        <li><a href="#project-prep"><span class="work-index__n">05</span><span>PrepRoot LMS</span></a></li>
+                    </ol>
+                </nav>
+            </div>
+
+            <ol class="projects split__main">
+
+                <!-- WiFi Vision -->
+                <li class="project project--featured" id="project-wifi">
+                    <article aria-labelledby="p-wifi">
+                        <header class="project__head">
+                            <p class="project__meta">
+                                <span class="project__idx">01<span class="project__of">/05</span></span>
+                                <span class="label">2025</span>
+                                <span class="label">ML · IoT · Infra</span>
+                                <span class="label badge-featured">Featured</span>
+                            </p>
+                            <h3 class="project__title" id="p-wifi"><a href="project-detail.html?project=wifi-vision">WiFi Vision</a></h3>
+                            <p class="project__lede">Detects human presence and activity from WiFi signal data, with no camera in the room.</p>
+                        </header>
+                        <figure class="project__visual schematic">
+                            <div class="schematic__body">
+                                <ol class="schematic__flow">
+                                    <li><span class="schematic__node">WiFi router</span><span class="schematic__note">Channel State Information capture</span></li>
+                                    <li><span class="schematic__node">Flask inference service</span><span class="schematic__note">BLSTM model (PyTorch), isolated container</span></li>
+                                    <li><span class="schematic__node">Node.js API</span><span class="schematic__note">Auth, dashboard state, Firebase realtime fan-out, MongoDB for sessions and logs</span></li>
+                                    <li><span class="schematic__node">React dashboard</span><span class="schematic__note">Live classification stream and history</span></li>
+                                </ol>
+                                <p class="schematic__foot">Docker Compose · GitHub Actions → AWS EC2 · Nginx reverse proxy</p>
+                            </div>
+                            <figcaption><span class="label">Signal path</span><span class="label">Fig. 1</span></figcaption>
+                        </figure>
+                        <dl class="facts">
+                            <div><dt class="label">Problem</dt><dd>Cameras fail in the dark, can’t see through walls, and don’t belong in privacy-sensitive rooms.</dd></div>
+                            <div><dt class="label">My part</dt><dd>BLSTM training and inference, the Flask and Node.js services, the React dashboard, and the Docker and GitHub Actions deploy to AWS EC2.</dd></div>
+                            <div><dt class="label">Architecture</dt><dd>Inference runs in its own Flask service. A Node.js API handles auth and pushes live classifications through Firebase. Nginx fronts both.</dd></div>
+                            <div><dt class="label">Trade-off</dt><dd>Splitting ML and API runtimes into separate containers so model updates can ship without redeploying the app.</dd></div>
+                            <div><dt class="label">Outcome</dt><dd>An end-to-end pipeline from signal capture to live dashboard that never records or stores video.</dd></div>
+                        </dl>
+                        <footer class="project__foot">
+                            <p class="project__stack">Python · Flask · PyTorch · Node.js · Firebase · MongoDB · Docker Compose · AWS EC2 · Nginx · GitHub Actions</p>
+                            <p class="project__links">
+                                <a class="link" href="project-detail.html?project=wifi-vision">Case study and demo video <span class="arrow" aria-hidden="true">→</span></a>
+                            </p>
+                        </footer>
+                    </article>
+                </li>
+
+                <!-- BookMyShow Clone -->
+                <li class="project" id="project-bms">
+                    <article aria-labelledby="p-bms">
+                        <header class="project__head">
+                            <p class="project__meta">
+                                <span class="project__idx">02<span class="project__of">/05</span></span>
+                                <span class="label">2024</span>
+                                <span class="label">Real-time booking</span>
+                            </p>
+                            <h3 class="project__title" id="p-bms"><a href="project-detail.html?project=bookmyshow">BookMyShow Clone</a></h3>
+                            <p class="project__lede">Movie and event ticketing with live seat maps, payments and a support chatbot.</p>
+                        </header>
+                        <figure class="project__visual schematic">
+                            <div class="schematic__body">
+                                <ol class="schematic__flow">
+                                    <li><span class="schematic__node">React client</span><span class="schematic__note">Seat map subscribed over WebSocket</span></li>
+                                    <li><span class="schematic__node">FastAPI</span><span class="schematic__note">REST endpoints and WebSocket handler</span></li>
+                                    <li><span class="schematic__node">Redis</span><span class="schematic__note">Seat locks during checkout</span></li>
+                                    <li><span class="schematic__node">Stripe → MongoDB</span><span class="schematic__note">Payment, then a durable booking record</span></li>
+                                </ol>
+                            </div>
+                            <figcaption><span class="label">Booking path</span><span class="label">Fig. 2</span></figcaption>
+                        </figure>
+                        <dl class="facts">
+                            <div><dt class="label">Problem</dt><dd>Many buyers looking at the same seats at the same moment, without the same seat being sold twice.</dd></div>
+                            <div><dt class="label">My part</dt><dd>The FastAPI backend, WebSocket seat updates, Stripe payment flow, admin for venues and showtimes, the React frontend and the chatbot.</dd></div>
+                            <div><dt class="label">Architecture</dt><dd>Seat locks held in Redis and broadcast over WebSockets. Confirmed bookings persisted in MongoDB.</dd></div>
+                            <div><dt class="label">Outcome</dt><dd>A complete booking flow from seat selection through payment confirmation.</dd></div>
+                        </dl>
+                        <footer class="project__foot">
+                            <p class="project__stack">Python · FastAPI · WebSocket · Redis · MongoDB · Stripe · React</p>
+                            <p class="project__links">
+                                <a class="link" href="project-detail.html?project=bookmyshow">Case study <span class="arrow" aria-hidden="true">→</span></a>
+                            </p>
+                        </footer>
+                    </article>
+                </li>
+
+                <!-- ShopWave -->
+                <li class="project" id="project-shop">
+                    <article aria-labelledby="p-shop">
+                        <header class="project__head">
+                            <p class="project__meta">
+                                <span class="project__idx">03<span class="project__of">/05</span></span>
+                                <span class="label">2024</span>
+                                <span class="label">Commerce</span>
+                            </p>
+                            <h3 class="project__title" id="p-shop"><a href="project-detail.html?project=ecommerce">ShopWave</a></h3>
+                            <p class="project__lede">A marketplace with Stripe checkout, inventory tracking and an admin for orders and refunds.</p>
+                        </header>
+                        <dl class="facts">
+                            <div><dt class="label">Problem</dt><dd>Payment results arrive asynchronously; orders, refunds and stock have to stay consistent with them.</dd></div>
+                            <div><dt class="label">My part</dt><dd>Schema design, the Node.js and Express API, Stripe integration, JWT and OAuth auth, and the admin dashboard.</dd></div>
+                            <div><dt class="label">Architecture</dt><dd>Order state updated from Stripe webhooks rather than the checkout redirect, with refunds handled through the same path.</dd></div>
+                            <div><dt class="label">Outcome</dt><dd>Checkout, refunds, and search with filtering and pagination, plus an admin for orders and analytics.</dd></div>
+                        </dl>
+                        <footer class="project__foot">
+                            <p class="project__stack">Node.js · Express · MongoDB · Stripe · JWT / OAuth · Next.js</p>
+                            <p class="project__links">
+                                <a class="link" href="project-detail.html?project=ecommerce">Case study <span class="arrow" aria-hidden="true">→</span></a>
+                                <a class="link" href="https://github.com/Junaid059/Ecommerce-App" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
+                            </p>
+                        </footer>
+                    </article>
+                </li>
+
+                <!-- MyPsychologist -->
+                <li class="project" id="project-psy">
+                    <article aria-labelledby="p-psy">
+                        <header class="project__head">
+                            <p class="project__meta">
+                                <span class="project__idx">04<span class="project__of">/05</span></span>
+                                <span class="label">2026</span>
+                                <span class="label">Healthcare</span>
+                            </p>
+                            <h3 class="project__title" id="p-psy"><a href="project-detail.html?project=mypsychologist">MyPsychologist</a></h3>
+                            <p class="project__lede">Appointment booking for patients, psychologists and admins, with JazzCash payments.</p>
+                        </header>
+                        <dl class="facts">
+                            <div><dt class="label">Problem</dt><dd>Three kinds of users with different permissions sharing one booking system and one set of patient data.</dd></div>
+                            <div><dt class="label">My part</dt><dd>All three dashboards, role-based access control, appointment scheduling, the JazzCash integration and the deployment pipeline.</dd></div>
+                            <div><dt class="label">Architecture</dt><dd>One Next.js and MongoDB codebase with access rules enforced in the API routes, rather than three separate apps.</dd></div>
+                            <div><dt class="label">Outcome</dt><dd>Deployed with a public demo, built and shipped through Docker and GitHub Actions.</dd></div>
+                        </dl>
+                        <footer class="project__foot">
+                            <p class="project__stack">Next.js API routes · MongoDB · JazzCash · Docker · GitHub Actions · Vercel</p>
+                            <p class="project__links">
+                                <a class="link" href="project-detail.html?project=mypsychologist">Case study <span class="arrow" aria-hidden="true">→</span></a>
+                                <a class="link" href="https://my-psychologist-dzzo-fj0lysijf-junaid-khalids-projects-f8dde61c.vercel.app/" target="_blank" rel="noopener">Live demo <span class="arrow" aria-hidden="true">↗</span></a>
+                            </p>
+                        </footer>
+                    </article>
+                </li>
+
+                <!-- PrepRoot -->
+                <li class="project" id="project-prep">
+                    <article aria-labelledby="p-prep">
+                        <header class="project__head">
+                            <p class="project__meta">
+                                <span class="project__idx">05<span class="project__of">/05</span></span>
+                                <span class="label">2024</span>
+                                <span class="label">EdTech</span>
+                            </p>
+                            <h3 class="project__title" id="p-prep"><a href="project-detail.html?project=preproot-lms">PrepRoot LMS</a></h3>
+                            <p class="project__lede">A learning platform with separate student and admin dashboards and progress tracking.</p>
+                        </header>
+                        <dl class="facts">
+                            <div><dt class="label">Problem</dt><dd>Instructors need to publish courses quickly; students need to see where they are in them.</dd></div>
+                            <div><dt class="label">My part</dt><dd>Both dashboards, the backend API routes and data models, and the deployment pipeline.</dd></div>
+                            <div><dt class="label">Architecture</dt><dd>Next.js API routes over MongoDB with Mongoose, containerised with Docker and deployed through GitHub Actions.</dd></div>
+                            <div><dt class="label">Outcome</dt><dd>Deployed and publicly available, responsive down to phone screens.</dd></div>
+                        </dl>
+                        <footer class="project__foot">
+                            <p class="project__stack">Next.js API routes · MongoDB · Mongoose · Docker · GitHub Actions · Vercel</p>
+                            <p class="project__links">
+                                <a class="link" href="project-detail.html?project=preproot-lms">Case study <span class="arrow" aria-hidden="true">→</span></a>
+                                <a class="link" href="https://prep-root.vercel.app/" target="_blank" rel="noopener">Live site <span class="arrow" aria-hidden="true">↗</span></a>
+                            </p>
+                        </footer>
+                    </article>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 02 · EXPERTISE -->
+    <section class="section" id="expertise" aria-labelledby="expertise-title">
+        <div class="wrap">
+            <header class="section-head">
+                <p class="section-head__idx">02</p>
+                <h2 id="expertise-title">Expertise</h2>
+            </header>
+
+            <div class="indent expertise">
+                <div>
+                    <div class="expertise__intro">
+                        <p>Most of my work is Python on the server: Django and Django REST Framework for product backends, FastAPI where WebSockets and async I/O matter.</p>
+                        <p>I containerise what I build and deploy it with CI/CD, so the code and the infrastructure it runs on are one piece of work.</p>
+                    </div>
+                    <p class="expertise__interests">
+                        <span class="label">Reading and exploring</span>
+                        Distributed systems, system design, cloud infrastructure, and integrating generative AI into backends.
+                    </p>
+                </div>
+
+                <dl class="stack-table">
+                    <div><dt class="label">Languages</dt><dd>Python, Go, JavaScript / TypeScript</dd></div>
+                    <div><dt class="label">Backend</dt><dd>Django, Django REST Framework, FastAPI, Flask<small>Also Node.js and Express</small></dd></div>
+                    <div><dt class="label">APIs</dt><dd>REST, WebSockets, webhooks<small>JWT and OAuth, role-based access</small></dd></div>
+                    <div><dt class="label">Data</dt><dd>PostgreSQL, MongoDB, Redis<small>Schema design and migrations</small></dd></div>
+                    <div><dt class="label">Cloud &amp; delivery</dt><dd>AWS, Docker, GitHub Actions, Azure DevOps, Nginx<small>Also Kubernetes</small></dd></div>
+                    <div><dt class="label">Integrations</dt><dd>Stripe, JazzCash, LLM APIs</dd></div>
+                    <div><dt class="label">Frontend</dt><dd>TypeScript, React, Next.js, Tailwind<small>When a project needs to ship end to end</small></dd></div>
+                </dl>
             </div>
         </div>
     </section>
 
-    <!-- METRICS -->
-    <section class="section metrics" id="metrics">
-        <div class="section-head">
-            <span class="kicker">By the Numbers</span>
-            <h2>A snapshot of the <em>work</em></h2>
-            <p>The numbers behind three years of shipping projects, deploys, and the stack I work in every day.</p>
-        </div>
+    <!-- 03 · EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="wrap">
+            <header class="section-head">
+                <p class="section-head__idx">03</p>
+                <h2 id="experience-title">Experience</h2>
+                <p class="section-head__note">Most recent first.</p>
+            </header>
 
-        <ul class="metrics-grid">
-            <li class="metric-card">
-                <div class="metric-value">20<span class="metric-plus">+</span></div>
-                <div class="metric-label">Public projects on GitHub</div>
-                <div class="metric-note"><a href="https://github.com/Junaid059" target="_blank" rel="noopener">@Junaid059</a></div>
-            </li>
-            <li class="metric-card">
-                <div class="metric-value">5<span class="metric-plus">+</span></div>
-                <div class="metric-label">Freelance projects delivered</div>
-                <div class="metric-note">For startups, founders &amp; SMBs</div>
-            </li>
-            <li class="metric-card">
-                <div class="metric-value">5<span class="metric-plus">+</span></div>
-                <div class="metric-label">Production deployments</div>
-                <div class="metric-note">AWS, Docker, CI/CD</div>
-            </li>
-            <li class="metric-card">
-                <div class="metric-value">3<span class="metric-plus">+</span></div>
-                <div class="metric-label">Years of full-stack experience</div>
-                <div class="metric-note">Backend, cloud &amp; product work</div>
-            </li>
-            <li class="metric-card">
-                <div class="metric-value">100<span class="metric-plus">%</span></div>
-                <div class="metric-label">Responsive, mobile-first builds</div>
-                <div class="metric-note">Every project, every screen</div>
-            </li>
-            <li class="metric-card">
-                <div class="metric-value">10<span class="metric-plus">+</span></div>
-                <div class="metric-label">Technologies in active use</div>
-                <div class="metric-note">Python, JS/TS, AWS, Docker &amp; more</div>
-            </li>
-        </ul>
-    </section>
-
-    <!-- WORK -->
-    <section class="section" id="work">
-        <div class="section-head">
-            <span class="kicker">Selected Work</span>
-            <h2>Things I've <em>built</em> recently</h2>
-            <p>A few projects from the last couple of years products, platforms, and a handful of experiments.</p>
-        </div>
-
-        <div class="work-list">
-            <a class="work-item" href="project-detail.html?project=bookmyshow" style="--accent-color: #ec4899;">
-                <div class="work-num">01</div>
-                <div class="work-info">
-                    <div class="work-meta">
-                        <span class="work-year">2024</span>
-                        <span class="work-dot">•</span>
-                        <span class="work-cat">Full-stack / Entertainment</span>
+            <ol class="indent timeline">
+                <li>
+                    <p class="timeline__when"><time datetime="2025">2025</time> – Present</p>
+                    <div>
+                        <h3>Software Engineer</h3>
+                        <p>Backend development with Django and FastAPI, alongside DevOps work on build and deployment pipelines.</p>
                     </div>
-                    <h3>BookMyShow Clone</h3>
-                    <p>Event and movie ticket booking platform with real-time seat selection, payments, and AI customer support chatbot.</p>
-                    <div class="tags">
-                        <span>React</span><span>FastAPI</span><span>MongoDB</span><span>WebSocket</span>
+                </li>
+                <li>
+                    <p class="timeline__when"><time datetime="2024">2024</time> – <time datetime="2025">2025</time></p>
+                    <div>
+                        <h3>Full Stack Developer</h3>
+                        <p>Built complete full-stack projects for clients: end-to-end feature delivery, code review and on-call.</p>
                     </div>
-                </div>
-                <div class="work-arrow">→</div>
-            </a>
-
-            <a class="work-item" href="project-detail.html?project=ecommerce" style="--accent-color: #0891b2;">
-                <div class="work-num">02</div>
-                <div class="work-info">
-                    <div class="work-meta">
-                        <span class="work-year">2024</span>
-                        <span class="work-dot">•</span>
-                        <span class="work-cat">Full-stack / Commerce</span>
+                </li>
+                <li>
+                    <p class="timeline__when"><time datetime="2023">2023</time> – <time datetime="2024">2024</time></p>
+                    <div>
+                        <h3>Freelance Projects</h3>
+                        <p>Frontend developer on contract engagements: marketing sites, dashboards and design-system work.</p>
                     </div>
-                    <h3>E-Commerce Platform</h3>
-                    <p>Full-featured marketplace with Stripe payments, real-time inventory, and an admin dashboard.</p>
-                    <div class="tags">
-                        <span>Next.js</span><span>MongoDB</span><span>Stripe</span>
-                    </div>
-                </div>
-                <div class="work-arrow">→</div>
-            </a>
-
-            <a class="work-item" href="project-detail.html?project=mypsychologist" style="--accent-color: #16a34a;">
-                <div class="work-num">03</div>
-                <div class="work-info">
-                    <div class="work-meta">
-                        <span class="work-year">2026</span>
-                        <span class="work-dot">•</span>
-                        <span class="work-cat">Full-stack / Healthcare</span>
-                    </div>
-                    <h3>MyPsychologist App</h3>
-                    <p>Psychologist appointment booking platform with three dashboards and JazzCash payments.</p>
-                    <div class="tags">
-                        <span>Next.js</span><span>MongoDB</span><span>Docker</span>
-                    </div>
-                </div>
-                <div class="work-arrow">→</div>
-            </a>
-
-            <a class="work-item" href="project-detail.html?project=preproot-lms" style="--accent-color: #7c3aed;">
-                <div class="work-num">04</div>
-                <div class="work-info">
-                    <div class="work-meta">
-                        <span class="work-year">2024</span>
-                        <span class="work-dot">•</span>
-                        <span class="work-cat">Full-stack / EdTech</span>
-                    </div>
-                    <h3>PrepRoot LMS</h3>
-                    <p>Learning management system with student and admin dashboards, course management, and progress tracking.</p>
-                    <div class="tags">
-                        <span>Next.js</span><span>MongoDB</span><span>Docker</span>
-                    </div>
-                </div>
-                <div class="work-arrow">→</div>
-            </a>
-
-            <a class="work-item" href="project-detail.html?project=wifi-vision" style="--accent-color: #0d9488;">
-                <div class="work-num">05</div>
-                <div class="work-info">
-                    <div class="work-meta">
-                        <span class="work-year">2025</span>
-                        <span class="work-dot">•</span>
-                        <span class="work-cat">AI / IoT</span>
-                    </div>
-                    <h3>WiFi Vision-AI Surveillance</h3>
-                    <p>Camera-less surveillance system using WiFi signals and BLSTM deep learning for activity detection.</p>
-                    <div class="tags">
-                        <span>React</span><span>Flask</span><span>BLSTM</span><span>AWS</span>
-                    </div>
-                </div>
-                <div class="work-arrow">→</div>
-            </a>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <!-- ABOUT + STACK -->
-    <section class="section about-section" id="about">
-        <div class="about-grid">
-            <div>
-                <div class="section-head">
-                    <span class="kicker">About</span>
-                    <h2>A bit <em>about</em> me</h2>
+    <!-- 04 · SERVICES -->
+    <section class="section" id="services" aria-labelledby="services-title">
+        <div class="wrap split split--services">
+
+            <div class="split__aside services__aside">
+                <header class="split__head services__head">
+                    <p class="split__idx">04</p>
+                    <h2 id="services-title">Working together</h2>
+                    <p class="split__lede">I take on freelance backend work for founders, SaaS teams and small businesses: new builds, or improving something that already exists.</p>
+                </header>
+                <div class="services__cta">
+                    <p>Email a short description of what you’re building and where it’s stuck. I’ll reply with questions, or a straight answer on whether I’m the right fit.</p>
+                    <a class="btn btn--primary" href="mailto:contact@junaidportfolio.site?subject=Backend%20project">Email me about a project</a>
+                    <p class="platforms">
+                        Also on
+                        <a class="link" href="https://www.upwork.com/freelancers/~0114e49360ad28aa31" target="_blank" rel="noopener">Upwork <span class="arrow" aria-hidden="true">↗</span></a>
+                        and
+                        <a class="link" href="https://www.fiverr.com/s/LdrVQNp" target="_blank" rel="noopener">Fiverr <span class="arrow" aria-hidden="true">↗</span></a>
+                    </p>
                 </div>
+            </div>
+
+            <ol class="service-list split__main">
+                <li class="service">
+                    <span class="service__num" aria-hidden="true">01</span>
+                    <div>
+                        <h3>Backend APIs</h3>
+                        <p>REST APIs in Django REST Framework or FastAPI: data models, authentication, permissions, webhooks and background work.</p>
+                        <p class="service__proof"><span class="label">See</span><a href="project-detail.html?project=bookmyshow">BookMyShow Clone</a>, <a href="project-detail.html?project=ecommerce">ShopWave</a></p>
+                    </div>
+                </li>
+                <li class="service">
+                    <span class="service__num" aria-hidden="true">02</span>
+                    <div>
+                        <h3>SaaS and MVP backends</h3>
+                        <p>The server side of a new product: accounts and roles, the core data model, payments, admin tooling and a first deployment.</p>
+                        <p class="service__proof"><span class="label">See</span><a href="project-detail.html?project=mypsychologist">MyPsychologist</a>, <a href="project-detail.html?project=preproot-lms">PrepRoot LMS</a></p>
+                    </div>
+                </li>
+                <li class="service">
+                    <span class="service__num" aria-hidden="true">03</span>
+                    <div>
+                        <h3>Cloud deployment and CI/CD</h3>
+                        <p>Containerising an application with Docker, setting up GitHub Actions or Azure DevOps pipelines, and deploying to AWS behind Nginx.</p>
+                        <p class="service__proof"><span class="label">See</span><a href="project-detail.html?project=wifi-vision">WiFi Vision</a></p>
+                    </div>
+                </li>
+                <li class="service">
+                    <span class="service__num" aria-hidden="true">04</span>
+                    <div>
+                        <h3>API and payment integrations</h3>
+                        <p>Stripe, JazzCash and third-party APIs, including LLM features wired into an existing backend rather than bolted on beside it.</p>
+                        <p class="service__proof"><span class="label">See</span><a href="project-detail.html?project=ecommerce">ShopWave</a>, <a href="project-detail.html?project=mypsychologist">MyPsychologist</a>, and this site’s assistant</p>
+                    </div>
+                </li>
+                <li class="service">
+                    <span class="service__num" aria-hidden="true">05</span>
+                    <div>
+                        <h3>Maintenance and automation</h3>
+                        <p>Fixing and extending existing Django, FastAPI or Node.js backends, and scheduled jobs and scripts that remove manual work.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 05 · ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+            <header class="section-head">
+                <p class="section-head__idx">05</p>
+                <h2 id="about-title">About</h2>
+            </header>
+
+            <div class="indent about">
+                <p class="about__quote">I care about how a system behaves a year after launch, not just on launch day.</p>
                 <div class="prose">
-                    <p>I'm a software engineer focused on building products that feel quick and considered. Most of my work lives between product and platform close enough to users to know what's missing, deep enough into the stack to fix it.</p>
-                    <p>I've shipped chatbots, marketplaces, internal tools, and a handful of ML pipelines for early-stage teams. I care about how a thing performs after a year, not just on launch day.</p>
-                    <p>Outside work I read non-fiction, lift, and try to write more than I scroll.</p>
-                </div>
-            </div>
-
-            <div class="stack">
-                <div class="section-head">
-                    <span class="kicker">Toolkit</span>
-                    <h2>My <em>stack</em></h2>
-                </div>
-                <div class="stack-list">
-                    <div>
-                        <h4>Frontend</h4>
-                        <p>TypeScript, React, Next.js, Tailwind</p>
-                    </div>
-                    <div>
-                        <h4>Backend</h4>
-                        <p>Node.js, Python, FastAPI, Django</p>
-                    </div>
-                    <div>
-                        <h4>Database</h4>
-                        <p>PostgreSQL, MongoDB, Redis</p>
-                    </div>
-                    <div>
-                        <h4>Infra</h4>
-                        <p>Docker, Kubernetes, AWS, Azure DevOps, Nginx, GitHub Actions</p>
-                    </div>
+                    <p>I’m a backend and cloud engineer based in Islamabad, Pakistan, working remotely. Day to day that means Python (Django, Django REST Framework and FastAPI) plus the Docker, CI/CD and AWS work needed to run it.</p>
+                    <p>I started on the frontend and moved across the full stack before settling on the backend, so I’m comfortable shipping a feature end to end when a small team needs it. Right now I’m learning Go and reading more about distributed systems and system design.</p>
+                    <p>Outside work I read non-fiction, lift, and try to write more than I scroll. Some of that writing ends up on the <a href="blog.html">blog</a>.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-        <div class="section-head">
-            <span class="kicker">Experience</span>
-            <h2>Where I've <em>worked</em></h2>
-            <p>Roles, most recent first.</p>
-        </div>
+    <!-- 06 · CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+            <header class="section-head">
+                <p class="section-head__idx">06</p>
+                <h2 id="contact-title">Contact</h2>
+                <p class="section-head__note">For projects, roles, or a question about something here.</p>
+            </header>
 
-        <ul class="exp">
-            <li>
-                <span class="when">2025 - Present</span>
-                <div>
-                    <h3>Software Engineer</h3>
-                    <p>Software engineer currently focused on backend development with Django, FastAPI, and DevOps.</p>
-                </div>
-            </li>
-            <li>
-                <span class="when">2024 - 2025</span>
-                <div>
-                    <h3>Full Stack Developer</h3>
-                    <p>Built complete full-stack projects for clients. End-to-end feature delivery, code review, and on-call.</p>
-                </div>
-            </li>
-            <li>
-                <span class="when">2023 - 2024</span>
-                <div>
-                    <h3>Freelance Projects</h3>
-                    <p>Frontend developer on contract engagements. Marketing sites, dashboards, design-system work.</p>
-                </div>
-            </li>
-        </ul>
-    </section>
+            <div class="indent">
+                <a class="contact__email" href="mailto:contact@junaidportfolio.site">contact<wbr>@junaidportfolio<wbr>.site</a>
 
-    <!-- FOUNDER CTA -->
-    <section class="section founder-cta-section" id="founder-cta">
-        <div class="founder-cta-panel">
-            <span class="founder-cta-eyebrow">For Founders</span>
-            <h2>Building a <em>startup</em>?</h2>
-            <p class="founder-cta-lede">
-                I help founders build and deploy scalable backend systems
-                from your first API to production-grade AWS infrastructure.
-            </p>
-            <p class="founder-cta-sub">
-                Let's discuss your project. 30 minutes, no pitch, just a real conversation
-                about what you're building and whether I can help.
-            </p>
-
-            <div class="founder-cta-actions">
-                <a href="#contact" class="btn btn-cta">Email me</a>
-            </div>
-
-            <div class="founder-cta-meta">
-                <div class="founder-cta-meta-item">
-                    <span>Usually reply within a day</span>
-                </div>
-                <div class="founder-cta-meta-item">
-                    <span>Available for new projects</span>
-                </div>
-                <div class="founder-cta-meta-item">
-                    <span>Remote, working globally</span>
+                <div class="contact__grid">
+                    <div>
+                        <p class="label">Profiles</p>
+                        <ul class="profiles">
+                            <li><a href="https://github.com/Junaid059" target="_blank" rel="noopener"><span>GitHub</span><span class="profiles__where">github.com/Junaid059</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="profiles__where">in/junaid-khalid</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://medium.com/@junaidkhalid2001" target="_blank" rel="noopener"><span>Medium</span><span class="profiles__where">@junaidkhalid2001</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://www.upwork.com/freelancers/~0114e49360ad28aa31" target="_blank" rel="noopener"><span>Upwork</span><span class="profiles__where">Hourly and milestone contracts</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://www.fiverr.com/s/LdrVQNp" target="_blank" rel="noopener"><span>Fiverr</span><span class="profiles__where">Fixed-scope work</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="label">Before you write</p>
+                        <div class="contact__note">
+                            <p>A few lines on what you’re building, the current stack, and what’s blocking you is enough to start.</p>
+                            <p>Want a quick answer first? <button class="link" type="button" data-chat-open aria-haspopup="dialog">Ask the AI assistant</button> about my projects and stack.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- HIRE TRUST-BAR (Fiverr / Upwork / Medium / LinkedIn / GitHub) -->
-    <section class="trust-bar" id="hire-on" aria-label="Hire me on these platforms">
-        <div class="trust-bar-inner">
-            <div class="trust-bar-head">
-                <span class="trust-bar-eyebrow">Hire me on</span>
-                <h3>Pick the platform that fits how you work</h3>
-            </div>
-            <div class="trust-bar-grid">
-                <a class="trust-card trust-fiverr" href="https://www.fiverr.com/s/LdrVQNp" target="_blank" rel="noopener">
-                    <div class="trust-logo">
-                        <img src="https://cdn.simpleicons.org/fiverr/1dbf73" alt="" loading="lazy">
-                    </div>
-                    <div class="trust-info">
-                        <strong>Fiverr</strong>
-                        <span>Fixed-scope gigs: APIs, deploys, integrations</span>
-                    </div>
-                    <span class="trust-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="trust-card trust-upwork" href="https://www.upwork.com/freelancers/~0114e49360ad28aa31" target="_blank" rel="noopener">
-                    <div class="trust-logo">
-                        <img src="https://cdn.simpleicons.org/upwork/14a800" alt="" loading="lazy">
-                    </div>
-                    <div class="trust-info">
-                        <strong>Upwork</strong>
-                        <span>Hourly &amp; milestone-based contracts</span>
-                    </div>
-                    <span class="trust-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="trust-card trust-linkedin" href="https://www.linkedin.com/in/junaid-khalid-a9947b20b/" target="_blank" rel="noopener">
-                    <div class="trust-logo">
-                        <img src="https://cdn.simpleicons.org/linkedin/0a66c2" alt="" loading="lazy">
-                    </div>
-                    <div class="trust-info">
-                        <strong>LinkedIn</strong>
-                        <span>Full-time roles &amp; long engagements</span>
-                    </div>
-                    <span class="trust-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="trust-card trust-github" href="https://github.com/Junaid059" target="_blank" rel="noopener">
-                    <div class="trust-logo">
-                        <img src="https://cdn.simpleicons.org/github/1a1a17" alt="" loading="lazy">
-                    </div>
-                    <div class="trust-info">
-                        <strong>GitHub</strong>
-                        <span>See the code. 27 public repos</span>
-                    </div>
-                    <span class="trust-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="trust-card trust-medium" href="https://medium.com/@junaidkhalid2001" target="_blank" rel="noopener">
-                    <div class="trust-logo">
-                        <img src="https://cdn.simpleicons.org/medium/000000" alt="" loading="lazy">
-                    </div>
-                    <div class="trust-info">
-                        <strong>Medium</strong>
-                        <span>Read my writing on backend &amp; cloud</span>
-                    </div>
-                    <span class="trust-arrow" aria-hidden="true">↗</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT (lightweight footer-style) -->
-    <section class="section contact" id="contact">
-        <div class="section-head center">
-            <span class="kicker">Direct line</span>
-            <h2>Or just <em>send an email</em></h2>
-        </div>
-        <a href="mailto:contact@junaidportfolio.site" class="big-email">contact@junaidportfolio.site</a>
     </section>
 
 </main>
 
-<footer class="footer">
-    <span>© 2026 Junaid Khalid</span>
-    <span>Built and maintained by hand.</span>
+<footer class="site-footer site-footer--dark">
+    <div class="wrap site-footer__inner">
+        <span class="label">© 2026 Junaid Khalid</span>
+    </div>
 </footer>
 
-
-
-
-
-<!-- AI CHAT — Command palette style -->
-<div class="cmdk-overlay" id="chatOverlay"></div>
-<div class="cmdk" id="chatDrawer" aria-hidden="true" role="dialog" aria-label="AI assistant">
-    <div class="cmdk-shell">
-        <div class="cmdk-glow"></div>
-
-        <header class="cmdk-header">
-            <div class="cmdk-title">
-                <div class="cmdk-avatar">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
-                </div>
-                <div>
-                    <h3>Junaid's AI</h3>
-                    <p><span class="cmdk-status-dot"></span> Llama 3.3 70B • Live</p>
-                </div>
-            </div>
-            <div class="cmdk-header-actions">
-                <button class="cmdk-icon-btn" id="resetChat" type="button" aria-label="New chat" title="New chat">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                </button>
-                <button class="cmdk-icon-btn" id="closeChat" type="button" aria-label="Close">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18 M6 6l12 12"/></svg>
-                </button>
-            </div>
-        </header>
-
-        <div class="cmdk-body" id="chatBody">
-            <div class="cmdk-welcome">
-                <div class="cmdk-orb">
-                    <div class="cmdk-orb-inner"></div>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
-                </div>
-                <h4>What can I help you with?</h4>
-                <p>I know everything about Junaid's work, skills, and how he can help you. Ask me anything or pick a starter below.</p>
-
-                <div class="cmdk-suggestions">
-                    <div class="cmdk-sug-group">
-                        <span class="cmdk-sug-label">Hire him</span>
-                        <button class="cmdk-sug" data-q="Can you build me an e-commerce site with Stripe payments, a product catalog, and an admin dashboard?">
-                            <span>Build me an e-commerce site</span>
-                        </button>
-                        <button class="cmdk-sug" data-q="Can you build me an AI chatbot with RAG that answers questions from my company's documentation?">
-                            <span>Build me a RAG chatbot</span>
-                        </button>
-                        <button class="cmdk-sug" data-q="I need a SaaS dashboard for my analytics product. Can you build it?">
-                            <span>Build me a SaaS dashboard</span>
-                        </button>
-                    </div>
-                    <div class="cmdk-sug-group">
-                        <span class="cmdk-sug-label">Learn about him</span>
-                        <button class="cmdk-sug" data-q="What's Junaid's experience with AI, LLMs, and agents?">
-                            <span>AI / LLM experience</span>
-                        </button>
-                        <button class="cmdk-sug" data-q="Walk me through his tech stack: frontend, backend, infra, AI.">
-                            <span>Tech stack</span>
-                        </button>
-                        <button class="cmdk-sug" data-q="What's his most impressive project and why?">
-                            <span>Best project</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <form class="cmdk-input-bar" id="chatForm">
-            <div class="cmdk-input-wrap">
-                <span class="cmdk-input-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
-                </span>
-                <input type="text" id="chatInput" placeholder="Ask anything…" autocomplete="off" required>
-                <button type="submit" id="chatSend" aria-label="Send">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
-                </button>
-            </div>
-            <div class="cmdk-footer-hints">
-                <span><kbd>↵</kbd> send</span>
-                <span><kbd>esc</kbd> close</span>
-                <span><kbd>⌘</kbd><kbd>K</kbd> toggle</span>
-            </div>
-        </form>
-    </div>
-</div>
-
 <script src="script.js"></script>
-<script src="medium.js"></script>
 <script src="ai-chat.js"></script>
 </body>
 </html>

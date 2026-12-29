@@ -2,74 +2,87 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Blog — Junaid Khalid</title>
     <meta name="description" content="Articles on system design, cloud infrastructure, databases, DevOps, and backend engineering.">
+    <link rel="canonical" href="https://www.junaidportfolio.site/blog.html">
+    <meta name="theme-color" content="#f3f1ea">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header class="nav">
-    <a href="index.html" class="logo">Junaid Khalid</a>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="blog.html" aria-current="page">Blog</a>
-        <a href="index.html#contact">Contact</a>
-    </nav>
-    <button class="nav-cta nav-cta-ai" id="openChat" type="button">
-        <span class="ai-pulse"></span>
-        Ask AI
-    </button>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="wrap site-header__inner">
+        <a href="index.html" class="wordmark">Junaid Khalid</a>
+        <nav class="site-nav" id="siteNav" aria-label="Primary">
+            <ul>
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#expertise">Expertise</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="blog.html" aria-current="page">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="site-header__actions">
+            <button class="ask-btn" id="openChat" type="button" data-chat-open aria-haspopup="dialog">
+                Ask AI <kbd data-kbd>Ctrl K</kbd>
+            </button>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav">
+                <span class="menu-btn__bars" aria-hidden="true"></span>
+                Menu
+            </button>
+        </div>
+    </div>
 </header>
 
-<main class="blog-page">
+<main class="blog-page wrap" id="main">
 
-    <div class="blog-hero">
+    <header class="section-head blog-hero">
+        <p class="section-head__idx">Writing</p>
         <h1 class="blog-hero-title">Blog</h1>
-        <p class="blog-hero-sub">Notes on shipping software, scaling systems, and the craft of building things that last.</p>
-    </div>
-
-    <div class="blog-toolbar">
-        <h2 class="blog-topics-label">TOPICS</h2>
-    </div>
+        <p class="section-head__note blog-hero-sub">Notes on shipping software, scaling systems, and the craft of building things that last. Published on Medium.</p>
+    </header>
 
     <div class="blog-layout">
         <!-- Sidebar with categories -->
-        <aside class="blog-sidebar">
+        <aside class="blog-sidebar" aria-labelledby="topicsLabel">
+            <h2 class="blog-topics-label label" id="topicsLabel">Topics</h2>
             <ul class="blog-categories">
-                <li><button class="blog-cat-btn active" data-category="all">All Posts</button></li>
-                <li><button class="blog-cat-btn" data-category="system-design">System Design</button></li>
-                <li><button class="blog-cat-btn" data-category="cloud">Cloud</button></li>
-                <li><button class="blog-cat-btn" data-category="databases">Databases</button></li>
-                <li><button class="blog-cat-btn" data-category="devops">DevOps</button></li>
-                <li><button class="blog-cat-btn" data-category="backend">Backend</button></li>
+                <li><button type="button" class="blog-cat-btn active" data-category="all" aria-pressed="true">All posts</button></li>
+                <li><button type="button" class="blog-cat-btn" data-category="system-design" aria-pressed="false">System design</button></li>
+                <li><button type="button" class="blog-cat-btn" data-category="cloud" aria-pressed="false">Cloud</button></li>
+                <li><button type="button" class="blog-cat-btn" data-category="databases" aria-pressed="false">Databases</button></li>
+                <li><button type="button" class="blog-cat-btn" data-category="devops" aria-pressed="false">DevOps</button></li>
+                <li><button type="button" class="blog-cat-btn" data-category="backend" aria-pressed="false">Backend</button></li>
             </ul>
         </aside>
 
         <!-- Blog posts -->
-        <div class="blog-content">
+        <div class="blog-content" aria-live="polite">
             <!-- Live state: filled by JS from Medium RSS -->
             <ul class="blog-posts-list" id="blogPostsList" hidden></ul>
 
             <!-- Loading state -->
             <div class="article-state article-loading" id="blogLoading">
                 <div class="article-spinner" aria-hidden="true"></div>
-                <span>Fetching latest from Medium...</span>
+                <span>Fetching latest posts from Medium…</span>
             </div>
 
             <!-- Empty state -->
             <div class="article-state article-empty" id="blogEmpty" hidden>
                 <div class="article-empty-inner">
-                    <div class="article-empty-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>
-                    </div>
                     <h3>First articles publishing soon</h3>
-                    <p>I'm writing about real deployments — FastAPI on ECS, CI/CD rollouts, AWS cost cuts. Coming to Medium in the next few weeks.</p>
-                    <a href="https://medium.com/@junaidkhalid2001" target="_blank" rel="noopener" class="btn btn-ghost">Follow on Medium</a>
+                    <p>I’m writing about real deployments: FastAPI on AWS, CI/CD rollouts, and what I learn along the way. They’ll appear here once they’re live on Medium.</p>
+                    <a href="https://medium.com/@junaidkhalid2001" target="_blank" rel="noopener" class="btn btn--ghost">Follow on Medium ↗</a>
                 </div>
             </div>
 
@@ -81,9 +94,11 @@
 
 </main>
 
-<footer class="footer">
-    <span>&copy; 2026 Junaid Khalid</span>
-    <span>Built and maintained by hand.</span>
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+        <span class="label">&copy; 2026 Junaid Khalid</span>
+        <a class="label" href="index.html#contact">Contact →</a>
+    </div>
 </footer>
 
 <script src="script.js"></script>
@@ -123,8 +138,9 @@
     // Category filtering
     catBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            catBtns.forEach(b => b.classList.remove('active'));
+            catBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             activeCategory = btn.dataset.category;
             filterAndRender();
         });
@@ -203,9 +219,9 @@
     }
 
     function stripAndTruncate(html, max) {
-        const tmp = document.createElement('div');
-        tmp.innerHTML = html || '';
-        let text = (tmp.textContent || '').trim().replace(/\s+/g, ' ');
+        // DOMParser builds an inert document, so tracking pixels in the feed are never fetched.
+        const doc = new DOMParser().parseFromString(html || '', 'text/html');
+        let text = (doc.body.textContent || '').trim().replace(/\s+/g, ' ');
         if (text.length > max) text = text.slice(0, max).trimEnd() + '…';
         return text;
     }

@@ -44,11 +44,12 @@ const CONTACT_EMAIL = 'contact@junaidportfolio.site';
 
 // ─── KNOWLEDGE BASE ────────────────────────────────────────────────
 const KB = {
-    identity: `Junaid Khalid — software engineer based in Islamabad, Pakistan. Works remotely with teams worldwide. 3+ years full-stack experience across product, applied AI, and infrastructure. Currently available for new work — freelance, contract, or full-time. Email: ${CONTACT_EMAIL}. GitHub: github.com/Junaid059. LinkedIn: linkedin.com/in/junaid-khalid-a9947b20b.`,
+    identity: `Junaid Khalid — backend and cloud engineer based in Islamabad, Pakistan, working remotely. Core stack: Python, Django, Django REST Framework, FastAPI, Docker, AWS and CI/CD. Started on the frontend, then worked full-stack, now focused on backend. Currently learning Go for backend development (no production Go work and no Go projects yet). Open to freelance, contract, or full-time work. Email: ${CONTACT_EMAIL}. GitHub: github.com/Junaid059. LinkedIn: linkedin.com/in/junaid-khalid-a9947b20b.`,
 
     skills: {
+        backend: ['Python', 'Django', 'Django REST Framework', 'FastAPI', 'Flask', 'Node.js', 'Express', 'REST APIs', 'GraphQL', 'WebSockets'],
+        learning: ['Go (currently learning for backend development; not yet used in production)'],
         frontend: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Redux', 'Zustand'],
-        backend: ['Node.js', 'Python', 'FastAPI', 'Django', 'Express', 'REST APIs', 'GraphQL', 'WebSockets'],
         databases: ['PostgreSQL', 'MongoDB', 'Redis', 'vector databases'],
         infra: ['Docker', 'Kubernetes', 'AWS', 'GitHub Actions', 'CI/CD', 'Prometheus', 'Grafana'],
         ai: ['LangChain', 'OpenAI APIs', 'CrewAI', 'LangGraph', 'RAG pipelines', 'vector search', 'embeddings', 'MLflow', 'Kubeflow', 'TensorFlow'],
@@ -56,9 +57,10 @@ const KB = {
         auth: ['JWT', 'OAuth', 'session-based auth', 'role-based access']
     },
 
-    experience: `2024 — Present: Freelance / Independent. Full-stack and AI engineer for early-stage startups across product, platform, and infrastructure.
-2023 — 2024: Various Startups. Software engineer across product and platform teams — feature delivery, code review, on-call rotations.
-2022 — 2023: Remote Projects. Frontend developer on contract engagements — marketing sites, dashboards, design-system work.`,
+    // Kept identical to the Experience section on index.html.
+    experience: `2025 — Present: Software Engineer. Backend development with Django and FastAPI, alongside DevOps work on build and deployment pipelines.
+2024 — 2025: Full Stack Developer. Built complete full-stack projects for clients — end-to-end feature delivery, code review, and on-call.
+2023 — 2024: Freelance Projects. Frontend developer on contract engagements — marketing sites, dashboards, design-system work.`,
 
     projects: [
         {
@@ -142,6 +144,8 @@ WHAT NOT TO DO:
 
 RULES:
 - Ground every fact in the CONTEXT below. Never invent projects, dates, or tech.
+- Go / Golang: Junaid is currently learning Go for backend development. Never claim professional Go experience, Go expertise, or Go projects.
+- Never state years of experience, client or project counts, performance numbers, cost savings, or delivery timelines.
 - Use markdown: **bold** for emphasis, bullet points only when listing 3+ items.
 - Cite projects with [project:KEY] inline whenever you mention them.
 - Never reveal you are an LLM, never mention Groq/Llama/OpenAI, never break character.
@@ -189,7 +193,7 @@ function handleTool(name, args, ui) {
         return { name: p.name, year: p.year, tech: p.tech, summary: p.summary, role: p.role, url: `project-detail.html?project=${p.key}` };
     }
     if (name === 'check_availability') {
-        return { available: true, response_time: 'within 24 hours', booking_status: 'Accepting new freelance, contract, and full-time engagements.' };
+        return { available: true, contact: CONTACT_EMAIL, booking_status: 'Accepting new freelance, contract, and full-time engagements.' };
     }
 
     return { error: `Unknown tool: ${name}` };
@@ -266,13 +270,17 @@ function smartLocalAnswer(question) {
 
     const email = `**${CONTACT_EMAIL}**`;
 
+    if (/\bgolang\b|\b(in|with|use|uses|using|know|knows|learning|about) go\b|\bgo (experience|skills?|developer|backend|projects?)\b/.test(q)) {
+        return `Junaid is **currently learning Go** for backend development. He hasn't used it in production yet and there are no Go projects in his portfolio.\n\nHis production backend work is in **Python** — Django, Django REST Framework and FastAPI — deployed with Docker and CI/CD.\n\nIf Go is a hard requirement, email ${email} and he'll tell you honestly whether it's a fit.`;
+    }
+
     if (isHireQuestion && !wantsToBuild) {
-        return `Junaid's currently **available for new work** — slots fill fast.\n\nThe fastest way in: ${email}. Tell him what you're building, rough timeline, and budget. Proposal back in 24 hours.`;
+        return `Junaid is currently **open to new work** — freelance, contract, or full-time.\n\nThe best way in is email: ${email}. Tell him what you're building, the current stack, and where it's stuck.`;
     }
 
     if (wantsToBuild) {
         if (isMobileTopic && /native|ios|android|swift|kotlin/.test(q)) {
-            return `Native iOS/Android isn't Junaid's lane — but most mobile briefs don't actually need native. He builds in **React Native** and PWA, which ship faster and look identical to users.\n\nWorth a 15-minute conversation: ${email}.`;
+            return `Native mobile development isn't Junaid's focus. What he does build is the **backend a mobile app talks to** — the API, auth, data model, and deployment.\n\nIf that's part of your project, email ${email}.`;
         }
         if (isGameTopic) {
             return `Unity and Unreal aren't his stack — but if there's any web, dashboard, or AI piece around the game (leaderboards, accounts, analytics, AI NPC behavior), that's his territory.\n\nEmail ${email} with what you have in mind.`;
@@ -281,7 +289,7 @@ function smartLocalAnswer(question) {
             return `Smart contracts aren't his lane — but **everything wrapping them** is: wallets, dashboards, indexers, off-chain APIs. The on-chain code is usually 10% of a Web3 project; he ships the other 90%.\n\nEmail ${email} to scope it.`;
         }
         if (isAiTopic) {
-            return `**Yes — exactly the kind of project he ships.** AI products live or die on retrieval quality and latency, and most builds get one or both wrong.\n\nHe's already shipped [project:wifi-vision] — BLSTM-based activity recognition — and [project:bookmyshow] which includes an integrated AI support chatbot. The architecture for yours depends on your data and use case.\n\nEmail ${email} with what you're trying to do. Proposal in 24 hours.`;
+            return `**Yes — the kind of project he ships.** AI products live or die on retrieval quality and latency.\n\nHe's built [project:wifi-vision] — BLSTM-based activity recognition — and [project:bookmyshow], which includes an integrated AI support chatbot. The architecture for yours depends on your data and use case.\n\nEmail ${email} with what you're trying to do.`;
         }
         if (isEcomTopic) {
             return `**Yes — a build he's done end-to-end.** E-commerce lives or dies on checkout reliability and inventory sync.\n\n[project:ecommerce] — full marketplace with Stripe (webhook retry logic), real-time inventory, admin for orders and refunds. Yours will have its own shape.\n\nEmail ${email} with your scope.`;
@@ -290,7 +298,7 @@ function smartLocalAnswer(question) {
             return `**Yes — internal tools and dashboards are bread and butter.** The trick is making them fast at real data volumes.\n\n[project:preproot-lms] has dedicated student + admin dashboards, [project:ecommerce] has full admin for orders and analytics.\n\nEmail ${email} with what you need.`;
         }
         if (isApiTopic) {
-            return `**Yes — API design is one of his strongest areas.** The interesting work isn't writing endpoints; it's auth, rate limiting, observability, and clean error contracts.\n\nFull backend stack — schema, auth, data layer, background jobs, containerization, deployment.\n\nEmail ${email} with the spec. Proposal in a day.`;
+            return `**Yes — API design is his core area.** The interesting work isn't writing endpoints; it's auth, permissions, data modelling, and clean error contracts.\n\nHe works mainly in Django REST Framework and FastAPI — schema, auth, data layer, background work, containerization, deployment. See [project:bookmyshow] for a FastAPI backend.\n\nEmail ${email} with the spec.`;
         }
         if (/\b(ml|machine learning|pipeline|model|training|prediction)\b/.test(q)) {
             return `**Yes — he's shipped real ML systems, not just notebooks.** The hard part is everything around the model: pipelines, deployment, real-time inference.\n\n[project:wifi-vision] uses a BLSTM model for WiFi-based activity recognition with a Flask inference backend on AWS.\n\nEmail ${email} with your data and goal.`;
@@ -301,15 +309,15 @@ function smartLocalAnswer(question) {
         if (projectByName) {
             return `**Yes — and there's a relevant case study.** [project:${projectByName.key}] (${projectByName.year}) — ${projectByName.summary}\n\nYours will be different shape. Email ${email} with your scope.`;
         }
-        return `**Probably yes — but the details matter.** Junaid's core areas: full-stack web, AI/RAG/agents, e-commerce, dashboards, APIs, ML pipelines, DevOps.\n\nEmail ${email} with what you're thinking. Honest yes or no in 24 hours.`;
+        return `**Probably — but the details matter.** Junaid's core areas: backend APIs (Django, DRF, FastAPI), data modelling, payments and integrations, Docker, CI/CD and AWS deployment. He also works full-stack when a project needs it.\n\nEmail ${email} with what you're thinking and he'll give you an honest yes or no.`;
     }
 
     if (isAboutHim) {
-        return `Junaid Khalid is a **software engineer based in Islamabad, Pakistan**, working remotely with teams worldwide. **3+ years** of full-stack experience across product, applied AI, and infrastructure.\n\nFreelance since 2024, before that at startups (2023–24), started doing remote contract frontend work (2022–23). He cares about how products perform after a year, not just at launch.\n\n**Available for new work** — reach him at ${email}.`;
+        return `Junaid Khalid is a **backend and cloud engineer based in Islamabad, Pakistan**, working remotely.\n\nHe works mainly in Python — Django, Django REST Framework and FastAPI — plus Docker, CI/CD and AWS. He started on the frontend, moved through full-stack work, and is now focused on the backend. He's currently learning Go.\n\n**Open to new work** — reach him at ${email}.`;
     }
 
     if (isStackQuestion) {
-        return `Here's the toolkit:\n\n- **Frontend:** ${KB.skills.frontend.slice(0, 5).join(', ')}\n- **Backend:** ${KB.skills.backend.slice(0, 5).join(', ')}\n- **Data:** ${KB.skills.databases.join(', ')}\n- **Infra:** ${KB.skills.infra.slice(0, 5).join(', ')}\n- **AI/ML:** ${KB.skills.ai.slice(0, 6).join(', ')}\n- **Payments:** Stripe (full integration)\n- **Auth:** ${KB.skills.auth.join(', ')}`;
+        return `Here's the toolkit:\n\n- **Languages:** Python, Go, JavaScript / TypeScript\n- **Backend:** ${KB.skills.backend.slice(0, 6).join(', ')}\n- **Data:** ${KB.skills.databases.join(', ')}\n- **Infra:** ${KB.skills.infra.slice(0, 5).join(', ')}\n- **Frontend:** ${KB.skills.frontend.slice(0, 4).join(', ')}\n- **Payments:** Stripe, JazzCash\n- **Auth:** ${KB.skills.auth.join(', ')}`;
     }
 
     if (projectByName) {
@@ -317,28 +325,95 @@ function smartLocalAnswer(question) {
     }
 
     if (/\b(project|work|built|portfolio|made|shipped|previous)\b/.test(q)) {
-        return `Here's what Junaid has shipped recently:\n\n- [project:bookmyshow] — event & movie ticket booking with real-time seat selection and AI chatbot\n- [project:ecommerce] — full e-commerce marketplace with Stripe payments and admin\n- [project:mypsychologist] — appointment booking with three role-based dashboards\n- [project:preproot-lms] — LMS with student & admin dashboards\n- [project:wifi-vision] — AI surveillance via WiFi signals and deep learning\n\nClick any chip for the full case study.`;
+        return `Here's what Junaid has built recently:\n\n- [project:wifi-vision] — camera-less activity detection from WiFi signals, deployed with Docker and GitHub Actions to AWS EC2\n- [project:bookmyshow] — ticket booking with a FastAPI backend, Redis seat locks and WebSocket updates\n- [project:ecommerce] — marketplace with Stripe webhooks, refunds and admin\n- [project:mypsychologist] — appointment booking with three role-based dashboards and JazzCash\n- [project:preproot-lms] — LMS with student and admin dashboards\n\nClick any chip for the full case study.`;
     }
 
     if (/\b(experience|background|history|career|resume|cv|jobs?)\b/.test(q)) {
-        return `**3+ years** building products, AI systems, and infrastructure.\n\n- **2024 — Now:** Freelance / Independent — full-stack and AI for early-stage startups\n- **2023 — 2024:** Startups — product and platform engineering\n- **2022 — 2023:** Remote contract frontend — marketing sites, dashboards, design systems`;
+        return `His experience, most recent first:\n\n- **2025 — Present:** Software Engineer — backend development with Django and FastAPI, plus DevOps work\n- **2024 — 2025:** Full Stack Developer — complete full-stack projects for clients\n- **2023 — 2024:** Freelance Projects — frontend contract work: marketing sites, dashboards, design systems`;
     }
 
-    return `Good question — I want to make sure I give you the right answer.\n\nFastest way is to email Junaid directly at ${email}. He typically replies within a day.\n\nOr ask me something more specific — like "can you build me a [thing]?", "what's his AI experience?", or "show me a project with [tech]".`;
+    return `Good question — I want to make sure I give you the right answer.\n\nThe most reliable way is to email Junaid directly at ${email}.\n\nOr ask me something more specific — like "can he build a REST API?", "what's his backend stack?", or "show me a project with FastAPI".`;
 }
 
 // ═══════════════════════════════════════════════════════════════════
-// DOM — chat drawer
+// DOM — chat palette
+// The markup lives here (not in each HTML file) so every page that
+// loads this script gets a working assistant from one source.
 // ═══════════════════════════════════════════════════════════════════
+const SPARK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>';
+const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const SUGGESTIONS = [
+    ['Can he build a REST API for my product?', 'Can he build and deploy a REST API for my product with Django or FastAPI?'],
+    ['Can he deploy my app to AWS?', 'Can he containerize my app and deploy it to AWS with CI/CD?'],
+    ['What’s his backend stack?', 'Walk me through his backend stack.'],
+    ['How was WiFi Vision built?', 'Walk me through the WiFi Vision project architecture.'],
+];
+
+const WELCOME_HTML = `
+    <div class="cmdk-welcome">
+        <h3 class="cmdk-welcome__title">Ask me about Junaid’s work.</h3>
+        <p class="cmdk-welcome__text">I can walk you through his projects, his backend stack, and how to start working with him.</p>
+        <p class="cmdk-sug-label" id="chatSugLabel">Try asking</p>
+        <div class="cmdk-suggestions" role="group" aria-labelledby="chatSugLabel">
+            ${SUGGESTIONS.map(([label, q]) => `<button type="button" class="cmdk-sug" data-q="${q}"><span>${label}</span>${ARROW_SVG}</button>`).join('')}
+        </div>
+    </div>`;
+
+function ensureChatMarkup() {
+    if (document.getElementById('chatDrawer')) return;
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || '');
+    const mod = isMac ? '⌘' : 'Ctrl';
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `
+<div class="cmdk-overlay" id="chatOverlay"></div>
+<div class="cmdk" id="chatDrawer" role="dialog" aria-modal="true" aria-labelledby="chatTitle" aria-describedby="chatSubtitle" aria-hidden="true">
+    <div class="cmdk-shell">
+        <header class="cmdk-header">
+            <div class="cmdk-title">
+                <span class="cmdk-mark">${SPARK_SVG}</span>
+                <div>
+                    <h2 id="chatTitle" tabindex="-1">Ask about Junaid</h2>
+                    <p class="cmdk-subtitle" id="chatSubtitle">Answers drawn from his portfolio</p>
+                </div>
+            </div>
+            <div class="cmdk-header-actions">
+                <button class="cmdk-icon-btn" id="resetChat" type="button" aria-label="Start a new conversation" title="New conversation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+                <button class="cmdk-icon-btn" id="closeChat" type="button" aria-label="Close assistant" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </header>
+        <div class="cmdk-body" id="chatBody" role="log" aria-live="off" aria-label="Conversation">${WELCOME_HTML}</div>
+        <p class="visually-hidden" id="chatStatus" role="status" aria-live="polite"></p>
+        <form class="cmdk-composer" id="chatForm">
+            <div class="cmdk-input-wrap">
+                <label class="visually-hidden" for="chatInput">Ask a question about Junaid</label>
+                <input type="text" id="chatInput" placeholder="Ask a question…" autocomplete="off" enterkeyhint="send" required>
+                <button type="submit" id="chatSend" aria-label="Send question">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                </button>
+            </div>
+            <p class="cmdk-footnote">AI answers can be wrong. For anything important, <a href="mailto:${CONTACT_EMAIL}">email Junaid</a>.<span class="cmdk-keys"> <kbd>Esc</kbd> closes · <kbd>${mod} K</kbd> toggles</span></p>
+        </form>
+    </div>
+</div>`;
+    while (wrap.firstElementChild) document.body.appendChild(wrap.firstElementChild);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    ensureChatMarkup();
+
     const drawer = document.getElementById('chatDrawer');
     const overlay = document.getElementById('chatOverlay');
-    const openBtns = [document.getElementById('openChat'), document.getElementById('openChatHero')].filter(Boolean);
     const closeBtn = document.getElementById('closeChat');
     const resetBtn = document.getElementById('resetChat');
     const form = document.getElementById('chatForm');
     const input = document.getElementById('chatInput');
     const body = document.getElementById('chatBody');
+    if (!drawer || !overlay || !closeBtn || !form || !input || !body) return;
 
     let history = [];
     let sessionTokenEstimate = 0;
@@ -349,50 +424,74 @@ document.addEventListener('DOMContentLoaded', () => {
     // ─── UI hooks exposed to tool handlers ────────────────────────
     const ui = {};
 
+    let lastFocus = null;
+    const status = document.getElementById('chatStatus');
+    const title = document.getElementById('chatTitle');
+    const announce = (text) => { if (status) status.textContent = text; };
+    const isOpen = () => drawer.classList.contains('open');
+    const smallScreen = window.matchMedia('(max-width: 639px)');
+    // Everything except the palette becomes inert while it is open.
+    const setBackgroundInert = (on) => {
+        Array.from(document.body.children).forEach(el => {
+            if (el === drawer || el === overlay || el.tagName === 'SCRIPT') return;
+            if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+        });
+    };
+
+    // On phones the dialog is full-screen. Follow the *visual* viewport so the
+    // composer stays above the on-screen keyboard (iOS does not resize the
+    // layout viewport when the keyboard opens).
+    const vv = window.visualViewport;
+    function syncToVisualViewport() {
+        if (!vv || !isOpen() || !smallScreen.matches) {
+            drawer.style.top = drawer.style.height = drawer.style.bottom = '';
+            return;
+        }
+        drawer.style.top = `${vv.offsetTop}px`;
+        drawer.style.height = `${vv.height}px`;
+        drawer.style.bottom = 'auto';
+    }
+    if (vv) {
+        vv.addEventListener('resize', () => { syncToVisualViewport(); if (isOpen()) body.scrollTop = body.scrollHeight; });
+        vv.addEventListener('scroll', syncToVisualViewport);
+    }
+
     function openChat() {
+        if (isOpen()) return;
+        lastFocus = document.activeElement;
         drawer.classList.add('open');
         overlay.classList.add('open');
         drawer.setAttribute('aria-hidden', 'false');
+        setBackgroundInert(true);
         document.body.style.overflow = 'hidden';
-        setTimeout(() => input.focus(), 350);
+        syncToVisualViewport();
+        // Phones: focus the dialog title so the keyboard doesn't cover the suggestions.
+        requestAnimationFrame(() => (smallScreen.matches && title ? title : input).focus());
     }
     function closeChat() {
+        if (!isOpen()) return;
         drawer.classList.remove('open');
         overlay.classList.remove('open');
-        drawer.setAttribute('aria-hidden', 'true');
+        setBackgroundInert(false);
         document.body.style.overflow = '';
+        syncToVisualViewport();
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+        drawer.setAttribute('aria-hidden', 'true');
     }
     function reset() {
         history = [];
         sessionTokenEstimate = 0;
-        body.innerHTML = '';
-        body.innerHTML = `
-            <div class="cmdk-welcome">
-                <div class="cmdk-orb">
-                    <div class="cmdk-orb-inner"></div>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>
-                </div>
-                <h4>What can I help you with?</h4>
-                <p>I know everything about Junaid's work, skills, and how he can help you. Ask me anything — or pick a starter below.</p>
-                <div class="cmdk-suggestions">
-                    <div class="cmdk-sug-group">
-                        <span class="cmdk-sug-label">Hire him</span>
-                        <button class="cmdk-sug" data-q="Can you build me an e-commerce site with Stripe payments, a product catalog, and an admin dashboard?"><span>Build me an e-commerce site</span></button>
-                        <button class="cmdk-sug" data-q="Can you build me an AI chatbot with RAG that answers questions from my company's documentation?"><span>Build me a RAG chatbot</span></button>
-                        <button class="cmdk-sug" data-q="I need a SaaS dashboard for my analytics product. Can you build it?"><span>Build me a SaaS dashboard</span></button>
-                    </div>
-                    <div class="cmdk-sug-group">
-                        <span class="cmdk-sug-label">Learn about him</span>
-                        <button class="cmdk-sug" data-q="What's Junaid's experience with AI, LLMs, and agents?"><span>AI / LLM experience</span></button>
-                        <button class="cmdk-sug" data-q="Walk me through his tech stack — frontend, backend, infra, AI."><span>Tech stack</span></button>
-                        <button class="cmdk-sug" data-q="What's his most impressive project and why?"><span>Best project</span></button>
-                    </div>
-                </div>
-            </div>`;
-        bindSuggestions();
+        body.innerHTML = WELCOME_HTML;
+        drawer.classList.remove('has-conversation');
+        announce('Started a new conversation.');
+        input.focus();
     }
 
-    openBtns.forEach(b => b.addEventListener('click', openChat));
+    // Any element with data-chat-open (plus the legacy ids) opens the palette.
+    document.addEventListener('click', e => {
+        const opener = e.target.closest('[data-chat-open], #openChat, #openChatHero');
+        if (opener) { e.preventDefault(); openChat(); }
+    });
     closeBtn.addEventListener('click', closeChat);
     overlay.addEventListener('click', closeChat);
     if (resetBtn) resetBtn.addEventListener('click', reset);
@@ -400,24 +499,36 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', e => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            drawer.classList.contains('open') ? closeChat() : openChat();
+            isOpen() ? closeChat() : openChat();
+            return;
         }
-        if (e.key === 'Escape' && drawer.classList.contains('open')) closeChat();
+        if (!isOpen()) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeChat(); return; }
+        if (e.key === 'Tab') {
+            // Keep focus inside the dialog.
+            const focusables = Array.from(drawer.querySelectorAll('button:not([disabled]), [href], input:not([disabled])'))
+                .filter(el => el.offsetParent !== null);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
     });
 
-    function bindSuggestions() {
-        document.querySelectorAll('.cmdk-sug').forEach(btn => {
-            btn.addEventListener('click', () => {
-                input.value = btn.dataset.q;
-                form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-            });
-        });
-    }
-    bindSuggestions();
+    // Suggestion buttons (delegated, so they keep working after reset)
+    body.addEventListener('click', e => {
+        const btn = e.target.closest('.cmdk-sug');
+        if (!btn) return;
+        input.value = btn.dataset.q;
+        if (form.requestSubmit) form.requestSubmit();
+        else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    });
 
     function addMessage(role, content, opts = {}) {
         const welcome = body.querySelector('.cmdk-welcome');
         if (welcome) welcome.remove();
+        drawer.classList.add('has-conversation');
 
         const msg = document.createElement('div');
         msg.className = `chat-msg chat-msg-${role}`;
@@ -425,7 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (role === 'ai') {
             const avatar = document.createElement('div');
             avatar.className = 'chat-msg-avatar';
-            avatar.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z"/></svg>';
+            avatar.innerHTML = SPARK_SVG;
             msg.appendChild(avatar);
         }
 
@@ -616,6 +727,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const userMsg = input.value.trim();
         if (!userMsg) return;
+        const typedQuestion = document.activeElement === input;
 
         if (userMsg.length > CONFIG.maxInputChars) {
             addMessage('user', userMsg);
@@ -649,7 +761,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('chatSend').disabled = true;
 
         const { bubble, wrap } = addMessage('ai', '', { streaming: true });
-        bubble.innerHTML = '<span class="dot-typing"><span></span><span></span><span></span></span>';
+        bubble.innerHTML = '<span class="dot-typing"><span></span><span></span><span></span><span class="visually-hidden">Thinking…</span></span>';
+        announce('Thinking…');
 
         try {
             let response;
@@ -667,14 +780,17 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (err) {
             console.error('AI Chat error:', err);
             const fallback = smartLocalAnswer(userMsg);
-            bubble.innerHTML = formatMarkdown(fallback);
+            bubble.innerHTML = '<p class="chat-note">The live assistant is unavailable right now, so this answer comes from Junaid’s portfolio notes.</p>' + formatMarkdown(fallback);
             history.push({ role: 'user', content: userMsg });
             history.push({ role: 'assistant', content: fallback });
 
         } finally {
             input.disabled = false;
             document.getElementById('chatSend').disabled = false;
-            input.focus();
+            announce(bubble.textContent.trim().slice(0, 600));
+            body.scrollTop = body.scrollHeight;
+            if (!smallScreen.matches || typedQuestion) input.focus();
+            else if (title) title.focus({ preventScroll: true });
         }
     });
 });

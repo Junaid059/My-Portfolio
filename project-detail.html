@@ -2,33 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Project — Junaid Khalid</title>
+    <meta name="description" content="Case study from Junaid Khalid's portfolio: the problem, architecture, stack and outcome of a backend and cloud engineering project.">
+    <meta name="theme-color" content="#f3f1ea">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header class="nav">
-    <a href="index.html" class="logo">Junaid Khalid</a>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="blog.html">Blog</a>
-        <a href="index.html#contact">Contact</a>
-    </nav>
-    <button class="nav-cta nav-cta-ai" id="openChat" type="button">
-        <span class="ai-pulse"></span>
-        Ask AI
-    </button>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="wrap site-header__inner">
+        <a href="index.html" class="wordmark">Junaid Khalid</a>
+        <nav class="site-nav" id="siteNav" aria-label="Primary">
+            <ul>
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#expertise">Expertise</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="site-header__actions">
+            <button class="ask-btn" id="openChat" type="button" data-chat-open aria-haspopup="dialog">
+                Ask AI <kbd data-kbd>Ctrl K</kbd>
+            </button>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav">
+                <span class="menu-btn__bars" aria-hidden="true"></span>
+                Menu
+            </button>
+        </div>
+    </div>
 </header>
 
-<main class="detail">
+<main class="detail wrap" id="main">
     <a href="index.html#work" class="detail-back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Back to work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to selected work
     </a>
 
     <h1 class="detail-title" id="projectTitle">Project</h1>
@@ -49,30 +67,30 @@
     </div>
 
     <!-- CASE STUDY (Problem / Solution / Tech Stack / Outcome) -->
-    <section class="case-study" id="caseStudy" hidden>
+    <section class="case-study" id="caseStudy" aria-label="Case study summary" hidden>
         <div class="case-block case-problem">
-            <span class="case-label">Problem</span>
+            <h2 class="case-label">Problem</h2>
             <p id="caseProblem"></p>
         </div>
         <div class="case-block case-solution">
-            <span class="case-label">Solution</span>
+            <h2 class="case-label">Solution</h2>
             <p id="caseSolution"></p>
         </div>
         <div class="case-block case-infra">
-            <span class="case-label">Tech Stack</span>
+            <h2 class="case-label">Tech stack</h2>
             <ul class="infra-chips" id="caseInfra"></ul>
         </div>
         <div class="case-block case-outcome">
-            <span class="case-label">Outcome</span>
+            <h2 class="case-label">Outcome</h2>
             <ul class="outcome-list" id="caseOutcome"></ul>
         </div>
     </section>
 
     <!-- ARCHITECTURE DIAGRAM -->
-    <section class="arch-section" id="archSection" hidden>
-        <h2 class="arch-heading">
-            <span class="kicker">System Architecture</span>
-            How it all <em>connects</em>
+    <section class="arch-section" id="archSection" aria-labelledby="archHeading" hidden>
+        <h2 class="arch-heading" id="archHeading">
+            <span class="kicker">System architecture</span>
+            <span>How it <em>connects</em></span>
         </h2>
         <div class="arch-diagram" id="archDiagram"></div>
     </section>
@@ -82,9 +100,11 @@
     <div class="detail-images" id="projectImages"></div>
 </main>
 
-<footer class="footer">
-    <span>© 2026 Junaid Khalid</span>
-    <span>Built and maintained by hand.</span>
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+        <span class="label">© 2026 Junaid Khalid</span>
+        <a class="label" href="index.html#contact">Contact →</a>
+    </div>
 </footer>
 
 <script src="script.js"></script>
@@ -99,9 +119,8 @@ document.addEventListener('DOMContentLoaded', () => {
             solution: 'Built a full booking platform with a FastAPI backend, React frontend, and WebSocket-driven seat locking. Added Stripe payments, an admin panel for venues and shows, and an AI chatbot for support.',
             techStack: ['React', 'FastAPI', 'Python', 'MongoDB', 'Redis', 'WebSocket', 'Stripe', 'Docker'],
             outcome: [
-                'Real-time seat selection with zero double-booking',
-                'Sub-200ms API response under concurrent load',
-                'AI chatbot deflects common support questions automatically',
+                'Real-time seat selection backed by Redis seat locks',
+                'AI chatbot answers common support questions',
                 'Single admin panel managing movies, events, venues & showtimes'
             ],
             architecture: {
@@ -126,10 +145,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 </ul>
                 <h3>Role</h3>
                 <p>Full-stack developer. Built the FastAPI backend, React frontend, real-time seat booking system, payment flow, and customer support chatbot.</p>`,
-            images: [
-                'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400&q=80',
-                'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1400&q=80'
-            ],
+            // Stock (Unsplash) photos removed: they were not screenshots of this project.
+            images: [],
             links: { github: 'https://github.com/Junaid059' }
         },
         'ecommerce': {
@@ -141,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
             techStack: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'Stripe', 'JWT / OAuth', 'Tailwind'],
             outcome: [
                 'End-to-end checkout with refunds and webhook reconciliation',
-                'Real-time inventory — no overselling',
+                'Real-time inventory tracking',
                 'Search with filters, sorting, pagination across the catalog',
                 'Admin dashboard handles orders, refunds & analytics without a developer'
             ],
@@ -184,12 +201,12 @@ document.addEventListener('DOMContentLoaded', () => {
             year: '2026',
             tech: 'Next.js, MongoDB, Docker, GitHub Actions, CI/CD',
             problem: 'A mental-health startup needed a booking platform serving three very different users — patients, psychologists, and admins — with local-currency payments via JazzCash.',
-            solution: 'Built three role-based dashboards on a single Next.js + MongoDB codebase, integrated JazzCash for payments, and set up a Dockerized CI/CD pipeline so the team could ship updates without downtime.',
+            solution: 'Built three role-based dashboards on a single Next.js + MongoDB codebase, integrated JazzCash for payments, and set up a Dockerized CI/CD pipeline so the team could ship updates through an automated build.',
             techStack: ['Next.js', 'MongoDB', 'JazzCash', 'Docker', 'GitHub Actions', 'Vercel'],
             outcome: [
-                'Three production dashboards from a single codebase',
-                'JazzCash integration handling real local payments',
-                'Zero-downtime deploys via Dockerized CI/CD',
+                'Three role-based dashboards from a single codebase',
+                'JazzCash integration for local payments',
+                'Automated builds and deploys via Dockerized CI/CD',
                 'Role-based auth keeps patient data isolated'
             ],
             architecture: {
@@ -266,11 +283,11 @@ document.addEventListener('DOMContentLoaded', () => {
             solution: 'Built a camera-less detection pipeline that captures WiFi Channel State Information (CSI) from off-the-shelf routers, feeds it into a Bidirectional LSTM trained on labelled activity windows, and serves predictions in real time to a React monitoring dashboard. Split the runtime into two backends so the ML hot path stays isolated from app concerns: Flask (Python) hosts the model and inference loop; Node.js handles auth, the dashboard API, and Firebase event fan-out. Containerized both, wired up CI/CD on GitHub Actions, deployed to AWS EC2 with Nginx as the reverse proxy.',
             techStack: ['React', 'Node.js', 'Flask', 'PyTorch', 'BLSTM', 'Firebase', 'MongoDB', 'Docker Compose', 'AWS EC2', 'GitHub Actions', 'Nginx'],
             outcome: [
-                'Camera-less activity detection — works in total darkness, through walls, with zero video footage stored',
-                'Real-time inference: sub-300 ms from CSI capture to dashboard classification',
+                'Camera-less activity detection — works in darkness and through walls, with no video footage stored',
+                'Real-time inference from CSI capture to dashboard classification',
                 'Dual-backend separation kept ML deploys independent of app deploys — model retrains never blocked dashboard releases',
                 'Dockerized GitHub Actions pipeline: push to main → build → push image → rolling restart on EC2, no manual SSH',
-                'Privacy-preserving by design: no raw video ever leaves the device, so the system is deployable in spaces a camera couldn\'t legally enter'
+                'Privacy-preserving by design: no raw video exists, so the system suits spaces where a camera would be inappropriate'
             ],
             architecture: {
                 layers: [
@@ -323,11 +340,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const project = projects[key];
 
     if (!project) {
-        document.getElementById('projectTitle').textContent = 'Project Not Found';
+        document.title = 'Project not found — Junaid Khalid';
+        document.getElementById('projectTitle').textContent = 'Project not found';
+        document.querySelector('.detail-meta').hidden = true;
+        document.getElementById('projectDesc').innerHTML = '<p>This project link is out of date. <a href="index.html#work">See all selected work</a>.</p>';
         return;
     }
 
     document.title = project.title + ' — Junaid Khalid';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && project.problem) metaDesc.setAttribute('content', `${project.title}: ${project.problem}`.slice(0, 300));
     document.getElementById('projectTitle').textContent = project.title;
     document.getElementById('projectYear').textContent = project.year;
     document.getElementById('projectTech').textContent = project.tech;
@@ -381,23 +403,13 @@ document.addEventListener('DOMContentLoaded', () => {
     videos.forEach(src => {
         if (src.includes('youtube.com') || src.includes('drive.google.com')) {
             const wrapper = document.createElement('div');
-            wrapper.style.position = 'relative';
-            wrapper.style.paddingBottom = '56.25%';
-            wrapper.style.height = '0';
-            wrapper.style.overflow = 'hidden';
-            wrapper.style.borderRadius = '12px';
-            wrapper.style.marginBottom = '1.5rem';
+            wrapper.className = 'detail-video';
             const iframe = document.createElement('iframe');
             iframe.src = src;
-            iframe.title = project.title + ' Demo';
-            iframe.frameBorder = '0';
+            iframe.title = project.title + ' demo video';
+            iframe.loading = 'lazy';
             iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
             iframe.allowFullscreen = true;
-            iframe.style.position = 'absolute';
-            iframe.style.top = '0';
-            iframe.style.left = '0';
-            iframe.style.width = '100%';
-            iframe.style.height = '100%';
             wrapper.appendChild(iframe);
             imagesEl.appendChild(wrapper);
         } else {
@@ -406,20 +418,21 @@ document.addEventListener('DOMContentLoaded', () => {
             video.controls = true;
             video.muted = true;
             video.loop = true;
-            video.style.width = '100%';
-            video.style.borderRadius = '12px';
-            video.style.marginBottom = '1.5rem';
+            video.preload = 'metadata';
+            video.setAttribute('aria-label', project.title + ' demo video');
             imagesEl.appendChild(video);
         }
     });
-    project.images.forEach(src => {
+    project.images.forEach((src, i) => {
         const img = document.createElement('img');
         img.src = src;
-        img.alt = project.title;
+        img.alt = `${project.title}: screenshot ${i + 1} of ${project.images.length}`;
         img.loading = 'lazy';
+        img.decoding = 'async';
         imagesEl.appendChild(img);
     });
 });
 </script>
+<script src="ai-chat.js"></script>
 </body>
 </html>
